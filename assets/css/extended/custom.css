@@ -527,12 +527,6 @@ h1, h2, h3, h4, h5, h6 {
 .captura {
   margin: 1.5rem 0;
 }
-.captura--wide {
-  position: relative;
-  left: 50%;
-  width: min(1080px, calc(100vw - 2rem));
-  transform: translateX(-50%);
-}
 .post-content .captura img {
   max-width: 100%;
   width: 100%;
