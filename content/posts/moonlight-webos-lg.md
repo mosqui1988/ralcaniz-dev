@@ -2,7 +2,7 @@
 date = '2026-07-04T16:16:20+02:00'
 draft = false
 title = 'Instalé Moonlight en mi tele LG sin levantarme del sofá (y sin mando)'
-tags = ['gaming', 'moonlight', 'tailscale', 'homelab']
+tags = ['gaming', 'tailscale', 'homelab']
 description = 'Cómo instalé Moonlight en una tele LG con webOS, sin mando y fuera de la tienda oficial, para jugar en remoto a mi PC desde el sofá.'
 +++
 

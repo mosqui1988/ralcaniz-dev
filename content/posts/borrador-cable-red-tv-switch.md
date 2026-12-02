@@ -4,7 +4,7 @@ date: 2026-08-11T10:00:00+02:00
 draft: false
 slug: "cable-red-tv-switch"
 aliases: ["/posts/borrador-cable-red-tv-switch/"]
-tags: ["redes", "hardware", "diagnóstico", "hogar"]
+tags: ["redes", "hardware", "homelab"]
 description: "Quité la antena de la tele para pasar un cable de red por el mismo conducto y acabé aislando variables hasta dar con el culpable real: un switch, no el cable."
 ---
 

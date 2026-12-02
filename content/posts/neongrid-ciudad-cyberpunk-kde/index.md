@@ -3,7 +3,7 @@ title: "Me hice una ciudad cyberpunk en pixel art para mi escritorio KDE (y cada
 date: 2026-11-10T23:45:00+01:00
 draft: false
 description: "NeonGrid: un tema para KDE Plasma 6 con una ciudad animada en pixel art donde cada cartel enseña datos reales de tu equipo, con sol, luna, lluvia, trenes y un zepelín que flota. Se instala en un minuto, sin sudo, y cuento cómo lo hice, con los errores incluidos."
-tags: ["kde", "plasma", "linux", "cachyos", "pixel-art", "python", "personalizacion", "claude-code", "cyberpunk"]
+tags: ["kde", "linux", "cachyos", "python", "ia"]
 ShowToc: true
 TocOpen: false
 cover:

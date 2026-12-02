@@ -3,7 +3,7 @@ title: "Me puse la Tierra de fondo de pantalla (y cuando despega un cohete de Sp
 date: 2026-12-01T12:28:00+01:00
 draft: false
 description: "PaleBlue: un tema para KDE Plasma 6 con la Tierra en pixel art, el Sol, la Luna y los planetas en su sitio real, pasos de la ISS, eclipses y lanzamientos de SpaceX en directo. Se instala sin sudo, y cuento cómo lo hice, con los errores incluidos."
-tags: ["kde", "plasma", "linux", "cachyos", "pixel-art", "astronomia", "spacex", "claude-code", "personalizacion"]
+tags: ["kde", "linux", "cachyos", "ia"]
 ShowToc: true
 TocOpen: false
 cover:

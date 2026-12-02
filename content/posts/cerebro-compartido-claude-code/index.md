@@ -3,7 +3,7 @@ title: "Le di memoria a Claude Code (y la comparten mis tres ordenadores)"
 date: 2026-11-16T15:04:35+01:00
 draft: false
 description: "Cada vez que abría Claude Code tenía que explicarle todo otra vez. Cómo monté una carpeta de notas, sincronizada entre mis tres equipos, para que sepa lo que hice y en qué ordenador."
-tags: ["claude-code", "syncthing", "homelab", "linux"]
+tags: ["ia", "copias-de-seguridad", "homelab", "linux"]
 cover:
   image: "portada.jpg"
   alt: "Un cerebro digital hecho de nodos luminosos conectado por haces de luz a una torre, un portátil y un servidor"

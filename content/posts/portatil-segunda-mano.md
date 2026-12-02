@@ -2,7 +2,7 @@
 title: "Me compré un portátil de empresa de segunda mano (y esto es lo que miré antes de pagar)"
 date: 2026-10-29T21:31:49+01:00
 draft: false
-tags: ["hardware", "linux", "segunda mano", "seguridad"]
+tags: ["hardware", "linux", "seguridad"]
 description: "Iba a recogerlo un conocido en Madrid y acabé yendo yo a Dénia. Esto es lo que comprobé del ThinkPad T14s antes de pagar: garantía, BIOS, Absolute y batería."
 ---
 

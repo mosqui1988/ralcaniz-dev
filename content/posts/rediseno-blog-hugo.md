@@ -3,7 +3,7 @@ title: "Rediseñé mi propio blog con Claude Code (y el CSS me dio tres leccione
 date: 2026-10-30T20:25:15+01:00
 draft: false
 slug: "rediseno-blog-hugo"
-tags: ["web", "hugo", "css", "seo", "claude"]
+tags: ["web", "ia"]
 description: "Cómo rediseñé mi blog paso a paso con Claude Code: de un PaperMod casi de serie a una web con identidad propia, tres errores de CSS que me hicieron perder el tiempo y qué añadí para que también la entienda una IA."
 ---
 

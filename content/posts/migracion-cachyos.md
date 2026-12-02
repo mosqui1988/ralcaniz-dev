@@ -3,7 +3,7 @@ date = '2026-07-01T07:28:45+02:00'
 draft = false
 title = 'De Windows a CachyOS: mi salto al vacío'
 description = 'Cómo pasé de no saber qué era una terminal a instalar Arch Linux en mi PC de juegos, y por qué no volvería atrás.'
-tags = ['linux', 'cachyos', 'arch', 'windows', 'principiantes']
+tags = ['linux', 'cachyos']
 +++
 
 Hay momentos en la vida en los que el universo toma decisiones por ti.

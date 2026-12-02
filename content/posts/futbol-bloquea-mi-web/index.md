@@ -3,7 +3,7 @@ title: "Mi web no es pirata, pero hoy la han tratado como si lo fuera"
 date: 2026-11-29T14:56:38+01:00
 draft: false
 description: "Por un partido de fútbol, mi blog ha dejado de abrir en España. No es justo, y le puede pasar a tu web, a tu tienda o a la de un cliente tuyo."
-tags: ["internet", "cloudflare", "opinion"]
+tags: ["redes", "web"]
 cover:
   image: "portada.png"
   alt: "Tarjeta roja sobre una web que no carga: tu web no ha hecho nada, pero hoy hay fútbol"
