@@ -13,7 +13,9 @@
 ## Páginas principales
 - [Sobre mí](https://ralcaniz.dev/sobre-mi/): trayectoria, proyectos y hacia dónde va.
 - [CV](https://ralcaniz.dev/cv/): currículum completo, descargable en PDF ([PDF](https://ralcaniz.dev/cv/CV_Ruben_Alcaniz.pdf)).
-- [Posts](https://ralcaniz.dev/posts/): todos los artículos técnicos.
+- [Proyectos](https://ralcaniz.dev/proyectos/): temas de KDE Plasma publicados con su código y el homelab.
+- [Serie «Mi homelab»](https://ralcaniz.dev/series/mi-homelab/): el servidor de casa contado por capítulos, en orden.
+- [Posts](https://ralcaniz.dev/posts/): todos los artículos técnicos ([archivo por fechas](https://ralcaniz.dev/archivo/)).
 - [Impresión 3D](https://ralcaniz.dev/impresion-3d/): su afición desde 2015.
 
 ## Proyectos técnicos destacados (artículos)
@@ -27,11 +29,13 @@
 - [CachyOS en un ThinkPad T14s (LUKS, btrfs, Limine)](https://ralcaniz.dev/posts/instalacion-cachyos-thinkpad-t14s/)
 - [Memoria compartida para Claude Code entre tres ordenadores (Obsidian + Syncthing)](https://ralcaniz.dev/posts/cerebro-compartido-claude-code/)
 - [Sincronizar proyectos entre tres equipos](https://ralcaniz.dev/posts/sincronizar-proyectos-tres-equipos/)
+- [Auditoría de su propio servidor (fail2ban, servicios y permisos)](https://ralcaniz.dev/posts/auditoria-mi-servidor-casa/)
+- [PaleBlue: la Tierra en pixel art para KDE Plasma con astronomía real y lanzamientos de SpaceX (código abierto)](https://ralcaniz.dev/posts/paleblue-tierra-pixel-art-kde/)
 - [NeonGrid: tema cyberpunk de KDE Plasma en pixel art (código abierto)](https://ralcaniz.dev/posts/neongrid-ciudad-cyberpunk-kde/)
 - [PixelZen: tema de KDE Plasma en pixel art cuyo fondo sigue al sol (código abierto)](https://ralcaniz.dev/posts/pixelzen-escritorio-kde-pixel-art/)
 
 ## Código
-- [GitHub: mosqui1988](https://github.com/mosqui1988): temas de KDE Plasma (NeonGrid, PixelZen) y el código de este blog.
+- [GitHub: mosqui1988](https://github.com/mosqui1988): temas de KDE Plasma (PaleBlue, NeonGrid, PixelZen) y el código de este blog.
 
 ## Stack y herramientas
 Linux (Arch/CachyOS, Debian), Docker, Tailscale, Syncthing, Immich, Vaultwarden, SQLite, btrfs, LUKS, Git, Hugo, Cloudflare (Pages, Registrar, Email Routing).
