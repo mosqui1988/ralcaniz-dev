@@ -24,9 +24,9 @@ theme = 'PaperMod'
   ShowWordCount = false
   [params.schema]
     publisherType = "Person"
-    sameAs = ["https://es.linkedin.com/in/ralcaniz", "https://github.com/mosqui1988"]
+    sameAs = ["https://es.linkedin.com/in/ralcaniz", "https://github.com/mosqui1988", "https://www.youtube.com/@ralcaniz"]
   [params.footer]
-    text = "[RSS](/index.xml) · [GitHub](https://github.com/mosqui1988) · [LinkedIn](https://es.linkedin.com/in/ralcaniz) · [Correo](mailto:ruben@ralcaniz.dev)"
+    text = "[RSS](/index.xml) · [GitHub](https://github.com/mosqui1988) · [LinkedIn](https://es.linkedin.com/in/ralcaniz) · [YouTube](https://www.youtube.com/@ralcaniz) · [Correo](mailto:ruben@ralcaniz.dev)"
   [params.fuseOpts]
     isCaseSensitive = false
     shouldSort = true

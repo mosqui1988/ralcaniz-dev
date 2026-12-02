@@ -9,6 +9,7 @@
 - Contacto: ruben@ralcaniz.dev
 - GitHub: https://github.com/mosqui1988
 - LinkedIn: https://es.linkedin.com/in/ralcaniz
+- YouTube: https://www.youtube.com/@ralcaniz
 
 ## Páginas principales
 - [Sobre mí](https://ralcaniz.dev/sobre-mi/): trayectoria, proyectos y hacia dónde va.
