@@ -5,11 +5,15 @@ draft: false
 description: "Automaticé un backup semanal cifrado de mi servidor a la nube: por qué no basta con copiar el archivo de SQLite y cómo comprobé que la copia se puede restaurar."
 tags: ["seguridad", "copias-de-seguridad", "homelab"]
 series: ["Mi homelab"]
+cover:
+  image: "/img/portadas/servidor-tambien-necesitaba-seguro.webp"
+  alt: "Portada: El servidor también necesitaba su propio seguro"
+  hiddenInSingle: true
 ---
 
 En el post anterior conté cómo descubrí un agujero real en mi plan de seguridad: si perdía el móvil, me quedaba sin poder entrar en nada, ni siquiera en mi propio correo. Lo resolví con un archivo cifrado, guardado en un sitio aparte, que rompe esa cadena.
 
-Pero mientras resolvía eso, me quedó una pregunta rondando: ¿y si el problema no es que yo pierdo el acceso, sino que es el propio servidor el que deja de existir? Un fallo de disco, un cortocircuito, lo que sea — mi servidor casero es un ordenador de segunda mano de hace más de diez años, comprado por 40 euros. No tiene garantía de fabricante que valga nada. Si un día simplemente no vuelve a encender, ahí dentro estaba toda mi base de datos de contraseñas, sin ninguna copia en ningún otro sitio.
+Pero mientras resolvía eso, me quedó una pregunta rondando: ¿y si el problema no es que yo pierdo el acceso, sino que es el propio servidor el que deja de existir? Un fallo de disco, un cortocircuito, lo que sea — mi servidor casero es un ordenador de segunda mano de hace más de diez años, comprado por 45 euros. No tiene garantía de fabricante que valga nada. Si un día simplemente no vuelve a encender, ahí dentro estaba toda mi base de datos de contraseñas, sin ninguna copia en ningún otro sitio.
 
 Así que me puse a automatizar un backup semanal, cifrado, subido a la nube. Aviso como siempre: no me sé estos comandos de memoria, cada cosa la fui buscando según la necesitaba.
 

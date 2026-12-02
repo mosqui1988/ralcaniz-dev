@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; height: 680px; }
+/* Consola portátil */
+.ally { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 740px; height: 330px; border: 3px solid var(--borde); background: var(--panel-2); border-radius: 150px; display: flex; align-items: center; justify-content: center; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
+.stick { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--borde); background: var(--panel); }
+.s1 { left: 58px; top: 70px; } .s2 { right: 58px; bottom: 70px; }
+.botones { position: absolute; right: 50px; top: 56px; width: 84px; height: 84px; }
+.botones i { position: absolute; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--borde); }
+.cruz { position: absolute; left: 58px; bottom: 64px; width: 70px; height: 70px; }
+.cruz::before, .cruz::after { content: ''; position: absolute; background: var(--panel); border: 2px solid var(--borde); border-radius: 4px; }
+.cruz::before { left: 24px; top: 0; width: 22px; height: 70px; } .cruz::after { top: 24px; left: 0; width: 70px; height: 22px; }
+.pantalla { width: 440px; height: 260px; background: #0a0d11; border: 2px solid var(--borde); border-radius: 10px; padding: 22px 20px; font-family: var(--mono); font-size: 20px; line-height: 1.65; color: #c9d1d9; overflow: hidden; }
+.pantalla .mal { color: var(--rojo); }
+.pantalla .gris { color: var(--suave); }
+/* Hub */
+.hub { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 40px; }
+.cable { position: absolute; left: 50%; top: 350px; height: 100px; border-left: 4px solid var(--borde); }
+.puerto { text-align: center; width: 230px; }
+.puerto .caja { height: 140px; display: grid; place-items: center; font-size: 74px; padding: 0; }
+.puerto.mal .caja { border-color: var(--rojo); color: var(--rojo); }
+.puerto.bien .caja { border-color: var(--verde); color: var(--verde); }
+.puerto p { margin-top: 14px; font-family: var(--mono); font-size: 22px; color: var(--suave); }
+.puerto .chip { font-size: 20px; padding: 6px 14px; margin-top: 10px; }
+.puerto.bien .chip { border-color: var(--verde); color: var(--verde); background: rgb(63 185 80 / .08); }
+</style></head><body>
+<div>
+  <p class="kicker">$ sudo ventoy -i /dev/sda</p>
+  <h1>Le metí Linux a mi ROG Ally.<span class="pero">El USB no quería arrancar.</span></h1>
+</div>
+<div class="esc">
+  <div class="ally">
+    <span class="stick s1"></span><span class="stick s2"></span><span class="cruz"></span>
+    <span class="botones"><i style="left:30px;top:0"></i><i style="left:0;top:30px"></i><i style="left:60px;top:30px"></i><i style="left:30px;top:60px"></i></span>
+    <div class="pantalla">
+      <div class="mal">error: Can't open file</div>
+      <div class="gris">(hd0,1)/cachyos-handheld…iso</div>
+      <div class="mal">error: image chunk is null</div>
+      <div class="mal">ventoy not ready</div>
+      <div class="mal">chain empty failed</div>
+    </div>
+  </div>
+  <div class="cable"></div>
+  <div class="hub">
+    <div class="puerto mal"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6v6H9z"/><path d="M7 9h10v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3Z"/><path d="M11 5.5h.01M13 5.5h.01"/></svg></div><span class="chip rojo">puerto 1 · no</span></div>
+    <div class="puerto bien"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6v6H9z"/><path d="M7 9h10v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3Z"/><path d="m9.5 14 2 2 3-3.5"/></svg></div><span class="chip">puerto 2 · arranca</span></div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

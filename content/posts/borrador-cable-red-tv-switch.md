@@ -6,6 +6,10 @@ slug: "cable-red-tv-switch"
 aliases: ["/posts/borrador-cable-red-tv-switch/"]
 tags: ["redes", "hardware", "homelab"]
 description: "Quité la antena de la tele para pasar un cable de red por el mismo conducto y acabé aislando variables hasta dar con el culpable real: un switch, no el cable."
+cover:
+  image: "/img/portadas/borrador-cable-red-tv-switch.webp"
+  alt: "Portada: Le quité la antena a la tele (y acabé diagnosticando un switch, un cable y dos gatas sospechosas)"
+  hiddenInSingle: true
 ---
 
 Todo empezó por un problema de espacio: quería pasar un cable de red hasta la tele del salón, y el conducto de la pared solo tenía sitio para un cable. Ya había uno allí dentro, el de la antena. No era la primera vez que lo intentaba: meses atrás ya había probado con una guía, y el cable se atascaba a mitad de camino sin manera de pasarlo, ni con jabón. Lo dejé aparcado.

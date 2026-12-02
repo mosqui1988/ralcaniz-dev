@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; }
+.ruta { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; font-family: var(--mono); font-size: 24px; color: var(--suave); }
+.ruta .tachado { text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 3px; }
+.ruta .ico { font-size: 30px; }
+.ruta .chip { font-size: 22px; padding: 6px 16px; }
+.lista { padding: 10px 0; }
+.item { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 18px; padding: 15px 30px; font-size: 30px; border-bottom: 2px solid var(--borde); }
+.item:last-child { border-bottom: 0; }
+.item .ic { font-size: 38px; color: var(--acento); display: flex; }
+.item .txt { font-weight: 600; }
+.item .est { font-family: var(--mono); font-size: 22px; color: var(--verde); display: flex; align-items: center; gap: 10px; }
+.item .est .ico { font-size: 30px; stroke-width: 2.2; }
+</style></head><body>
+<div>
+  <p class="kicker">&gt; powercfg /batteryreport</p>
+  <h1>ThinkPad de empresa, de segunda mano.<span class="pero">Lo revisé <span style="white-space:nowrap">antes de pagar.</span></span></h1>
+</div>
+<div class="esc">
+  <div class="ruta">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <span class="tachado">Madrid · un conocido</span>
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg>
+    <span class="chip">Dénia · en persona</span>
+  </div>
+  <div class="ventana">
+    <div class="barra">antes de pagar · ThinkPad T14s Gen 4</div>
+    <div class="lista">
+      <div class="item"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.1 7.5 9.5 4.3-1.4 7.5-5 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="txt">Garantía</span><span class="est"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></svg>vigente</span></div>
+      <div class="item"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5"/></svg></span><span class="txt">BIOS sin contraseña</span><span class="est"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></svg>ok</span></div>
+      <div class="item"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><span class="txt">Absolute Persistence</span><span class="est"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></svg>desactivado</span></div>
+      <div class="item"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="txt">Sin cuenta de empresa</span><span class="est"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></svg>limpio</span></div>
+      <div class="item"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10.5v3M9.5 10.5v3"/></svg></span><span class="txt">Batería</span><span class="est"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4 4 10-10"/></svg>bien</span></div>
+    </div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

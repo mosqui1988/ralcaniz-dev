@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+h1 { font-size: 78px; }
+.flujo { position: relative; display: flex; flex-direction: column; gap: 26px; }
+.flujo::before { content: ''; position: absolute; left: 58px; top: 60px; height: 288px; border-left: 4px dashed var(--borde); }
+.paso { position: relative; display: flex; align-items: center; gap: 30px; }
+.paso .bola { flex: none; width: 118px; height: 118px; border-radius: 28px; display: grid; place-items: center; font-size: 62px; background: var(--panel); border: 2px solid var(--borde); color: var(--acento); }
+.paso.rojo .bola { border-color: var(--rojo); color: var(--rojo); }
+.paso h3 { font-family: var(--mono); font-size: 30px; font-weight: 700; }
+.paso p { font-family: var(--mono); font-size: 23px; color: var(--suave); margin-top: 6px; }
+.correo { margin-top: 10px; margin-left: 148px; padding: 22px 28px; border-color: var(--acento); display: flex; gap: 22px; align-items: center; }
+.correo .ico { font-size: 54px; color: var(--acento); flex: none; }
+.correo b { display: block; font-size: 29px; }
+.correo span { font-family: var(--mono); font-size: 24px; color: var(--suave); }
+.correo em { font-style: normal; color: var(--acento); }
+</style></head><body>
+<div>
+  <p class="kicker">$ uptime -s</p>
+  <h1>Quería un correo al volver la luz.<span class="pero">sudo exigió una terminal de verdad.</span></h1>
+</div>
+<div class="flujo">
+  <div class="paso rojo"><div class="bola"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/><path d="M3 3l18 18"/></svg></div><div><h3>se va la luz</h3><p>el servidor se apaga</p></div></div>
+  <div class="paso"><div class="bola"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></div><div><h3>vuelve y arranca solo</h3><p>Debian · uptime -s</p></div></div>
+  <div class="paso"><div class="bola"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><div><h3>boot-notify.service</h3><p>systemd → notify-boot.sh</p></div></div>
+  <div class="caja correo"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><div><b>msmtp: «me he reiniciado»</b><span>he vuelto a las <em>14:32</em></span></div></div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

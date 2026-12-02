@@ -52,22 +52,83 @@
 {{- end }}
 
 {{- if and .IsHome (eq $paginator.PageNumber 1) }}
-<section class="hero">
-  <img class="hero__photo" src="/img/foto-perfil.jpg" alt="Rubén Alcañiz" width="96" height="96">
-  <div class="hero__body">
-    <p class="hero__prompt">$ whoami</p>
-    <h1 class="hero__name">Rubén Alcañiz</h1>
-    <p class="hero__tagline">De la logística del vidrio al desarrollo y los sistemas. Estudio DAM, monto mi propio homelab y lo cuento aquí, tal cual.</p>
-    <p class="hero__links">
+{{- $nPosts := len (where site.RegularPages "Section" "posts") }}
+{{- $nProyectos := len hugo.Data.proyectos }}
+{{- $nWebs := len hugo.Data.webs }}
+{{- $nHomelab := 0 }}{{ with site.GetPage "/series/mi-homelab" }}{{ $nHomelab = len .Pages }}{{ end }}
+<section class="inicio" aria-labelledby="inicio-nombre">
+  <div class="inicio__texto">
+    <div class="inicio__yo">
+      <img class="inicio__foto" src="/img/foto-perfil.jpg" alt="Rubén Alcañiz" width="64" height="64">
+      <p class="inicio__prompt"><span>~/rubén</span> $ whoami</p>
+    </div>
+    <h1 id="inicio-nombre" class="inicio__nombre">Rubén Alcañiz</h1>
+    <p class="inicio__rol">De la logística a los sistemas<span class="inicio__cursor" aria-hidden="true">_</span></p>
+    <p class="inicio__tagline">Pasé años moviendo vidrio y camiones. Ahora estudio DAM, monto mi propio homelab, hago temas para KDE y webs para negocios de aquí. Lo cuento todo, errores incluidos.</p>
+    <p class="inicio__acciones">
+      <a class="boton boton--principal" href="/proyectos/">Ver proyectos</a>
+      <a class="boton" href="/cv/">Mi CV</a>
+      <a class="boton boton--fantasma" href="mailto:ruben@ralcaniz.dev">Escríbeme</a>
+    </p>
+    <p class="inicio__redes">
       <a href="/sobre-mi/">Sobre mí</a>
-      <a href="/cv/">CV</a>
       <a href="https://es.linkedin.com/in/ralcaniz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/mosqui1988" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:ruben@ralcaniz.dev">Correo</a>
+      <a href="https://www.youtube.com/@ralcaniz" target="_blank" rel="noopener noreferrer">YouTube</a>
     </p>
   </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal__barra">
+      <img class="terminal__foto" src="/img/foto-perfil.jpg" alt="" width="28" height="28">
+      <span>ruben@homelab: ~</span>
+    </div>
+    <div class="terminal__cuerpo">
+      <p class="t-l" style="--i:0"><b>$</b> cat trayectoria.txt</p>
+      <p class="t-l t-out" style="--i:1">logística del vidrio <i>→</i> técnico SMR <i>→</i> DAM</p>
+      <p class="t-l" style="--i:2"><b>$</b> ls proyectos/</p>
+      <p class="t-l t-out" style="--i:3"><u>paleblue/</u>  <u>neongrid/</u>  <u>pixelzen/</u>  <u>homelab/</u>  <u>webs/</u></p>
+      <p class="t-l" style="--i:4"><b>$</b> systemctl status homelab</p>
+      <p class="t-l t-out" style="--i:5"><em>●</em> active (running) · 24/7 · VPN · backups</p>
+      <p class="t-l" style="--i:6"><b>$</b> <span class="t-cursor">_</span></p>
+    </div>
+  </div>
 </section>
+<ul class="cifras" aria-label="En números">
+  <li><strong>{{ $nPosts }}</strong><span>posts</span></li>
+  <li><strong>{{ $nProyectos }}</strong><span>temas KDE publicados</span></li>
+  <li><strong>{{ $nHomelab }}</strong><span>capítulos de homelab</span></li>
+  <li><strong>{{ $nWebs }}</strong><span>{{ if eq $nWebs 1 }}web para un negocio{{ else }}webs para negocios{{ end }}</span></li>
+</ul>
 {{ partial "proyectos.html" (dict "titulo" true) }}
+{{- with hugo.Data.webs }}
+<section class="webs-inicio" aria-labelledby="webs-titulo">
+  <div class="seccion-cabecera">
+    <h2 id="webs-titulo" class="seccion-titulo">Webs</h2>
+    <a class="seccion-mas" href="{{ "webs/" | relURL }}">Ver todas →</a>
+  </div>
+  {{- range first 1 . }}
+  {{- $w := . }}
+  {{- $post := site.GetPage (printf "/posts/%s" $w.post) }}
+  <article class="web-destacada">
+    {{- with $post }}{{ with .Resources.GetMatch $w.imagen }}
+    {{- $mini := .Resize "900x webp q80" }}
+    <a class="web-destacada__imagen" href="{{ $w.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src="{{ $mini.RelPermalink }}" width="{{ $mini.Width }}" height="{{ $mini.Height }}" alt="" loading="lazy">
+    </a>
+    {{- end }}{{ end }}
+    <div class="web-destacada__texto">
+      <p class="proyecto__tipo">{{ $w.tipo }}</p>
+      <h3 class="proyecto__nombre"><a href="{{ $w.url }}" target="_blank" rel="noopener">{{ $w.nombre }}</a></h3>
+      <p class="proyecto__que">{{ $w.que }}</p>
+      <p class="proyecto__enlaces">
+        <a href="{{ $w.url }}" target="_blank" rel="noopener">Ver la web</a>
+        {{- with $post }}<a href="{{ .RelPermalink }}">Cómo la hice</a>{{ end }}
+      </p>
+    </div>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
 {{- with site.Params.featured }}
 <section class="featured">
   <h2 class="featured__title">Empieza por aquí</h2>

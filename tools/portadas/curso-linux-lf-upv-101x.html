@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+.esc { display: flex; flex-direction: column; gap: 34px; }
+.curso { padding: 30px 34px; }
+.curso .cab { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); }
+.curso .cab b { font-size: 30px; }
+.curso .cab span { font-size: 26px; color: var(--suave); }
+.curso .cab span em { font-style: normal; color: var(--acento); font-weight: 700; }
+.temas { display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px; margin-top: 24px; }
+.temas i { height: 56px; border-radius: 10px; border: 2px solid var(--borde); }
+.temas i.h { background: rgb(45 212 191 / .22); border-color: var(--acento); }
+.ruta { display: flex; align-items: flex-start; }
+.hito { width: 150px; text-align: center; flex: none; }
+.hito .b { width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--borde); background: var(--panel); display: grid; place-items: center; font-size: 50px; color: var(--suave); }
+.hito p { margin-top: 14px; font-family: var(--mono); font-size: 22px; color: var(--suave); line-height: 1.3; }
+.hito.meta .b { border-color: var(--acento); color: var(--acento); width: 124px; height: 124px; font-size: 62px; margin-top: -10px; }
+.hito.meta p { color: var(--texto); font-weight: 700; font-size: 26px; }
+.tramo { flex: 1; border-top: 4px dashed var(--borde); margin-top: 52px; }
+.pero{color:var(--acento)!important}</style></head><body>
+<div>
+  <p class="kicker">$ source ~/.bashrc</p>
+  <h1>Me apunté a un curso gratis de Linux.<span class="pero">Ahora voy a por el LPIC.</span></h1>
+</div>
+<div class="esc">
+  <div class="caja curso">
+    <div class="cab"><b>LF-UPV-101x</b><span><em>12</em> / 18 temas</span></div>
+    <div class="temas"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="ruta">
+    <div class="hito"><div class="b"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9l2 1.5L7 12M11 12h3"/></svg></div><p>máquina<br>virtual</p></div>
+    <div class="tramo"></div>
+    <div class="hito"><div class="b"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l2 6 2-6M15 9v6"/></svg></div><p>repaso<br>de vim</p></div>
+    <div class="tramo"></div>
+    <div class="hito meta"><div class="b"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.7 5-3 5 3-1.5-7.7"/></svg></div><p>LPIC</p></div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

@@ -5,6 +5,10 @@ draft: false
 description: "Monté un gestor de contraseñas propio y me pregunté qué pasaría si perdía el móvil: un recorrido por los agujeros de mi plan de recuperación de acceso y cómo los cerré."
 tags: ["seguridad", "copias-de-seguridad"]
 series: ["Mi homelab"]
+cover:
+  image: "/img/portadas/creia-que-lo-tenia-blindado.webp"
+  alt: "Portada: Creía que ya lo tenía todo blindado (y no era así)"
+  hiddenInSingle: true
 ---
 
 Hace unas semanas monté Vaultwarden en mi servidor casero — mi propio gestor de contraseñas, como Bitwarden pero corriendo en un ordenador de mi casa en vez de en los servidores de una empresa. Mi plan era simple: meter ahí dentro absolutamente todas mis contraseñas, incluida la de mi propio correo de Google, y que fueran aleatorias, imposibles de recordar de memoria. Lo único que memorizaría sería una sola contraseña: la maestra de Vaultwarden. Todo lo demás, resuelto.

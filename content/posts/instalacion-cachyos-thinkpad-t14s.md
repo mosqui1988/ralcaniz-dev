@@ -4,6 +4,10 @@ date: 2026-10-30T16:46:48+01:00
 draft: false
 tags: ["linux", "cachyos", "hardware", "seguridad"]
 description: "Cómo instalé CachyOS con cifrado completo en un ThinkPad T14s de segunda mano: Ventoy, Limine, LUKS2, btrfs y los tropiezos reales por el camino."
+cover:
+  image: "/img/portadas/instalacion-cachyos-thinkpad-t14s.webp"
+  alt: "Portada: Instalé CachyOS en un ThinkPad T14s (y mi teclado en inglés casi me gana)"
+  hiddenInSingle: true
 ---
 
 Hace poco os conté que me había comprado un ThinkPad T14s Gen 4 de segunda mano ([el post de la compra](/posts/portatil-segunda-mano/)). Lo quiero para estudiar DAM, programar y, más adelante, montar un laboratorio donde aprender auditoría. Windows 11 venía limpio, pero no tenía intención de quedármelo: iba a borrarlo entero.

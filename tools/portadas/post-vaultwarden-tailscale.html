@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { display: flex; flex-direction: column; gap: 26px; }
+.url { display: flex; align-items: center; gap: 16px; margin: 22px 26px 0; padding: 14px 20px; border-radius: 14px; background: var(--fondo); border: 2px solid var(--borde); font-family: var(--mono); font-size: 25px; white-space: nowrap; }
+.url .ico { font-size: 32px; flex: none; }
+.url.mal { border-color: rgb(255 77 94 / .6); color: var(--rojo); }
+.url.mal s { text-decoration-thickness: 3px; }
+.url.bien { border-color: var(--acento); color: var(--acento); }
+.url .gris { color: var(--suave); }
+.aviso { margin: 18px 26px 26px; padding: 18px 22px; border-left: 5px solid var(--rojo); background: rgb(255 77 94 / .07); font-size: 25px; line-height: 1.45; color: var(--texto); }
+.flecha { text-align: center; color: var(--suave); font-family: var(--mono); font-size: 22px; margin: 16px 0 -4px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.flecha .ico { font-size: 30px; color: var(--acento); }
+.cron { display: flex; align-items: center; gap: 22px; }
+.cron .ic { font-size: 64px; color: var(--acento); display: flex; }
+.cron p { font-family: var(--mono); font-size: 24px; line-height: 1.5; color: var(--suave); }
+.cron p b { color: var(--texto); font-weight: 400; }
+</style></head><body>
+<div>
+  <p class="kicker">$ sudo tailscale cert</p>
+  <h1>Me monté mi propio gestor de contraseñas.<span class="pero">El navegador <span style="white-space:nowrap">no se fiaba.</span></span></h1>
+</div>
+<div class="esc">
+  <div class="ventana">
+    <div class="barra">Vaultwarden · solo por Tailscale</div>
+    <div class="url mal"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 7.5-2"/></svg><s>http://</s><span class="gris">servidor:puerto</span></div>
+    <p class="aviso">«No estás usando un contexto seguro… Necesitas activar HTTPS.»</p>
+    <div class="flecha"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg>certificado Let's Encrypt dentro de la VPN</div>
+    <div class="url bien" style="margin-bottom:26px"><svg class="ico" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>https://<span class="gris">servidor.tailnet.ts.net</span></div>
+  </div>
+  <div class="caja cron">
+    <span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2.5 5.5M19 3l2.5 2.5"/></svg></span>
+    <p><b>cron · día 1 de cada mes, 4:00</b><br>¿quedan menos de 30 días? → renueva</p>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

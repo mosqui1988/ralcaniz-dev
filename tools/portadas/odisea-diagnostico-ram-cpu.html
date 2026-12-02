@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; }
+.titulo { font-family: var(--mono); font-size: 24px; color: var(--suave); margin-bottom: 18px; letter-spacing: .04em; }
+.linea { position: relative; padding-left: 64px; }
+.linea::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; border-left: 3px solid var(--borde); }
+.paso { position: relative; display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 27px; color: var(--texto); padding: 13px 0; }
+.paso .marca { position: absolute; left: -64px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--fondo); border: 3px solid var(--suave); color: var(--suave); font-size: 26px; }
+.paso.no .marca { border-color: var(--suave); }
+.paso.no .txt { color: var(--suave); }
+.paso .res { font-size: 22px; color: var(--suave); }
+.paso.cpu .marca { border-color: var(--ambar); color: var(--ambar); }
+.paso.cpu .txt { color: var(--ambar); }
+.paso.ok .marca { border-color: var(--verde); color: var(--verde); }
+.paso.ok .txt { color: var(--verde); }
+.culpables { margin-top: 30px; display: flex; align-items: center; gap: 26px; border-color: var(--rojo); }
+.culpables .ic { font-size: 110px; color: var(--rojo); display: flex; }
+.culpables p { font-family: var(--mono); font-size: 27px; line-height: 1.5; color: var(--texto); }
+.culpables p b { color: var(--rojo); font-weight: 700; }
+</style></head><body>
+<div>
+  <p class="kicker">$ sudo dmidecode -t memory</p>
+  <h1>Casi mando a RMA una CPU sana.<span class="pero">Las culpables eran mis gatas.</span></h1>
+</div>
+<div class="esc">
+  <p class="titulo">// sospechosos, por orden</p>
+  <div class="linea">
+    <div class="paso no"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="txt">Load Optimized Defaults</span><span class="res">nada</span></div>
+    <div class="paso no"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="txt">Clear CMOS</span><span class="res">nada</span></div>
+    <div class="paso no"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="txt">Sacar la gráfica</span><span class="res">nada</span></div>
+    <div class="paso no"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></span><span class="txt">EPS de 8 pines</span><span class="res">nada</span></div>
+    <div class="paso cpu"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span class="txt">i7-14700KF</span><span class="res">¿RMA?</span></div>
+    <div class="paso ok"><span class="marca"><svg class="ico" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><span class="txt">RAM en el canal B</span><span class="res" style="color:var(--verde)">arranca</span></div>
+  </div>
+  <div class="caja culpables">
+    <span class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+    <p>Usan la torre de escalón.<br><b>Un módulo, desplazado.</b></p>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

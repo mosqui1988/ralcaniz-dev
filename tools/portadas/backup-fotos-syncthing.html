@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+.esc { display: flex; flex-direction: column; gap: 46px; }
+.fila { display: flex; align-items: center; justify-content: space-between; }
+.disp { width: 172px; flex: none; text-align: center; }
+.disp .caja { height: 170px; display: grid; place-items: center; font-size: 100px; color: var(--acento); padding: 0; }
+.disp.mal .caja { border-color: var(--rojo); color: var(--rojo); }
+.disp h3 { margin-top: 14px; font-family: var(--mono); font-size: 26px; }
+.disp .chip { margin-top: 10px; font-size: 20px; padding: 6px 14px; }
+.flecha { flex: 1; position: relative; height: 0; border-top: 5px dashed var(--acento); margin: 0 22px 0 18px; top: -60px; }
+.flecha::after { content: ''; position: absolute; right: -4px; top: -15px; border: 12px solid transparent; border-left: 18px solid var(--acento); border-right: 0; }
+.flecha.rota { border-color: var(--rojo); }
+.flecha.rota::after { display: none; }
+.flecha .x { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); width: 62px; height: 62px; border-radius: 50%; background: var(--fondo); border: 3px solid var(--rojo); color: var(--rojo); display: grid; place-items: center; font-size: 38px; }
+.terminal { font-size: 25px; line-height: 1.6; }
+</style></head><body>
+<div>
+  <p class="kicker">$ journalctl --user -u syncthing</p>
+  <h1>Monté mi propio backup de fotos.<span class="pero">Un ordenador no quiso hablar con el otro.</span></h1>
+</div>
+<div class="esc">
+  <div class="fila">
+    <div class="disp"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><h3>móvil</h3><span class="chip">solo enviar</span></div>
+    <div class="flecha"></div>
+    <div class="disp"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></div><h3>servidor</h3><span class="chip">el original</span></div>
+    <div class="flecha rota"><span class="x"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
+    <div class="disp mal"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div><h3>torre</h3><span class="chip ambar">solo recibir</span></div>
+  </div>
+  <div class="ventana">
+    <div class="barra">torre · syncthing</div>
+    <div class="terminal"><span class="gris">INFO:</span> Connection rejected …<br><span class="mal">error="unknown device"</span></div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

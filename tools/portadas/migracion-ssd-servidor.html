@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { display: flex; flex-direction: column; gap: 34px; }
+.par { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; }
+.disco { text-align: center; }
+.disco .caja { height: 250px; display: grid; place-items: center; font-size: 150px; }
+.disco.viejo .caja { border-color: var(--rojo); color: var(--rojo); }
+.disco.nuevo .caja { border-color: var(--acento); color: var(--acento); }
+.disco p { margin-top: 18px; font-family: var(--mono); font-size: 26px; color: var(--suave); }
+.disco .chip { margin-top: 14px; font-size: 22px; }
+.flecha { text-align: center; color: var(--acento); font-size: 84px; }
+.flecha small { display: block; font-family: var(--mono); font-size: 20px; color: var(--suave); margin-top: 4px; }
+.terminal { font-size: 25px; padding: 20px 28px; line-height: 1.6; }
+</style></head><body>
+<div>
+  <p class="kicker">$ sudo smartctl -a /dev/sda</p>
+  <h1>Le cambié el disco a mi servidor.<span class="pero">Sin tutorial. <span style="white-space:nowrap">Solo memoria.</span></span></h1>
+</div>
+<div class="esc">
+  <div class="par">
+    <div class="disco viejo">
+      <div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="5"/><circle cx="12" cy="11" r="1"/><path d="M15.5 17.5 13 12"/><path d="M6 19h.01"/></svg></div>
+      <p>HDD de fábrica</p>
+      <span class="chip rojo">sectores reasignados</span>
+    </div>
+    <div class="flecha"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg><small>clonar</small></div>
+    <div class="disco nuevo">
+      <div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M6 10h5v4H6zM14 10h4M14 14h4"/></svg></div>
+      <p>SSD SATA 512 GB</p>
+      <span class="chip">clon disco a disco</span>
+    </div>
+  </div>
+  <div class="ventana">
+    <div class="barra">servidor · tras el cambio</div>
+    <div class="terminal">
+      <div><span class="p">$</span> lsblk -d -o NAME,ROTA</div>
+      <div><span class="gris">NAME ROTA</span></div>
+      <div>sda <span class="ok">0</span>  <span class="gris"># ya no gira</span></div>
+    </div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

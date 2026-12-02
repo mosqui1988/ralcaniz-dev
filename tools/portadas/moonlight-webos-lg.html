@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; height: 700px; }
+/* Tele */
+.tele { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; }
+.tele .pantalla { height: 330px; border: 2px solid var(--borde); border-radius: 18px; background: var(--panel); padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
+.tele .pie { width: 180px; height: 14px; margin: 0 auto; background: var(--borde); border-radius: 0 0 8px 8px; }
+.tele .label { position: absolute; top: 24px; left: 28px; font-family: var(--mono); font-size: 22px; color: var(--suave); }
+.apps { display: flex; gap: 16px; }
+.app { width: 120px; height: 84px; border-radius: 12px; border: 2px solid var(--borde); background: var(--panel-2); }
+.app.moon { border-color: var(--acento); background: rgb(45 212 191 / .12); color: var(--acento); display: grid; place-items: center; font-size: 50px; position: relative; }
+.app.moon span { position: absolute; bottom: -38px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 20px; white-space: nowrap; }
+/* Cadena inferior */
+.cadena { position: absolute; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 170px 1fr 170px 1fr 170px; align-items: center; }
+.nodo { text-align: center; }
+.nodo .caja { height: 150px; display: grid; place-items: center; font-size: 84px; color: var(--acento); padding: 0; }
+.nodo p { margin-top: 12px; font-family: var(--mono); font-size: 22px; color: var(--suave); white-space: nowrap; }
+.nodo.mando .caja { border-color: var(--rojo); color: var(--rojo); position: relative; }
+.nodo.mando .caja::after { content: ''; position: absolute; left: 18px; right: 18px; top: 50%; border-top: 5px solid var(--rojo); transform: rotate(-35deg); }
+.enlace { border-top: 4px dashed var(--acento); position: relative; margin: 0 8px; top: -18px; }
+.enlace .chip { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); background: var(--fondo); font-size: 20px; padding: 6px 14px; }
+.subida { position: absolute; left: 50%; bottom: 210px; height: 110px; border-left: 4px dashed var(--acento); }
+.subida .chip { position: absolute; left: 22px; top: 32px; background: var(--fondo); font-size: 20px; padding: 6px 14px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ ares-install --device tv</p>
+  <h1>Moonlight en mi tele LG, desde el sofá.<span class="pero">Y sin mando.</span></h1>
+</div>
+<div class="esc">
+  <div class="tele">
+    <div class="pantalla">
+      <span class="label">LG · webOS · Modo Desarrollador</span>
+      <div class="apps">
+        <div class="app"></div><div class="app"></div>
+        <div class="app moon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Moonlight</span></div>
+        <div class="app"></div>
+      </div>
+    </div>
+    <div class="pie"></div>
+  </div>
+  <div class="subida"><span class="chip">.ipk</span></div>
+  <div class="cadena">
+    <div class="nodo"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><p>móvil</p></div>
+    <div class="enlace"><span class="chip">SSH</span></div>
+    <div class="nodo"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m7 8 2 2-2 2M11 12h3"/></svg></div><p>PC · ares-cli</p></div>
+    <div class="enlace" style="visibility:hidden"></div>
+    <div class="nodo mando"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7.5" r="1.5"/><path d="M11 12h2M11 15h2M11 18h2"/></svg></div><p>mando</p></div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

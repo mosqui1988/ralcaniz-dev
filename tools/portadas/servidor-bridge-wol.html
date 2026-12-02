@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 78px; text-wrap: balance; }
+.esc { display: flex; flex-direction: column; align-items: stretch; }
+.nodo { display: flex; align-items: center; gap: 26px; padding: 22px 28px; }
+.nodo .ic { font-size: 74px; color: var(--acento); flex: none; display: grid; }
+.nodo h2 { font-size: 34px; font-weight: 800; }
+.nodo p { font-family: var(--mono); font-size: 22px; color: var(--suave); margin-top: 6px; }
+.nodo .der { margin-left: auto; }
+.server { border-color: var(--acento); background: linear-gradient(rgb(45 212 191 / .06), rgb(45 212 191 / .06)), var(--panel); }
+.server .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.server .specs span { font-family: var(--mono); font-size: 20px; color: var(--texto); padding: 4px 12px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel-2); white-space: nowrap; }
+.torre .ic { color: var(--verde); }
+.on { font-family: var(--mono); font-size: 22px; color: var(--verde); display: flex; align-items: center; gap: 10px; }
+.on i { width: 14px; height: 14px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 14px var(--verde); }
+.salto { position: relative; height: 84px; margin-left: 64px; border-left: 4px dashed var(--acento); }
+.salto span { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 24px; color: var(--acento); white-space: nowrap; }
+.salto span .ico { font-size: 26px; vertical-align: -5px; margin-right: 6px; }
+.salto::after { content: ''; position: absolute; left: -13px; bottom: -4px; border: 11px solid transparent; border-top: 14px solid var(--acento); border-bottom: 0; }
+.pihole { position: absolute; }
+.chip.rojo s { text-decoration-thickness: 3px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ wakeonlan $MAC_TORRE</p>
+  <h1>Un PC de 45&nbsp;€ para encender otro desde el sofá.<span class="pero">Pi-hole no aguantó su disco mecánico.</span></h1>
+</div>
+<div class="esc">
+  <div class="caja nodo">
+    <span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span>
+    <div><h2>Móvil</h2><p>Wi-Fi apagado · datos móviles</p></div>
+  </div>
+  <div class="salto"><span><svg class="ico" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>ssh por Tailscale</span></div>
+  <div class="caja nodo server">
+    <span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M6.5 12h.01M10 12h6"/></svg></span>
+    <div>
+      <h2>ThinkCentre · 11 años</h2>
+      <div class="specs"><span>i5</span><span>4&nbsp;GB RAM</span><span>HDD 500&nbsp;GB</span><span>Debian</span><span>45&nbsp;€</span></div>
+    </div>
+  </div>
+  <div class="salto"><span><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>paquete mágico</span></div>
+  <div class="caja nodo torre">
+    <span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span>
+    <div><h2>La Torre</h2><p>apagada… hasta ahora</p></div>
+    <span class="der on"><i></i>encendida</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

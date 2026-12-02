@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+h1 { font-size: 80px; }
+.rueda { display: flex; flex-direction: column; gap: 18px; }
+.rueda .titulo { font-family: var(--mono); font-size: 24px; color: var(--suave); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.sosp { display: flex; align-items: center; gap: 26px; padding: 18px 26px; }
+.sosp .ico { font-size: 58px; color: var(--suave); flex: none; }
+.sosp h3 { font-size: 32px; flex: 1; }
+.sosp h3 small { display: block; font-family: var(--mono); font-weight: 400; font-size: 21px; color: var(--suave); margin-top: 4px; }
+.sosp .chip { font-size: 21px; color: var(--suave); border-color: var(--borde); background: none; }
+.sosp.culpable { border-color: var(--rojo); background: rgb(255 77 94 / .07); }
+.sosp.culpable .ico { color: var(--rojo); }
+.sosp.culpable .chip { color: var(--rojo); border-color: var(--rojo); }
+</style></head><body>
+<div>
+  <p class="kicker">$ iperf3 -c servidor</p>
+  <h1>Le quité la antena a la tele.<span class="pero">El culpable era el switch.</span></h1>
+</div>
+<div class="rueda">
+  <p class="titulo">rueda de sospechosos</p>
+  <div class="caja sosp"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3v4M17 3v4"/><rect x="5" y="7" width="14" height="6" rx="1"/><path d="M9 13v3a3 3 0 0 0 6 0v-3M12 19v2"/></svg><h3>El cable crimpado<small>recrimpado y comprobado</small></h3><span class="chip">inocente</span></div>
+  <div class="caja sosp"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M10 10.5l-2 0M14 8.5v4"/></svg><h3>Puerto de la tele<small>limitado a 100 Mbps</small></h3><span class="chip">de fábrica</span></div>
+  <div class="caja sosp"><svg class="ico" viewBox="0 0 24 24"><path d="M5 20v-8l-1.5-6L8 9h8l4.5-3L19 12v8"/><path d="M9.5 14h.01M14.5 14h.01M11 17h2"/></svg><h3>Las dos gatas<small>marcas sospechosas</small></h3><span class="chip">sin cargos</span></div>
+  <div class="caja sosp culpable"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01"/></svg><h3>El switch<small>50-70 Mbps → 84-91 al cambiarlo</small></h3><span class="chip">culpable</span></div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

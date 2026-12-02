@@ -111,7 +111,8 @@
             {{- end }}
         </ul>
     </nav>
-    {{- with site.Params.description }}
+    {{- /* En la portada no: la tarjeta de presentación ya lo dice. */}}
+    {{- if not .IsHome }}{{ with site.Params.description }}
     <p class="header-subtitle">{{ . }}</p>
-    {{- end }}
+    {{- end }}{{ end }}
 </header>

@@ -1,0 +1,48 @@
+/* Portadas del blog: 1800×945 (proporción 1.91:1, la de compartir en redes). Estilo común de la serie. */
+@font-face { font-family: 'JBM'; src: url('../../static/fonts/jetbrains-mono-latin-400-normal.woff2'); font-weight: 400; }
+@font-face { font-family: 'JBM'; src: url('../../static/fonts/jetbrains-mono-latin-700-normal.woff2'); font-weight: 700; }
+:root {
+  --fondo: #0f1318;      /* fondo general */
+  --panel: #161c24;      /* tarjetas, ventanas */
+  --panel-2: #1d2530;
+  --borde: #2a3441;
+  --texto: #f3f5f7;
+  --suave: #9aa6b2;
+  --acento: #2dd4bf;     /* turquesa del blog */
+  --azul: #79c0ff;
+  --verde: #3fb950;
+  --rojo: #ff4d5e;       /* el «pero…» del titular */
+  --ambar: #f5b942;
+  --mono: 'JBM', monospace;
+  --sans: 'Noto Sans', 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1800px; height: 945px; overflow: hidden; }
+body {
+  background: radial-gradient(ellipse 70% 80% at 80% 40%, rgb(45 212 191 / .10), transparent 70%), var(--fondo);
+  color: var(--texto); font-family: var(--sans);
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  padding: 0 110px; gap: 70px; position: relative;
+}
+/* Columna de texto */
+.kicker { font-family: var(--mono); font-size: 34px; color: var(--acento); margin-bottom: 28px; }
+h1 { font-size: 84px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; }
+h1 .pero { display: block; margin-top: 26px; color: var(--rojo); }
+h1 .acento { color: var(--acento); }
+.firma { position: absolute; left: 110px; bottom: 56px; font-family: var(--mono); font-size: 30px; color: var(--suave); }
+.firma b { color: var(--acento); font-weight: 400; }
+/* Piezas reutilizables para la ilustración */
+.ventana { background: var(--panel); border: 2px solid var(--borde); border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
+.ventana .barra { padding: 16px 24px; background: var(--panel-2); border-bottom: 2px solid var(--borde); font-family: var(--mono); font-size: 24px; color: var(--suave); }
+.terminal { padding: 26px 30px; font-family: var(--mono); font-size: 28px; line-height: 1.7; color: #c9d1d9; }
+.terminal .p { color: var(--acento); }
+.terminal .ok { color: var(--verde); }
+.terminal .mal { color: var(--rojo); }
+.terminal .gris { color: var(--suave); }
+.chip { display: inline-block; white-space: nowrap; padding: 8px 18px; border-radius: 999px; border: 2px solid var(--acento); color: var(--acento); font-family: var(--mono); font-size: 24px; background: rgb(45 212 191 / .08); }
+.chip.rojo { border-color: var(--rojo); color: var(--rojo); background: rgb(255 77 94 / .08); }
+.chip.ambar { border-color: var(--ambar); color: var(--ambar); background: rgb(245 185 66 / .08); }
+.caja { background: var(--panel); border: 2px solid var(--borde); border-radius: 22px; padding: 26px; }
+.icono { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; }
+/* Iconos de línea (SVG con stroke=currentColor) */
+.ico { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

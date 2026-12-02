@@ -5,6 +5,10 @@ draft: false
 slug: "rediseno-blog-hugo"
 tags: ["web", "ia"]
 description: "Cómo rediseñé mi blog paso a paso con Claude Code: de un PaperMod casi de serie a una web con identidad propia, tres errores de CSS que me hicieron perder el tiempo y qué añadí para que también la entienda una IA."
+cover:
+  image: "/img/portadas/rediseno-blog-hugo.webp"
+  alt: "Portada: Rediseñé mi propio blog con Claude Code (y el CSS me dio tres lecciones de humildad)"
+  hiddenInSingle: true
 ---
 
 Mi blog funcionaba, pero lo miraba y me parecía soso. Tema casi de serie, fondo plano, tarjetas sin personalidad. Y como me estoy metiendo en esto de la informática en serio, quería que la web lo contara sola, sin tener que explicarlo.

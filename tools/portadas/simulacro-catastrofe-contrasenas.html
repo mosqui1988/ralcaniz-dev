@@ -1,0 +1,46 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 80px; text-wrap: balance; }
+.cal { padding: 24px 26px 26px; }
+.cab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+.cab h2 { font-family: var(--mono); font-size: 28px; font-weight: 700; }
+.cab span { font-family: var(--mono); font-size: 20px; color: var(--suave); }
+.rej { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.rej .d { font-family: var(--mono); font-size: 20px; color: var(--suave); text-align: center; padding-bottom: 4px; }
+.rej .d.x { color: var(--acento); }
+.c { height: 72px; border-radius: 10px; background: var(--panel-2); font-family: var(--mono); font-size: 22px; color: var(--suave); padding: 6px 10px; position: relative; }
+.c.v { background: transparent; }
+.c.mie { box-shadow: inset 0 0 0 2px rgb(45 212 191 / .55); color: var(--acento); }
+.c.uno { background: rgb(245 185 66 / .14); box-shadow: inset 0 0 0 2px var(--ambar); color: var(--ambar); }
+.c.hoy { background: var(--texto); color: var(--fondo); font-weight: 700; }
+.c.cad { background: var(--rojo); color: var(--fondo); font-weight: 700; }
+.c small { position: absolute; left: 10px; bottom: 6px; font-size: 15px; font-weight: 400; }
+.c .ico { position: absolute; right: 8px; bottom: 8px; font-size: 28px; }
+.leyenda { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin-top: 22px; font-family: var(--mono); font-size: 21px; color: var(--suave); align-items: center; }
+.leyenda i { width: 22px; height: 22px; border-radius: 6px; display: block; }
+.leyenda b { font-weight: 400; color: var(--texto); }
+</style></head><body>
+<div>
+  <p class="kicker">$ last -x reboot</p>
+  <h1>Una tormenta, siete reinicios.<span class="pero">Y un certificado a once días de caducar.</span></h1>
+</div>
+<div class="caja cal">
+  <div class="cab"><h2>octubre</h2><span>openssl x509 -enddate</span></div>
+  <div class="rej">
+    <span class="d">L</span><span class="d">M</span><span class="d x">X</span><span class="d">J</span><span class="d">V</span><span class="d">S</span><span class="d">D</span>
+    <span class="c v"></span><span class="c v"></span><span class="c v"></span>
+    <span class="c uno">1<svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+    <span class="c hoy">2<small>revisión</small></span><span class="c">3</span><span class="c">4</span>
+    <span class="c">5</span><span class="c">6</span><span class="c mie">7</span><span class="c">8</span><span class="c">9</span><span class="c">10</span><span class="c">11</span>
+    <span class="c">12</span><span class="c cad">13<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg></span><span class="c mie">14</span><span class="c">15</span><span class="c">16</span><span class="c">17</span><span class="c">18</span>
+    <span class="c">19</span><span class="c">20</span><span class="c mie">21</span><span class="c">22</span><span class="c">23</span><span class="c">24</span><span class="c">25</span>
+    <span class="c">26</span><span class="c">27</span><span class="c mie">28</span><span class="c">29</span><span class="c">30</span><span class="c">31</span><span class="c v"></span>
+  </div>
+  <div class="leyenda">
+    <i style="background: rgb(245 185 66 / .14); box-shadow: inset 0 0 0 2px var(--ambar)"></i><span>día 1: <b>«Public cert unchanged»</b></span>
+    <i style="background: var(--rojo)"></i><span>día 13: caduca · siguiente intento, 1 nov</span>
+    <i style="box-shadow: inset 0 0 0 2px var(--acento)"></i><span>arreglo: <b>0 4 * * 3</b> · cada miércoles</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

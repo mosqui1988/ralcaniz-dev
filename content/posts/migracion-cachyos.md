@@ -4,6 +4,11 @@ draft = false
 title = 'De Windows a CachyOS: mi salto al vacío'
 description = 'Cómo pasé de no saber qué era una terminal a instalar Arch Linux en mi PC de juegos, y por qué no volvería atrás.'
 tags = ['linux', 'cachyos']
+
+[cover]
+  image = "/img/portadas/migracion-cachyos.webp"
+  alt = "Portada: De Windows a CachyOS: mi salto al vacío"
+  hiddenInSingle = true
 +++
 
 Hay momentos en la vida en los que el universo toma decisiones por ti.

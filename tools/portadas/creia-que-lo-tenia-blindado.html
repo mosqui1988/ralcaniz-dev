@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+.esc { display: grid; place-items: center; height: 700px; }
+.anillo { border: 3px solid var(--borde); border-radius: 36px; padding: 66px 40px 40px; position: relative; background: rgb(22 28 36 / .7); }
+.anillo > .et { position: absolute; top: 18px; left: 30px; font-family: var(--mono); font-size: 24px; color: var(--suave); display: flex; gap: 12px; align-items: center; }
+.anillo > .et .ico { font-size: 30px; color: var(--acento); }
+.a1 { width: 760px; }
+.a2 { border-color: var(--acento); }
+.a3 { border-color: var(--ambar); }
+.a3 > .et .ico { color: var(--ambar); }
+.llave { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0 4px; color: var(--rojo); }
+.llave .ico { font-size: 110px; }
+.llave span { font-family: var(--mono); font-size: 26px; }
+.fallo { position: absolute; right: 34px; bottom: -22px; background: var(--fondo); }
+</style></head><body>
+<div>
+  <p class="kicker">$ 7z a -p -mhe=on claves.7z</p>
+  <h1>Creía que lo tenía todo blindado.<span class="pero">La llave estaba dentro de la caja fuerte.</span></h1>
+</div>
+<div class="esc">
+  <div class="anillo a1"><p class="et"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>mi móvil</p>
+    <div class="anillo a2"><p class="et"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Vaultwarden</p>
+      <div class="anillo a3"><p class="et"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>contraseña del correo</p>
+        <div class="llave"><svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg><span>¿y si pierdo el móvil?</span></div>
+      </div>
+    </div>
+    <span class="chip rojo fallo">punto único de fallo</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

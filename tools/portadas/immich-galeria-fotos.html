@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+h1 { font-size: 80px; }
+.esc { position: relative; }
+.ajustes { padding: 10px 34px 34px; }
+.opc { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; border-bottom: 2px solid var(--borde); }
+.opc h3 { font-size: 30px; }
+.opc p { font-family: var(--mono); font-size: 21px; color: var(--suave); margin-top: 6px; }
+.tog { flex: none; width: 92px; height: 50px; border-radius: 999px; background: var(--borde); position: relative; }
+.tog::after { content: ''; position: absolute; top: 6px; left: 6px; width: 38px; height: 38px; border-radius: 50%; background: var(--suave); }
+.tog.on { background: var(--acento); }
+.tog.on::after { left: 48px; background: var(--fondo); }
+.pie { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+.pie .aviso { font-family: var(--mono); font-size: 22px; color: var(--ambar); }
+.guardar { position: relative; padding: 16px 40px; border-radius: 14px; border: 3px dashed var(--rojo); color: var(--rojo); font-size: 30px; font-weight: 700; }
+.guardar .cursor { position: absolute; right: -30px; bottom: -40px; font-size: 64px; color: var(--texto); }
+.guardar .cursor .ico { stroke-width: 1.4; fill: var(--fondo); }
+.log { margin-top: 30px; }
+.log .terminal { font-size: 23px; line-height: 1.5; padding: 20px 28px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ docker compose up -d</p>
+  <h1>Mi propio Google Fotos en casa.<span class="pero">Y un botón de Guardar que no vi.</span></h1>
+</div>
+<div class="esc">
+  <div class="ventana">
+    <div class="barra">Immich · administración</div>
+    <div class="ajustes">
+      <div class="opc"><div><h3>Machine learning</h3><p>caras, búsqueda inteligente</p></div><span class="tog"></span></div>
+      <div class="opc"><div><h3>Vigilar el sistema de archivos</h3><p>biblioteca externa · solo lectura</p></div><span class="tog on"></span></div>
+      <div class="pie"><span class="aviso">cambios sin guardar</span><span class="guardar">Guardar<span class="cursor"><svg class="ico" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg></span></span></div>
+    </div>
+  </div>
+  <div class="ventana log"><div class="terminal"><span class="ok">Starting to watch library</span> <span class="gris">…</span></div></div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

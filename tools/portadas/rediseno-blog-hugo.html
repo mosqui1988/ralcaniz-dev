@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; height: 680px; }
+.web { position: absolute; top: 0; left: 0; width: 680px; height: 520px; }
+.web .lienzo { height: calc(100% - 58px); padding: 30px; background-color: #0d1116;
+  background-image: linear-gradient(rgb(45 212 191 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(45 212 191 / .07) 1px, transparent 1px);
+  background-size: 34px 34px; }
+.logo { font-family: var(--mono); font-size: 26px; color: var(--acento); margin-bottom: 26px; }
+.logo span { display: inline-block; width: 14px; height: 26px; background: var(--acento); vertical-align: -4px; margin-left: 6px; }
+.tarjeta { border: 2px solid var(--borde); border-radius: 14px; background: var(--panel); margin-bottom: 18px; overflow: hidden; }
+.tarjeta .tb { display: flex; gap: 8px; padding: 10px 14px; background: var(--panel-2); border-bottom: 2px solid var(--borde); }
+.tarjeta .tb i { width: 13px; height: 13px; border-radius: 50%; }
+.tarjeta .cuerpo { padding: 14px 18px; }
+.tarjeta .t { height: 16px; width: 70%; border-radius: 6px; background: #3a4552; margin-bottom: 14px; }
+.tags { display: flex; gap: 10px; }
+.tags span { font-family: var(--mono); font-size: 17px; color: var(--acento); border: 1.5px solid rgb(45 212 191 / .5); border-radius: 6px; padding: 2px 10px; }
+.devtools { position: absolute; right: 0; bottom: 0; width: 440px; border-color: var(--rojo); }
+.devtools .barra { color: var(--rojo); }
+.devtools .terminal { font-size: 23px; line-height: 1.6; padding: 20px 24px; }
+.devtools .sel { color: var(--azul); }
+</style></head><body>
+<div>
+  <p class="kicker">$ hugo server</p>
+  <h1>Rediseñé mi blog con Claude Code.<span class="pero">El CSS me dio tres lecciones de humildad.</span></h1>
+</div>
+<div class="esc">
+  <div class="ventana web">
+    <div class="barra">ralcaniz.dev · rediseño</div>
+    <div class="lienzo">
+      <p class="logo">~$ De Reparto a Root<span></span></p>
+      <div class="tarjeta"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="cuerpo"><div class="t"></div><div class="tags"><span>#linux</span><span>#homelab</span></div></div></div>
+      <div class="tarjeta"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="cuerpo"><div class="t" style="width:55%"></div><div class="tags"><span>#hardware</span></div></div></div>
+    </div>
+  </div>
+  <div class="ventana devtools">
+    <div class="barra">¿qué fondo tiene el body?</div>
+    <div class="terminal">
+      <div><span class="sel">body</span> {</div>
+      <div>&nbsp; background: <span class="mal">none</span>;</div>
+      <div>}</div>
+    </div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

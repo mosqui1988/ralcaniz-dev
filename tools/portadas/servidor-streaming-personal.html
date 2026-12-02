@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 80px; text-wrap: balance; }
+.esc { display: flex; flex-direction: column; align-items: center; gap: 84px; }
+.ally { position: relative; width: 740px; height: 330px; border-radius: 80px; background: var(--panel); border: 2px solid var(--borde); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); display: flex; align-items: center; justify-content: space-between; padding: 0 34px; }
+.lado { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 110px; }
+.stick { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--suave); display: grid; place-items: center; }
+.stick::after { content: ''; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--borde); background: var(--panel-2); }
+.cruz { font-size: 76px; color: var(--suave); display: grid; }
+.botones { position: relative; width: 84px; height: 84px; }
+.botones i { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--suave); }
+.botones i:nth-child(1) { left: 29px; top: 0; } .botones i:nth-child(2) { left: 29px; bottom: 0; }
+.botones i:nth-child(3) { left: 0; top: 29px; } .botones i:nth-child(4) { right: 0; top: 29px; border-color: var(--acento); }
+.pantalla { width: 450px; height: 260px; border-radius: 14px; background: #0b0e12; border: 2px solid var(--borde); overflow: hidden; position: relative; }
+.pantalla svg.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; }
+.osd { position: absolute; left: 14px; top: 12px; font-family: var(--mono); font-size: 18px; color: var(--acento); background: rgb(15 19 24 / .8); border: 1px solid rgb(45 212 191 / .5); border-radius: 8px; padding: 4px 10px; display: flex; align-items: center; gap: 8px; }
+.osd i { width: 10px; height: 10px; border-radius: 50%; background: var(--rojo); }
+.etq { position: absolute; bottom: -42px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 22px; color: var(--suave); white-space: nowrap; }
+.ruta { display: flex; align-items: center; gap: 12px; }
+.ruta .chip { font-size: 22px; padding: 8px 16px; }
+.ruta .ico { font-size: 30px; color: var(--suave); }
+.ruta .chip .ico { font-size: 24px; color: inherit; vertical-align: -4px; margin-right: 6px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ tailscale status</p>
+  <h1>Mi PC de casa, en la pantalla de la Ally.<span class="pero">Desde otra red. Sin salir de casa.</span></h1>
+</div>
+<div class="esc">
+  <div class="ally">
+    <div class="lado"><span class="stick"></span><span class="cruz"><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5z"/></svg></span></div>
+    <div class="pantalla">
+      <svg class="paisaje" viewBox="0 0 450 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="350" cy="70" r="26" stroke="#f5b942" stroke-width="3"/>
+        <path d="M0 200 L90 120 L150 170 L240 80 L330 175 L390 140 L450 185" stroke="#2dd4bf" stroke-width="3"/>
+        <path d="M0 235 L120 190 L220 225 L320 195 L450 230" stroke="#79c0ff" stroke-width="3" opacity=".7"/>
+        <path d="M215 150 v-22 m-11 11 h22" stroke="#f3f5f7" stroke-width="2.5" opacity=".9"/>
+      </svg>
+      <span class="osd"><i></i>Moonlight · Torre</span>
+    </div>
+    <div class="lado"><span class="botones"><i></i><i></i><i></i><i></i></span><span class="stick"></span></div>
+    <span class="etq">ROG Ally · con Linux</span>
+  </div>
+  <div class="ruta">
+    <span class="chip ambar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>hotspot del móvil</span>
+    <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <span class="chip">Tailscale</span>
+    <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <span class="chip">Torre · Sunshine</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

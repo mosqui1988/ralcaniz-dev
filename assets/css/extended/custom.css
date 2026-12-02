@@ -268,41 +268,24 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ---------- Decoración: fondo, tarjetas-ventana, tags y laterales ---------- */
 
-/* Fondo: cuadrícula tenue + resplandor de acento arriba (en vez de color plano).
+/* Fondo: liso, con un resplandor suave del color de acento arriba (sin cuadrícula: menos ruido).
    `body.list` hace falta porque el tema fija un fondo plano en las listas. */
 :root body,
 :root body.list {
   background-color: var(--theme);
   background-image:
-    radial-gradient(ellipse 70% 40% at 50% -5%,
-      color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--primary) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--primary) 8%, transparent) 1px, transparent 1px);
-  background-size: auto, 32px 32px, 32px 32px;
-  background-attachment: fixed;
+    radial-gradient(ellipse 80% 420px at 50% -120px,
+      color-mix(in srgb, var(--accent) 16%, transparent), transparent 100%);
+  background-repeat: no-repeat;
 }
 
-/* Tarjetas como ventana de terminal: barra superior con tres puntos. */
+/* Tarjetas: fondo propio y sombra suave (sin la barra de «ventana», que repetida era ruido). */
 .post-entry {
   position: relative;
-  padding-top: 2.6rem;
   background: var(--entry);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--primary) 4%, transparent),
               0 8px 24px -12px rgb(0 0 0 / 0.25);
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.post-entry::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1.9rem;
-  border-bottom: 1px solid var(--border);
-  border-radius: var(--radius) var(--radius) 0 0;
-  background:
-    radial-gradient(circle 5px at 1.1rem 50%, #ff5f56 98%, transparent 100%),
-    radial-gradient(circle 5px at 2.3rem 50%, #ffbd2e 98%, transparent 100%),
-    radial-gradient(circle 5px at 3.5rem 50%, #27c93f 98%, transparent 100%),
-    color-mix(in srgb, var(--primary) 4%, transparent);
 }
 .post-entry:hover {
   transform: translateY(-2px);
@@ -340,38 +323,6 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 4px;
   color: var(--accent);
   font-family: var(--mono);
-}
-
-/* Laterales (solo pantallas anchas): números de línea a la izquierda y un
-   fragmento de código a la derecha, fijos y muy tenues. */
-@media (min-width: 1400px) {
-  body::before,
-  body::after {
-    position: fixed;
-    top: 5rem;
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    line-height: 1.9;
-    white-space: pre;
-    color: var(--secondary);
-    opacity: 0.35;
-    pointer-events: none;
-    user-select: none;
-  }
-  body::before {
-    content: '01\A 02\A 03\A 04\A 05\A 06\A 07\A 08\A 09\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20\A 21\A 22\A 23\A 24\A 25' / '';
-    left: calc(50% - 560px);
-    padding-right: 1rem;
-    border-right: 1px dashed var(--border);
-    text-align: right;
-  }
-  body::after {
-    content: 'const dev = {\A  nombre: "Rubén",\A  antes: "camionero",\A  ahora: "DAM + Linux",\A  homelab: true,\A  cafe: Infinity,\A};\A\A// aprendiendo\A// en público' / '';
-    right: calc(50% - 690px);
-    width: 14rem;
-    color: var(--accent);
-    opacity: 0.4;
-  }
 }
 
 /* ---------- Portada: presentación y destacados ---------- */
@@ -838,5 +789,194 @@ h1, h2, h3, h4, h5, h6 {
 /* Página /webs/: tarjetas de webs hechas (reutiliza .proyecto) */
 .proyecto--web .proyecto__imagen img { image-rendering: auto; object-position: top; }
 .proyecto__tipo { margin: -.3rem 0 0; font-size: .82rem; font-weight: 600; color: var(--accent); }
-.proyecto--proxima { border-style: dashed; justify-content: center; background: transparent; }
+.proyecto--proxima { border: 2px dashed color-mix(in srgb, var(--accent) 45%, var(--border)); justify-content: center; background: color-mix(in srgb, var(--accent) 4%, transparent); box-shadow: none; }
+.proyecto--proxima:hover { transform: none; }
+.proxima__prompt { margin: 0 0 .4rem; font-family: var(--mono); font-size: .85rem; color: var(--secondary); }
+.proxima__prompt span:first-child { color: var(--accent); }
+.proxima__cursor { color: var(--accent); animation: cursor-blink 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .proxima__cursor { animation: none; } }
 .proyecto--proxima .proyecto__cuerpo { justify-content: center; text-align: center; }
+
+/* ---------- Pulido 2026-12-02 ---------- */
+
+/* Listas, portada, Proyectos y Webs más anchas en ordenador; los posts mantienen 720 px para leer bien. */
+@media (min-width: 900px) {
+  body.list .main,
+  .main:has(.proyectos__grid) {
+    max-width: calc(880px + var(--gap) * 2);
+  }
+}
+
+/* Móvil: el menú sigue en varias líneas (para que no se esconda nada), pero más compacto,
+   y sin la frase de debajo, que repetía lo que ya dice la portada. */
+@media (max-width: 720px) {
+  .header-subtitle { display: none; }
+  #menu a { font-size: 0.88rem; }
+  #menu li { margin-inline-end: 12px; line-height: 1.9rem; }
+  .header-nav { padding-bottom: 0.2rem; }
+}
+
+/* Ordenador: en las listas, tarjetas con la imagen a la izquierda y el texto a la derecha
+   (con el ancho nuevo, la imagen encima ocupaba media pantalla por post). */
+@media (min-width: 900px) {
+  .list .post-entry:has(.entry-cover) {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    column-gap: 1.5rem;
+    align-content: start;
+  }
+  .list .post-entry:has(.entry-cover) > :not(.entry-cover):not(.entry-link) { grid-column: 2; }
+  .list .post-entry .entry-cover {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    margin: 0;
+    aspect-ratio: 1.91 / 1;
+    align-self: start;
+    border-radius: 8px;
+  }
+  .list .post-entry .entry-cover img { object-position: center; }
+  .list .post-entry:has(.entry-cover) .entry-header h2 { font-size: 1.3rem; }
+}
+
+/* ---------- Portada 2026-12: presentación con terminal ---------- */
+.inicio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 2.2rem;
+  align-items: center;
+  margin: 1rem 0 1.4rem;
+  padding: 2.2rem 0 1rem;
+}
+.inicio__prompt { margin: 0 0 .5rem; font-family: var(--mono); font-size: .85rem; color: var(--secondary); }
+.inicio__prompt span { color: var(--accent); }
+.inicio__nombre {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.inicio__rol {
+  margin: .5rem 0 1rem;
+  font-family: var(--mono);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: var(--accent);
+}
+.inicio__cursor { animation: cursor-blink 1.1s steps(1) infinite; margin-left: 2px; }
+.inicio__tagline { margin: 0 0 1.4rem; font-size: 1.05rem; line-height: 1.6; color: var(--content); max-width: 34rem; }
+.inicio__acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
+.boton {
+  display: inline-flex; align-items: center;
+  padding: .55rem 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 8px;
+  font-family: var(--mono); font-size: .9rem; font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: none;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.boton:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.boton--principal { background: var(--accent); border-color: var(--accent); color: var(--theme); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
+.boton--principal:hover { background: color-mix(in srgb, var(--accent) 88%, var(--primary)); color: var(--theme); }
+.boton--fantasma { background: transparent; border-color: var(--border); color: var(--primary); }
+.inicio__redes { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; font-family: var(--mono); font-size: .82rem; }
+.inicio__redes a { color: var(--secondary); box-shadow: none; }
+.inicio__redes a:hover { color: var(--accent); }
+
+/* La ventana de terminal (siempre oscura, en claro y en oscuro) */
+.terminal {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid #263040;
+  box-shadow: 0 30px 60px -25px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .03) inset;
+  transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  transition: transform .4s ease;
+}
+.terminal:hover { transform: none; }
+.terminal__barra {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .45rem .8rem;
+  background: #161b22;
+  border-bottom: 1px solid #263040;
+  font-family: var(--mono); font-size: .75rem; color: #8b949e;
+}
+.terminal__foto { width: 22px; height: 22px; border-radius: 50%; margin: 0; object-fit: cover; border: 1px solid #2dd4bf; }
+.terminal__cuerpo { padding: 1rem 1.1rem 1.1rem; font-family: var(--mono); font-size: .82rem; line-height: 1.75; color: #c9d1d9; }
+.terminal__cuerpo p { margin: 0; }
+.terminal b { color: #2dd4bf; font-weight: 700; }
+.terminal .t-out { color: #8b949e; }
+.terminal i { font-style: normal; color: #2dd4bf; }
+.terminal u { text-decoration: none; color: #79c0ff; }
+.terminal em { font-style: normal; color: #3fb950; }
+.t-cursor { color: #2dd4bf; animation: cursor-blink 1.1s steps(1) infinite; }
+.t-l { opacity: 0; animation: t-aparece .01s linear forwards; animation-delay: calc(var(--i) * .45s + .3s); }
+@keyframes t-aparece { to { opacity: 1; } }
+
+/* Cifras */
+.cifras {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: .8rem; list-style: none; margin: 0 0 1.2rem; padding: 0;
+}
+.cifras li {
+  padding: .9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  text-align: center;
+}
+.cifras strong { display: block; font-family: var(--mono); font-size: 1.7rem; line-height: 1.1; color: var(--accent); }
+.cifras span { font-size: .8rem; color: var(--secondary); }
+
+/* Web destacada en portada */
+.web-destacada {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.web-destacada:hover { border-color: var(--accent); transform: translateY(-2px); }
+.web-destacada__imagen { display: block; box-shadow: none; line-height: 0; }
+.web-destacada__imagen img { width: 100%; height: 100%; object-fit: cover; object-position: top left; margin: 0; border-radius: 0; }
+.web-destacada__texto { display: flex; flex-direction: column; gap: .55rem; padding: 1.2rem 1.3rem; }
+.web-destacada__texto .proyecto__tipo { margin: 0; }
+
+@media (max-width: 760px) {
+  .inicio { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 1rem; }
+  .terminal { transform: none; }
+  .cifras { grid-template-columns: repeat(2, 1fr); }
+  .web-destacada { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-l { opacity: 1; animation: none; }
+  .t-cursor, .inicio__cursor { animation: none; }
+  .terminal, .terminal:hover, .boton:hover, .web-destacada:hover { transform: none; }
+}
+
+/* Barra de progreso de lectura en los posts (sin JS; los navegadores sin soporte simplemente no la ven) */
+@supports (animation-timeline: scroll()) {
+  body:not(.list) .post-single::before {
+    content: '';
+    position: fixed; inset: 0 0 auto 0;
+    height: 3px; z-index: 100;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #79c0ff));
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: progreso-lectura linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progreso-lectura { to { transform: scaleX(1); } }
+}
+.inicio__yo { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.inicio__yo .inicio__prompt { margin: 0; }
+.inicio__foto { width: 64px; height: 64px; margin: 0; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+@media (max-width: 760px) {
+  .terminal__cuerpo p { white-space: normal; }
+  .terminal__cuerpo { font-size: .78rem; }
+}
+.webs-inicio { margin-bottom: 2rem; }

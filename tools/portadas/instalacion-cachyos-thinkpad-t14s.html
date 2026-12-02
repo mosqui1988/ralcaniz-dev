@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 78px; text-wrap: balance; }
+.esc { position: relative; }
+.ventana .barra { display: flex; justify-content: space-between; align-items: center; }
+.ventana .barra .pts { display: flex; gap: 10px; }
+.ventana .barra .pts i { width: 14px; height: 14px; border-radius: 50%; background: var(--borde); display: block; }
+.terminal { font-size: 25px; line-height: 1.6; padding: 24px 28px; }
+.terminal div { white-space: nowrap; }
+.err { text-decoration: underline wavy var(--rojo); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.tecla { position: absolute; right: -26px; bottom: -58px; display: flex; align-items: center; gap: 18px; padding: 18px 24px; }
+.tecla .k { width: 74px; height: 74px; border: 2px solid var(--suave); border-bottom-width: 6px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-size: 38px; color: var(--texto); }
+.tecla .k.mal { border-color: var(--rojo); color: var(--rojo); }
+.tecla .flecha { font-size: 44px; color: var(--suave); }
+.tecla p { font-family: var(--mono); font-size: 22px; color: var(--suave); line-height: 1.35; margin-left: 6px; }
+.chips { display: flex; gap: 12px; margin-bottom: 26px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ cat /sys/power/mem_sleep</p>
+  <h1>Cifrado completo en un ThinkPad.<span class="pero">El teclado en inglés casi me gana.</span></h1>
+</div>
+<div class="esc">
+  <div class="chips"><span class="chip">LUKS2</span><span class="chip">btrfs</span><span class="chip">Limine</span></div>
+  <div class="ventana">
+    <div class="barra"><span>liveuser@CachyOS</span><span class="pts"><i></i><i></i><i></i></span></div>
+    <div class="terminal">
+      <div><span class="p">$</span> cat /sys/power/<span class="err">nem</span>_sleep</div>
+      <div class="mal">No such file or directory</div>
+      <div><span class="p">$</span> ls <span class="err">sys</span>/power</div>
+      <div class="mal">cannot access 'sys/power'</div>
+      <div><span class="p">$</span> cat /sys/power/mem_sleep</div>
+      <div class="ok">[s2idle]</div>
+    </div>
+  </div>
+  <div class="caja tecla">
+    <span class="k">-</span><span class="flecha"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="k mal">/</span>
+    <p>live con<br>teclado US</p>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

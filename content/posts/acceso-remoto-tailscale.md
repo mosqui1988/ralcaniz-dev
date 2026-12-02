@@ -5,6 +5,10 @@ draft: false
 tags: ["linux", "redes", "tailscale", "homelab"]
 series: ["Mi homelab"]
 description: "La historia real de cómo quise jugar desde casa de mi madre y terminé aprendiendo sobre VPNs, firewalls y CGNAT por el camino."
+cover:
+  image: "/img/portadas/acceso-remoto-tailscale.webp"
+  alt: "Portada: Cómo monté acceso remoto a mi PC (y acabé reseteando el router sin querer)"
+  hiddenInSingle: true
 ---
 
 ## El problema: quiero jugar en casa de mi madre

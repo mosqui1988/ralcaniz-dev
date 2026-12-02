@@ -5,6 +5,10 @@ draft: false
 description: "Cómo fui, paso a paso, montando un pequeño servidor casero para poder encender mi PC principal estando fuera de casa. Con tropiezos, un experimento que no salió, y bastante vocabulario nuevo explicado sobre la marcha."
 tags: ["homelab", "redes", "tailscale"]
 series: ["Mi homelab"]
+cover:
+  image: "/img/portadas/servidor-bridge-wol.webp"
+  alt: "Portada: Le di vida a un PC de hace once años para poder encender el otro desde el sofá (o desde el fin del mundo)"
+  hiddenInSingle: true
 ---
 
 Anoche, pasada la medianoche, estaba tumbado en el sofá con el móvil en la mano. Había apagado el WiFi a propósito y activado los datos móviles, porque quería hacer la prueba de verdad, no una versión facilona con trampa. Escribí un comando, pulsé Enter, y esperé.

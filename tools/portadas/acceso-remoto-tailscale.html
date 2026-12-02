@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.esc { position: relative; height: 640px; }
+.disp { position: absolute; top: 30px; width: 290px; text-align: center; }
+.disp .caja { display: grid; place-items: center; height: 230px; font-size: 140px; color: var(--acento); }
+.disp p { margin-top: 16px; font-family: var(--mono); font-size: 26px; color: var(--suave); }
+.pc { left: 0; } .movil { right: 0; }
+.tunel { position: absolute; left: 290px; right: 290px; top: 145px; border-top: 5px dashed var(--acento); }
+.tunel .chip { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); background: var(--fondo); }
+.router { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); width: 560px; }
+.router .caja { border-color: var(--rojo); display: flex; align-items: center; gap: 26px; color: var(--rojo); font-size: 96px; }
+.router .caja p { font-family: var(--mono); font-size: 28px; line-height: 1.4; white-space: nowrap; }
+.ip { margin-top: 6px; font-size: 22px; color: var(--suave); }
+</style></head><body>
+<div>
+  <p class="kicker">$ sudo tailscale up</p>
+  <h1>Quería jugar desde fuera de casa.<span class="pero">Acabé reseteando el router.</span></h1>
+</div>
+<div class="esc">
+  <div class="disp pc"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div><p>mi PC · en casa</p></div>
+  <div class="tunel"><span class="chip">VPN privada</span></div>
+  <div class="disp movil"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><p>móvil · con datos</p></div>
+  <div class="router"><div class="caja"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 16.5h.01M11 16.5h.01M8 13l-2-6M16 13l2-6"/><path d="M3.5 4a7 7 0 0 1 4 0"/></svg><p>router<br>⟲ reset de fábrica</p></div></div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

@@ -4,6 +4,10 @@ date: 2026-10-29T21:31:49+01:00
 draft: false
 tags: ["hardware", "linux", "seguridad"]
 description: "Iba a recogerlo un conocido en Madrid y acabé yendo yo a Dénia. Esto es lo que comprobé del ThinkPad T14s antes de pagar: garantía, BIOS, Absolute y batería."
+cover:
+  image: "/img/portadas/portatil-segunda-mano.webp"
+  alt: "Portada: Me compré un portátil de empresa de segunda mano (y esto es lo que miré antes de pagar)"
+  hiddenInSingle: true
 ---
 
 Hay planes que salen a la primera y planes que acaban con un viaje a Dénia. Este fue de los segundos.

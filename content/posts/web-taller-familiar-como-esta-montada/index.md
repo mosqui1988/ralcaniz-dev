@@ -3,6 +3,11 @@ title: "Hice la web de un taller familiar: cómo está montada, cuánto cuesta y
 date: 2026-12-02T20:35:00+01:00
 draft: false
 tags: ["web", "ia"]
+cover:
+  image: "portada-escritorio.webp"
+  alt: "Portada de herranzmasia.com: la fachada del taller con el título y los botones de llamar y WhatsApp"
+  relative: true
+  hiddenInSingle: true
 description: "La web de Herranz Masia, un taller mecánico de Riola (Valencia): estática, sin WordPress y casi sin coste. La arquitectura, las fotos retocadas con IA local, el SEO y los fallos que me tocó arreglar."
 ---
 
@@ -37,7 +42,7 @@ Cliente (móvil/PC)
       ▼
  Worker de assets  ──►  archivos estáticos (HTML, CSS, JS, fotos .webp)
 
- Correo:  info@dominio ──► Email Routing ──► un Worker ──► los buzones de los dueños
+ Correo:  info@ ──► Email Routing ──► Worker ──► buzones de los dueños
 ```
 
 - **Dominio y DNS** en Cloudflare Registrar (unos 11 dólares al año).
