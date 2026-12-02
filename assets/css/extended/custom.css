@@ -745,3 +745,29 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .term-card__body .cur { animation: none; }
 }
+
+/* ===== Mejora profesional (2026-12-02) ===== */
+
+/* 404 con el tono de la web */
+.error404 { max-width: 640px; margin: 64px auto; padding: 0 16px; }
+.error404__prompt { font-family: var(--mono); color: var(--accent); font-size: .9rem; }
+.error404__title { font-size: 2.2rem; margin: 8px 0 16px; }
+.error404__text { color: var(--secondary); line-height: 1.7; }
+.error404__links { list-style: none; padding: 0; }
+
+/* Cierre al final de cada post */
+.post-cierre {
+  margin: 48px 0 8px; padding: 20px 22px;
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: 8px; background: var(--entry);
+}
+.post-cierre__prompt { font-family: var(--mono); color: var(--accent); font-size: .85rem; margin: 0 0 6px; }
+.post-cierre__text { margin: 0 0 14px; }
+.post-cierre__links, .error404__links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.error404__links { margin-top: 28px; }
+.post-cierre__links a, .error404__links a {
+  font-family: var(--mono); font-size: .85rem; padding: 4px 10px;
+  border: 1px solid var(--border); border-radius: 4px; text-decoration: none; box-shadow: none;
+}
+.post-cierre__links a:hover, .error404__links a:hover { border-color: var(--accent); }
+

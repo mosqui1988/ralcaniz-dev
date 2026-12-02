@@ -1,0 +1,12 @@
+{{- define "main" }}
+<section class="error404">
+  <p class="error404__prompt">$ cd {{ "{{" }} la página que buscabas {{ "}}" }}</p>
+  <h1 class="error404__title">404: aquí no hay nada</h1>
+  <p class="error404__text">bash: no such file or directory. Puede que la haya movido, que el enlace esté mal o que nunca existiera. No pasa nada, a mí también me pasa con mis propios servidores.</p>
+  <ul class="error404__links">
+    <li><a href="{{ "" | relURL }}">Volver a la portada</a></li>
+    <li><a href="{{ "posts/" | relURL }}">Ver todos los posts</a></li>
+    <li><a href="{{ "buscar/" | relURL }}">Buscar</a></li>
+  </ul>
+</section>
+{{- end }}

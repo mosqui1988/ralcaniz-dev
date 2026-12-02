@@ -16,6 +16,26 @@ theme = 'PaperMod'
   ShowPostNavLinks = true
   featured = ["servidor-bridge-wol", "creia-que-lo-tenia-blindado", "acceso-remoto-tailscale"]
   images = ["img/og-image.jpg"]
+  ShowToc = true
+  TocOpen = false
+  ShowBreadCrumbs = true
+  ShowWordCount = false
+  [params.schema]
+    publisherType = "Person"
+    sameAs = ["https://es.linkedin.com/in/ralcaniz", "https://github.com/mosqui1988"]
+  [params.footer]
+    text = "[RSS](/index.xml) · [GitHub](https://github.com/mosqui1988) · [LinkedIn](https://es.linkedin.com/in/ralcaniz) · [Correo](mailto:ruben@ralcaniz.dev)"
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 2
+    keys = ["title", "summary", "content"]
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
 
 [[menu.main]]
   name = "Sobre mí"
@@ -36,3 +56,8 @@ theme = 'PaperMod'
 name = "Impresión 3D"
 url = "/impresion-3d/"
 weight = 25
+
+[[menu.main]]
+name = "Buscar"
+url = "/buscar/"
+weight = 30

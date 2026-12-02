@@ -1,0 +1,12 @@
+{{- if and (eq .Kind "page") (eq .Section "posts") }}
+<aside class="post-cierre" aria-label="Seguir leyendo">
+  <p class="post-cierre__prompt">$ echo "¿y ahora qué?"</p>
+  <p class="post-cierre__text">¿Te ha servido, lo harías de otra forma o he metido la pata en algo? Escríbeme: leo todos los correos y corrijo lo que haga falta.</p>
+  <p class="post-cierre__links">
+    <a href="mailto:ruben@ralcaniz.dev">Escribirme</a>
+    <a href="https://es.linkedin.com/in/ralcaniz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="{{ "index.xml" | relURL }}">Seguir por RSS</a>
+    <a href="{{ "archivo/" | relURL }}">Todos los posts</a>
+  </p>
+</aside>
+{{- end }}
