@@ -834,3 +834,9 @@ h1, h2, h3, h4, h5, h6 {
   #menu li { margin-inline-end: 14px; line-height: 2.2rem; }
   #menu { margin-bottom: .4rem; }
 }
+
+/* Página /webs/: tarjetas de webs hechas (reutiliza .proyecto) */
+.proyecto--web .proyecto__imagen img { image-rendering: auto; object-position: top; }
+.proyecto__tipo { margin: -.3rem 0 0; font-size: .82rem; font-weight: 600; color: var(--accent); }
+.proyecto--proxima { border-style: dashed; justify-content: center; background: transparent; }
+.proyecto--proxima .proyecto__cuerpo { justify-content: center; text-align: center; }

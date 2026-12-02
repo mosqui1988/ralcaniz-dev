@@ -1,0 +1,38 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+<section class="proyectos webs">
+  <div class="proyectos__grid">
+    {{- range hugo.Data.webs }}
+    {{- $w := . }}
+    {{- $post := site.GetPage (printf "/posts/%s" $w.post) }}
+    <article class="proyecto proyecto--web">
+      {{- with $post }}{{ with .Resources.GetMatch $w.imagen }}
+      {{- $mini := .Resize "720x webp q80" }}
+      <a class="proyecto__imagen" href="{{ $w.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img src="{{ $mini.RelPermalink }}" width="{{ $mini.Width }}" height="{{ $mini.Height }}" alt="" loading="lazy">
+      </a>
+      {{- end }}{{ end }}
+      <div class="proyecto__cuerpo">
+        <h2 class="proyecto__nombre"><a href="{{ $w.url }}" target="_blank" rel="noopener">{{ $w.nombre }}</a></h2>
+        <p class="proyecto__tipo">{{ $w.tipo }}</p>
+        <p class="proyecto__que">{{ $w.que }}</p>
+        <ul class="card-tags">{{ range $w.stack }}<li>{{ . }}</li>{{ end }}</ul>
+        <p class="proyecto__enlaces">
+          <a href="{{ $w.url }}" target="_blank" rel="noopener">Ver la web</a>
+          {{- with $post }}<a href="{{ .RelPermalink }}">Cómo la hice</a>{{ end }}
+        </p>
+      </div>
+    </article>
+    {{- end }}
+    <article class="proyecto proyecto--proxima" aria-label="Próxima web">
+      <div class="proyecto__cuerpo">
+        <h2 class="proyecto__nombre">La siguiente, en camino</h2>
+        <p class="proyecto__que">Otro negocio de la comarca, a punto de salir. La pondré aquí con su «cómo la hice».</p>
+      </div>
+    </article>
+  </div>
+</section>
+{{- end }}
