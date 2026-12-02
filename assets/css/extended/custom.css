@@ -80,9 +80,6 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   margin: 0 auto 1.5rem auto;
 }
-.post-content img[src*="banner-sobre-mi"] {
-  max-width: 100%;
-}
 .linkedin-button {
   display: inline-flex;
   align-items: center;
