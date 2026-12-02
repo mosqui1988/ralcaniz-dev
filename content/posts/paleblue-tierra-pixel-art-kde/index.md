@@ -17,7 +17,7 @@ Después de [PixelZen]({{< ref "pixelzen-escritorio-kde-pixel-art" >}}) (Japón 
 
 No es una imagen: **el día y la noche avanzan con la hora real**, y el Sol, la Luna y los planetas están **donde están de verdad** en mi cielo.
 
-{{< captura wide="true" src="vuelta.gif" alt="Una vuelta al mundo: América de noche, Asia y vuelta a Europa" caption="Una vuelta al mundo. Pasa cada 30 minutos, o cuando tú quieras" >}}
+{{< animacion src="vuelta" alt="Una vuelta al mundo: América de noche, Asia y vuelta a Europa" caption="Una vuelta al mundo. Pasa cada 30 minutos, o cuando tú quieras" >}}
 
 ## Si solo quieres instalarlo
 
@@ -36,9 +36,9 @@ No es una imagen: **el día y la noche avanzan con la hora real**, y el Sol, la 
 - **Ir a cualquier sitio**: escribes una ciudad y la Tierra rueda hasta allí.
 - 6 idiomas, y todo lo que usa internet viene **apagado** hasta que tú lo activas.
 
-{{< captura src="lanzamiento.gif" alt="Lanzamiento de demostración desde Florida: cuenta atrás, despegue y estela" caption="Un lanzamiento de demostración desde Cabo Cañaveral" >}}
+{{< animacion src="lanzamiento" alt="Lanzamiento de demostración desde Florida: cuenta atrás, despegue y estela" caption="Un lanzamiento de demostración desde Cabo Cañaveral" >}}
 
-{{< captura src="viaje.gif" alt="La Tierra rueda de Madrid a Tokio" caption="IR A: de Madrid a Tokio" >}}
+{{< animacion src="viaje" alt="La Tierra rueda de Madrid a Tokio" caption="IR A: de Madrid a Tokio" >}}
 
 ## Lo que me salió mal (y aprendí)
 

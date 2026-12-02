@@ -17,7 +17,7 @@ Hace poco te enseñé [PixelZen]({{< ref "pixelzen-escritorio-kde-pixel-art" >}}
 
 Se llama **NeonGrid**, se instala en un minuto, **no necesita `sudo` ni permisos de nada**, y lo puedes quitar con un clic. Este artículo es el cómo y el porqué, con lo que me salió mal por el camino.
 
-{{< captura wide="true" src="noche.gif" alt="La ciudad de noche con lluvia, coches, un tren elevado, carteles con datos reales y un zepelín flotando" caption="NeonGrid de noche. Los datos de la captura son de demostración" >}}
+{{< animacion src="noche" alt="La ciudad de noche con lluvia, coches, un tren elevado, carteles con datos reales y un zepelín flotando" caption="NeonGrid de noche. Los datos de la captura son de demostración" >}}
 
 ## Si solo quieres instalarlo
 
@@ -61,15 +61,16 @@ Todo empezó con una imagen de referencia: una ciudad japonesa de noche, mojada,
 
 El fondo no es una imagen: sigue al sol de tu ciudad. Los cálculos se hacen **en tu equipo** con la fecha y tu zona horaria (si quieres afinar, puedes poner tus coordenadas; no salen de tu ordenador). De ahí sale el modo del cielo (noche, amanecer, día, atardecer), el **sol** y la **luna**, con su fase de verdad.
 
-{{< captura wide="true" src="ciclo-24h.gif" alt="Un día completo en 10 segundos: amanecer, día, atardecer y noche con el sol y la luna cruzando el cielo" caption="24 horas en 10 segundos" >}}
+{{< animacion src="ciclo-24h" alt="Un día completo en 10 segundos: amanecer, día, atardecer y noche con el sol y la luna cruzando el cielo" caption="24 horas en 10 segundos" >}}
 
 Cuatro momentos, grabados tal cual (se mueven la lluvia, los coches, el tren, las luces y el zepelín):
 
-| Amanecer | Día |
-|---|---|
-| ![Amanecer](amanecer.gif) | ![Día](dia.gif) |
-| **Atardecer** | **Noche** |
-| ![Atardecer](atardecer.gif) | ![Noche](noche.gif) |
+{{< animaciones >}}
+{{< animacion src="amanecer" alt="La ciudad al amanecer" caption="Amanecer" >}}
+{{< animacion src="dia" alt="La ciudad de día" caption="Día" >}}
+{{< animacion src="atardecer" alt="La ciudad al atardecer" caption="Atardecer" >}}
+{{< animacion src="noche" alt="La ciudad de noche" caption="Noche" >}}
+{{< /animaciones >}}
 
 Un detalle que me costó: el sol y la luna **salen por detrás de los edificios**. Para eso el sol y la luna no están en la imagen, los dibuja el shader, y solo donde el mapa de profundidad dice «aquí hay cielo». Si no, se pintarían encima de los rascacielos.
 

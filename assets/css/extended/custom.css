@@ -771,3 +771,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 .post-cierre__links a:hover, .error404__links a:hover { border-color: var(--accent); }
 
+
+/* Animaciones (antes GIF) */
+.animacion__video { display: block; width: 100%; height: auto; border-radius: 6px; background: #0b0f14; }
+.animaciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.animaciones .captura { margin: 0; }
+@media (max-width: 520px) { .animaciones { grid-template-columns: 1fr; } }

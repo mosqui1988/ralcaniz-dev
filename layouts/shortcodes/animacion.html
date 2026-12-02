@@ -1,0 +1,13 @@
+{{- /* Vídeo corto en bucle que sustituye a un GIF. Uso: {{< animacion src="noche" alt="…" caption="…" wide="true" >}}
+     Necesita src.mp4 y src-poster.webp en la carpeta del post. Se carga al acercarse a la pantalla
+     y no se reproduce solo si el sistema pide menos movimiento. */ -}}
+{{- $base := .Get "src" -}}
+{{- $mp4 := .Page.Resources.GetMatch (printf "%s.mp4" $base) -}}
+{{- $poster := .Page.Resources.GetMatch (printf "%s-poster.webp" $base) -}}
+{{- if not $mp4 }}{{ errorf "animacion: falta %s.mp4 en %s" $base .Page.File.Path }}{{ end -}}
+<figure class="captura animacion">
+  <video class="animacion__video" data-src="{{ $mp4.RelPermalink }}" muted loop playsinline preload="none"
+    {{- with $poster }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}
+    aria-label="{{ .Get "alt" }}"></video>
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
