@@ -6,6 +6,7 @@ description: "> **En corto:** revisé mi servidor de casa, cerré tres puertas y
 
 Quería saber si lo que tengo montado en casa es seguro. Qué encontré en mi servidor, qué arreglé, dónde me equivoqué y qué sigue pendiente."
 tags: ["seguridad", "homelab", "linux"]
+series: ["Mi homelab"]
 cover:
   image: "portada.png"
   alt: "Tres puertas cerradas con candado: lo que arreglé en mi servidor"

@@ -1,3 +1,15 @@
+{{- with .GetTerms "series" }}{{ range first 1 . }}
+{{- $serie := . }}
+{{- $capitulos := $serie.Pages.ByDate }}
+<nav class="serie" aria-label="Serie {{ $serie.Title }}">
+  <p class="serie__titulo">Este post es parte de la serie <a href="{{ $serie.RelPermalink }}">{{ $serie.Title }}</a></p>
+  <ol class="serie__lista">
+    {{- range $capitulos }}
+    <li>{{ if eq .RelPermalink $.RelPermalink }}<strong aria-current="page">{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}{{ end }}
 {{- if and (eq .Kind "page") (eq .Section "posts") }}
 <aside class="post-cierre" aria-label="Seguir leyendo">
   <p class="post-cierre__prompt">$ echo "¿y ahora qué?"</p>

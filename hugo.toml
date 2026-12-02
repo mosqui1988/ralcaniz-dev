@@ -2,14 +2,16 @@ baseURL = 'https://ralcaniz.dev/'
 defaultContentLanguage = 'es'
 timeZone = 'Europe/Madrid'
 title = 'De Reparto a Root'
+capitalizeListTitles = false
 theme = 'PaperMod'
 
 [taxonomies]
   tag = "tags"
+  series = "series"
 
 [params]
   author = "Rubén Alcañiz"
-  description = "De camionero a desarrollador: aprendiendo Linux y programación desde cero."
+  description = "De la logística a los sistemas: Linux, homelab y seguridad, contado tal cual."
   disableSpecial1stPost = true
   ShowCodeCopyButtons = true
   ShowReadingTime = true
@@ -41,6 +43,11 @@ theme = 'PaperMod'
   name = "Sobre mí"
   url = "/sobre-mi/"
   weight = 10
+
+[[menu.main]]
+  name = "Proyectos"
+  url = "/proyectos/"
+  weight = 12
 
 [[menu.main]]
   name = "CV"

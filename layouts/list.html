@@ -67,6 +67,7 @@
     </p>
   </div>
 </section>
+{{ partial "proyectos.html" (dict "titulo" true) }}
 {{- with site.Params.featured }}
 <section class="featured">
   <h2 class="featured__title">Empieza por aquí</h2>
@@ -81,6 +82,12 @@
 {{- end }}
 {{- end }}
 
+{{- if and .IsHome (eq $paginator.PageNumber 1) }}
+<div class="seccion-cabecera">
+  <h2 class="seccion-titulo">Últimos posts</h2>
+  <a class="seccion-mas" href="{{ "archivo/" | relURL }}">Archivo completo →</a>
+</div>
+{{- end }}
 {{- $term := .Data.Term }}
 {{- range $index, $page := $paginator.Pages }}
 

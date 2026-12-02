@@ -3,6 +3,7 @@ title: "Cómo monté acceso remoto a mi PC (y acabé reseteando el router sin qu
 date: 2026-07-03
 draft: false
 tags: ["linux", "redes", "tailscale", "homelab"]
+series: ["Mi homelab"]
 description: "La historia real de cómo quise jugar desde casa de mi madre y terminé aprendiendo sobre VPNs, firewalls y CGNAT por el camino."
 ---
 

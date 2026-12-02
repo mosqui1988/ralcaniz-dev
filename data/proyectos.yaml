@@ -1,0 +1,19 @@
+# Proyectos destacados (portada y /proyectos/). Imagen: la portada del post.
+- nombre: PaleBlue
+  post: paleblue-tierra-pixel-art-kde
+  imagen: fondo.png
+  repo: https://github.com/mosqui1988/paleblue
+  que: La Tierra en pixel art como fondo de KDE Plasma 6, con el Sol, la Luna y los planetas en su sitio real, pasos de la ISS y lanzamientos de SpaceX en directo.
+  stack: [QML, GLSL, Python, KDE Plasma 6]
+- nombre: NeonGrid
+  post: neongrid-ciudad-cyberpunk-kde
+  imagen: noche.png
+  repo: https://github.com/mosqui1988/neongrid
+  que: Una ciudad cyberpunk animada donde cada cartel de neón enseña un dato real de tu equipo. Sol, luna, lluvia y un zepelín, sin sudo.
+  stack: [Python, Pillow, GLSL, QML]
+- nombre: PixelZen
+  post: pixelzen-escritorio-kde-pixel-art
+  imagen: escritorio-dia.png
+  repo: https://github.com/mosqui1988/pixelzen
+  que: Tema completo de Japón antiguo para KDE, con paisaje que sigue al sol de tu ciudad, iconos, cursor y un panel de datos adaptable. Paquete de 1 MB.
+  stack: [QML, Python, Bash, KDE Plasma 6]

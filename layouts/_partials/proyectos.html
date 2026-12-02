@@ -1,0 +1,53 @@
+{{- /* Tarjetas de proyectos. Uso: partial "proyectos.html" (dict "titulo" true) */ -}}
+<section class="proyectos"{{ if .titulo }} aria-labelledby="proyectos-titulo"{{ end }}>
+  {{- if .titulo }}
+  <div class="seccion-cabecera">
+    <h2 id="proyectos-titulo" class="seccion-titulo">Proyectos</h2>
+    <a class="seccion-mas" href="{{ "proyectos/" | relURL }}">Ver todos →</a>
+  </div>
+  {{- end }}
+  <div class="proyectos__grid">
+    {{- range hugo.Data.proyectos }}
+    {{- $p := . }}
+    {{- $post := site.GetPage (printf "/posts/%s" $p.post) }}
+    <article class="proyecto">
+      {{- with $post }}
+      {{- with .Resources.GetMatch $p.imagen }}
+      {{- $mini := .Resize "720x webp q78" }}
+      <a class="proyecto__imagen" href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ $mini.RelPermalink }}" width="{{ $mini.Width }}" height="{{ $mini.Height }}" alt="" loading="lazy">
+      </a>
+      {{- end }}
+      {{- end }}
+      <div class="proyecto__cuerpo">
+        <h3 class="proyecto__nombre">{{ with $post }}<a href="{{ .RelPermalink }}">{{ $p.nombre }}</a>{{ else }}{{ $p.nombre }}{{ end }}</h3>
+        <p class="proyecto__que">{{ $p.que }}</p>
+        <ul class="card-tags">{{ range $p.stack }}<li>{{ . }}</li>{{ end }}</ul>
+        <p class="proyecto__enlaces">
+          {{- with $post }}<a href="{{ .RelPermalink }}">Cómo lo hice</a>{{ end }}
+          {{- with $p.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Código en GitHub</a>{{ end }}
+        </p>
+      </div>
+    </article>
+    {{- end }}
+    {{- with site.GetPage "/series/mi-homelab" }}
+    <article class="proyecto proyecto--terminal">
+      <div class="proyecto__terminal" aria-hidden="true">
+        <p><span class="t-prompt">$</span> homelab --servicios</p>
+        <p><span class="t-ok">●</span> acceso remoto por VPN</p>
+        <p><span class="t-ok">●</span> encendido a distancia (WoL)</p>
+        <p><span class="t-ok">●</span> gestor de contraseñas propio</p>
+        <p><span class="t-ok">●</span> galería de fotos y copias cifradas</p>
+        <p><span class="t-ok">●</span> streaming de juegos</p>
+        <p><span class="t-ok">●</span> avisos y auditoría</p>
+      </div>
+      <div class="proyecto__cuerpo">
+        <h3 class="proyecto__nombre"><a href="{{ .RelPermalink }}">Mi homelab</a></h3>
+        <p class="proyecto__que">Un mini PC de 45 € convertido en servidor de casa: VPN, copias, contraseñas, fotos y streaming. Contado por capítulos, con los tropiezos.</p>
+        <ul class="card-tags"><li>Debian</li><li>Docker</li><li>Tailscale</li><li>Seguridad</li></ul>
+        <p class="proyecto__enlaces"><a href="{{ .RelPermalink }}">Leer la serie ({{ len .Pages }} posts)</a></p>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>

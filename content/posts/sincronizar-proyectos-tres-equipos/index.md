@@ -4,6 +4,7 @@ date: 2026-11-04T19:45:00+01:00
 draft: false
 description: "Quería guardar algo en la torre y encontrarlo en el portátil, en la misma carpeta. Cómo lo monté con Syncthing y un servidor, y los dos problemas que me encontré."
 tags: ["copias-de-seguridad", "docker", "homelab", "linux"]
+series: ["Mi homelab"]
 ---
 
 Tengo tres ordenadores: la torre, donde estudio DAM; un portátil, para cuando me muevo; y el servidor de casa, que está siempre encendido. Lo que quería era sencillo de decir: **que lo que guardo en uno aparezca solo en los otros dos, en la misma carpeta y con el mismo nombre**.
