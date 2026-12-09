@@ -10,7 +10,7 @@ comments: false
 
 Soy Rubén Alcañiz Meseguer. He trabajado en la logística del vidrio desde dentro y he pasado por casi todos los puestos: operario de fábrica en la preparación de expediciones, transportista con camión grúa, conductor de tráiler y responsable del equipo de logística. Un trabajo físico y con responsabilidad, donde aprendí a organizar, cumplir plazos y trabajar con equipos y procesos reales.
 
-Una lesión persistente en los brazos, derivada de la manipulación de cargas pesadas, me obligó a parar y a replantearme el camino. No fue una decisión con muchas alternativas — tocaba reinventarme, y decidí hacerlo hacia la informática y el desarrollo de software.
+Tras años de trabajo físico, decidí cambiar de rumbo y reinventarme hacia lo que más me engancha: la informática y el desarrollo de software.
 
 No parto completamente de cero. Hace años saqué el título de Técnico en Sistemas Microinformáticos y Redes y trabajé un tiempo dando soporte técnico — la vida me llevó por otro camino, pero esa base sigue ahí, y ahora quiero recuperarla y construir encima.
 

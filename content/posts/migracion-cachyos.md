@@ -23,9 +23,9 @@ Para entender por qué esto tiene gracia, hay que conocer un poco de contexto.
 
 Me llamo Rubén, tengo el FP de Sistemas Microinformáticos y Redes desde 2013, que en la práctica significó trabajar una temporada en la tienda de informática y patines de Javi, el informático del barrio. Lo de los patines no tiene nada que ver con la informática, pero así era el negocio. Siempre le estaré agradecido por dejarme hacer las prácticas allí y quedarse conmigo una temporada después, cuando no tenía trabajo suficiente para los dos.
 
-De ahí pasé a una cristalería. Y de la cristalería, al camión repartiendo cristales. Que es donde he estado los últimos años: cargando y descargando vidrio, haciendo fuerza donde no debía, hasta que mis brazos dijeron basta. El diagnóstico fue Epicondilitis lateral bilateral, que en cristiano significa que los tendones de ambos codos estaban hasta las narices y necesitaban descanso. Descanso obligatorio, indefinido y posiblemente crónico.
+De ahí pasé a una cristalería. Y de la cristalería, al camión repartiendo cristales. Que es donde he estado los últimos años: cargando y descargando vidrio, hasta que sentí que era el momento de cambiar de rumbo.
 
-Así que de repente tenía tiempo. Mucho tiempo. Y un PC con Linux a medias que llevaba meses sin tocar en serio.
+Así que me puse a ello. Tenía un PC con Linux a medias que llevaba meses sin tocar en serio.
 
 ## La transición gradual (y la muerte del SSD)
 
