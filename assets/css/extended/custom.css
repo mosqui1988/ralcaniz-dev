@@ -988,6 +988,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 @media (max-width: 600px) {
   .gallery--movil.gallery--cols3 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .gallery--movil .gallery__item figcaption {
+    padding: 0.35rem 0.4rem;
+    font-size: 0.65rem;
   }
 }
