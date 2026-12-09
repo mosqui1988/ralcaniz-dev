@@ -6,6 +6,11 @@ description: "Guía de uso de Llevadera pantalla a pantalla: registrar el dolor,
 hidemeta: true
 disableShare: true
 comments: false
+hiddenInRss: true
+cover:
+  image: /llevadera/portada.jpg
+  hiddenInSingle: true
+  hiddenInList: true
 ---
 
 ← [Volver a Llevadera](/llevadera/)

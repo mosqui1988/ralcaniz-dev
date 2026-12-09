@@ -6,6 +6,11 @@ description: "Qué datos guarda Llevadera, dónde, cómo se protegen y para qué
 hidemeta: true
 disableShare: true
 comments: false
+hiddenInRss: true
+cover:
+  image: /llevadera/portada.jpg
+  hiddenInSingle: true
+  hiddenInList: true
 ---
 
 ← [Volver a Llevadera](/llevadera/)

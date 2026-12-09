@@ -5,13 +5,18 @@ description: "App Android gratuita para llevar el día a día del dolor crónico
 hidemeta: true
 disableShare: true
 comments: false
+hiddenInRss: true
+cover:
+  image: /llevadera/portada.jpg
+  hiddenInSingle: true
+  hiddenInList: true
 ---
 
 Quien convive con dolor crónico lo sabe: en la consulta hay diez minutos, y en esos diez minutos tienes que acordarte de cómo han ido las últimas semanas, qué te ha sentado bien, cuándo empezó lo de la rodilla y qué ibas a preguntar. **Llevadera** está hecha para eso: apuntar lo justo cada día, sin esfuerzo, y llegar al médico con datos en vez de con recuerdos.
 
 Es una app para Android **gratis, completa y sin anuncios**. No tiene cuentas, ni servidores, ni permiso para usar internet: **lo que apuntas se queda en tu móvil**.
 
-> **Estado: en pruebas.** Todavía no está en Google Play. Si quieres probarla antes que nadie, escribe a **llevadera@ralcaniz.dev** con el correo de tu cuenta de Google y te apunto (Google pide un grupo de probadores antes de publicar una app).
+> **Estado: en pruebas.** Todavía no está en Google Play y **busco probadores**. Si tienes un móvil Android, mira [cómo apuntarte](#quieres-probarla): son cinco minutos y dos semanas con la app instalada.
 
 {{< gallery cols="3" movil="true" >}}
 {{< foto src="/llevadera/hoy.webp" alt="Pantalla Hoy: saludo, botón grande «Registrar dolor» y resumen de la semana" caption="Hoy · todo a mano" >}}
@@ -105,6 +110,18 @@ Letra normal, grande o **muy grande**, botones amplios, **tema claro u oscuro** 
 {{< foto src="/llevadera/hoy-oscuro.webp" alt="La pantalla Hoy en tema oscuro" caption="Tema oscuro" >}}
 {{< /gallery >}}
 
+## ¿Quieres probarla?
+
+Google pide que una app nueva pase **14 días de prueba cerrada con al menos 12 personas** antes de publicarse. Si quieres echar una mano, esto es todo lo que hay que hacer:
+
+1. **Escríbeme** a **llevadera@ralcaniz.dev** con el correo de tu cuenta de Google (el que usas en Google Play, normalmente un Gmail).
+2. **Te llegará un enlace.** Ábrelo con esa misma cuenta y pulsa el botón para **unirte a la prueba**.
+3. **Instálala** desde Google Play, como cualquier otra app (el mismo enlace te lleva).
+4. **Déjala instalada 14 días seguidos** y ábrela de vez en cuando: un registro al día, añadir algún medicamento de prueba, mirar el informe… Puedes usar datos inventados.
+5. **Cuéntame qué falla** o qué no se entiende, por correo. Cualquier cosa vale: «este botón no lo encontraba» es oro.
+
+Solo hace falta un móvil Android 7.0 o más nuevo. **No hace falta tener dolor crónico**, ni rellenar encuestas, ni dar ningún dato: la app no envía nada a ningún sitio. Si desinstalas antes de los 14 días no pasa nada grave, pero esa persona deja de contar para Google, así que te pediría aguantar las dos semanas.
+
 ## Lo que no hace (y conviene saber)
 
 - **No es un producto sanitario.** No diagnostica, no trata, no cura ni previene nada, y **nunca te sugiere dosis**. Lo que ves son tus propias anotaciones, ordenadas. Para cualquier decisión, tu médico. En una urgencia, el **112**.
@@ -118,7 +135,7 @@ Letra normal, grande o **muy grande**, botones amplios, **tema claro u oscuro** 
 
 ## Preguntas rápidas
 
-**¿Cuánto cuesta?** Nada. Ni ahora ni después: sin versión «Pro», sin compras dentro y sin anuncios.
+**¿Cuánto cuesta?** Nada. Sin anuncios y sin compras dentro. Y lo que hace hoy seguirá siendo gratis: si algún día hay algo de pago, será un extra, nunca quitarte lo que ya tienes.
 
 **¿Por qué es gratis?** Porque es un proyecto personal, no un negocio. Y no hay letra pequeña: la app no puede conectarse a internet, así que no hay datos que vender.
 
