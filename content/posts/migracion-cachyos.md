@@ -77,7 +77,7 @@ Han pasado unos meses desde aquella pantalla negra de Starfield.
 
 Hoy uso CachyOS como único sistema. Juego sin problemas, trabajo desde la terminal con más soltura cada día, y este blog que estás leyendo ahora mismo está construido, configurado y escrito desde ella. No del todo, no voy a mentir, pero más de lo que habría imaginado hace un año.
 
-Tengo pensado cursar el CFGS de Desarrollo de Aplicaciones Multiplataforma, aunque de momento estoy intentando conseguir plaza. No sé si me la darán. Lo que sí sé es que mientras tanto no voy a quedarme parado.
+Tengo claro que quiero seguir formándome en informática, a mi ritmo. Lo que sí sé es que no voy a quedarme parado.
 
 ¿Sé mucho de Linux? No. ¿Sé más que hace seis meses? Muchísimo. Y esa es la única métrica que me importa ahora mismo.
 

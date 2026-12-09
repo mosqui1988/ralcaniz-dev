@@ -10,7 +10,7 @@ cover:
   hiddenInSingle: true
 ---
 
-Hace poco os conté que me había comprado un ThinkPad T14s Gen 4 de segunda mano ([el post de la compra](/posts/portatil-segunda-mano/)). Lo quiero para estudiar DAM, programar y, más adelante, montar un laboratorio donde aprender auditoría. Windows 11 venía limpio, pero no tenía intención de quedármelo: iba a borrarlo entero.
+Hace poco os conté que me había comprado un ThinkPad T14s Gen 4 de segunda mano ([el post de la compra](/posts/portatil-segunda-mano/)). Lo quiero para estudiar, programar y, más adelante, montar un laboratorio donde aprender auditoría. Windows 11 venía limpio, pero no tenía intención de quedármelo: iba a borrarlo entero.
 
 Este post cuenta la instalación tal cual fue, con los tropiezos incluidos. Y empiezo por el primero.
 

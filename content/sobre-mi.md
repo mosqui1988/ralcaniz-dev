@@ -1,6 +1,6 @@
 ---
 title: "Sobre mí"
-description: "Rubén Alcañiz: de la logística del vidrio a la informática. Técnico en Sistemas Microinformáticos y Redes, estudiante de DAM, con homelab propio y rumbo a la ciberseguridad."
+description: "Rubén Alcañiz: de la logística del vidrio a la informática. Técnico en Sistemas Microinformáticos y Redes, con homelab propio, programación y rumbo a la ciberseguridad."
 hidemeta: true
 disableShare: true
 comments: false
@@ -14,7 +14,14 @@ Una lesión persistente en los brazos, derivada de la manipulación de cargas pe
 
 No parto completamente de cero. Hace años saqué el título de Técnico en Sistemas Microinformáticos y Redes y trabajé un tiempo dando soporte técnico — la vida me llevó por otro camino, pero esa base sigue ahí, y ahora quiero recuperarla y construir encima.
 
-Hoy ya estoy dentro del CFGS de Desarrollo de Aplicaciones Multiplataforma (DAM), aunque con una plaza parcial: de momento curso **Programación**, **Entornos de Desarrollo** e **Inglés**. Es un primer paso, y mientras tanto sigo aprendiendo por mi cuenta.
+Hoy me formo a mi manera: con proyectos reales, un servidor que no se apaga y un blog donde dejo constancia de todo. Aprendo **Linux y administración de sistemas**, **redes y seguridad** y **programación** (Python y Java), y lo pongo a prueba en cosas que de verdad uso.
+
+### En resumen
+- 🖥️ **Homelab propio 24/7**: Debian + Docker, VPN mesh sin puertos abiertos, backups cifrados y simulacro de recuperación.
+- 🐧 **Linux a diario**: CachyOS (Arch) como único sistema en torre y portátil, cifrado de disco con LUKS y btrfs.
+- 🌐 **Webs reales para negocios**: una web bilingüe con SEO local y una app privada de sorteos en SvelteKit + TypeScript con más de 500 tests.
+- 🎨 **Temas para KDE publicados** y un blog técnico propio, hecho con Hugo y desplegado en Cloudflare.
+- 📚 **Formación continua**: curso de Linux Foundation (LF-UPV-101x) con el LPIC como meta.
 
 ## Mientras tanto, no me quedo quieto
 
@@ -50,7 +57,7 @@ Este blog, **"De Reparto a Root"**, es donde documento lo que voy aprendiendo po
 
 ## Hacia dónde voy
 
-A corto plazo: sacar adelante los módulos que estoy cursando (Programación, Entornos de Desarrollo e Inglés) y seguir construyendo bases sólidas por mi cuenta. Hacia donde más me tira es la **ciberseguridad**, junto con **servidores y redes**: montar cosas, protegerlas y comprobar que de verdad se pueden recuperar. Es lo que ya practico en mi homelab: una VPN sin puertos abiertos a internet, copias de seguridad cifradas y un simulacro de recuperación desde cero. El camino concreto ya se irá viendo. No espero llegar de un salto: primero quiero los fundamentos bien puestos, y este blog es la prueba de que los estoy construyendo en público, con ganas, aunque el ritmo sea irregular.
+A corto plazo: seguir construyendo bases sólidas por mi cuenta (Linux, redes y programación) y sacar la certificación LPIC. Hacia donde más me tira es la **ciberseguridad**, junto con **servidores y redes**: montar cosas, protegerlas y comprobar que de verdad se pueden recuperar. Es lo que ya practico en mi homelab: una VPN sin puertos abiertos a internet, copias de seguridad cifradas y un simulacro de recuperación desde cero. El camino concreto ya se irá viendo. No espero llegar de un salto: primero quiero los fundamentos bien puestos, y este blog es la prueba de que los estoy construyendo en público, con ganas, aunque el ritmo sea irregular.
 
 Tengo ganas de hacer cosas. Si te interesa ver cómo avanza esto, sígueme el rastro por aquí.
 

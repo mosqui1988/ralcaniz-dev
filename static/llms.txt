@@ -1,10 +1,10 @@
 # De Reparto a Root (ralcaniz.dev)
 
-> Blog técnico y portfolio de Rubén Alcañiz Meseguer: de la logística y el transporte a la informática. Técnico en Sistemas Microinformáticos y Redes, estudiante de DAM, con un homelab propio y rumbo a la ciberseguridad.
+> Blog técnico y portfolio de Rubén Alcañiz Meseguer: de la logística y el transporte a la informática. Técnico en Sistemas Microinformáticos y Redes, con un homelab propio y rumbo a la ciberseguridad.
 
 ## Quién es
 - Técnico en Sistemas Microinformáticos y Redes. Trabajó como técnico informático (2013-2016) y después más de ocho años en logística del vidrio (operario, transportista, conductor C+E, responsable del equipo de logística).
-- Cursa módulos del CFGS de Desarrollo de Aplicaciones Multiplataforma (Programación, Entornos de Desarrollo, Inglés).
+- Se forma por su cuenta en Linux, redes y programación (Python, Java); prepara el LPIC.
 - Aprende Linux y administración de sistemas por su cuenta y lo documenta en este blog. Interés principal: ciberseguridad, servidores y redes.
 - Contacto: ruben@ralcaniz.dev
 - GitHub: https://github.com/mosqui1988

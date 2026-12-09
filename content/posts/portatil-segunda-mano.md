@@ -14,7 +14,7 @@ Hay planes que salen a la primera y planes que acaban con un viaje a Dénia. Est
 
 ## Para qué quería otro ordenador
 
-Estoy estudiando 1.º de DAM online y quiero meterme en ciberseguridad. Tengo la Torre, pero por las mañanas no siempre puedo usarla, y esas son justo las horas en las que mejor estudio.
+Estoy aprendiendo programación por mi cuenta y quiero meterme en ciberseguridad. Tengo la Torre, pero por las mañanas no siempre puedo usarla, y esas son justo las horas en las que mejor estudio.
 
 Necesitaba algo portátil, con Linux, que aguantara máquinas virtuales para montar un laboratorio de auditorías y que no costara un riñón. (Los necesito los dos, gracias.)
 

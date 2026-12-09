@@ -1,10 +1,10 @@
 nombre: "Rubén Alcañiz Meseguer"
-titular: "Técnico en Sistemas Microinformáticos y Redes · estudiante de DAM"
+titular: "Técnico en Sistemas Microinformáticos y Redes · Linux, homelab y desarrollo"
 perfil: >-
   Vengo de una etapa profesional muy distinta a la tecnología, pero con una base técnica que nunca dejé del todo:
   soy Técnico en Sistemas Microinformáticos y Redes y trabajé un par de años en soporte técnico. Ahora estoy
-  retomando ese camino en serio: curso módulos de Desarrollo de Aplicaciones Multiplataforma, aprendo Linux y
-  administración de sistemas por mi cuenta, y lo documento todo en un proyecto personal real.
+  retomando ese camino en serio: aprendo Linux, administración de sistemas y programación por mi cuenta, y lo
+  documento todo en un proyecto personal real: un homelab 24/7, un blog técnico y webs para negocios.
 
 habilidades:
   - grupo: "Sistemas"
@@ -14,12 +14,12 @@ habilidades:
   - grupo: "Herramientas"
     items: ["Git y GitHub", "Hugo", "Cloudflare (Workers, D1, Registrar, Email Routing)", "Syncthing", "Immich"]
   - grupo: "En aprendizaje activo"
-    items: ["Programación", "Entornos de desarrollo", "Inglés"]
+    items: ["Programación (Python, Java)", "Certificación LPIC", "Ciberseguridad", "Inglés"]
 
 formacion:
-  - titulo: "CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)"
-    detalle: "Plaza parcial · cursando Programación, Entornos de Desarrollo e Inglés"
-    fecha: "En curso"
+  - titulo: "Introducción a Linux (LF-UPV-101x)"
+    detalle: "Linux Foundation × UPV · preparación del LPIC"
+    fecha: "2026"
   - titulo: "Técnico en Sistemas Microinformáticos y Redes"
     detalle: "IES San Vicente"
     fecha: ""

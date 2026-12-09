@@ -78,8 +78,8 @@ PUBLICO = page(
     D["titular"],
     ["ruben@ralcaniz.dev"] + ([TELEFONO] if TELEFONO else []) + ["ralcaniz.dev", "linkedin.com/in/ralcaniz"],
     "Técnico en Sistemas Microinformáticos y Redes. Trabajé más de dos años en soporte técnico y después más de ocho en logística, "
-    "de operario a responsable de equipo. Ahora retomo la informática en serio: curso módulos de Desarrollo de Aplicaciones Multiplataforma, "
-    "aprendo Linux y administración de sistemas, y lo documento en un blog técnico propio.",
+    "de operario a responsable de equipo. Ahora retomo la informática en serio: aprendo Linux, "
+    "administración de sistemas y programación, y lo documento en un blog técnico propio y un homelab 24/7.",
     [("Habilidades", skills()), ("Proyecto personal", proyecto_html),
      ("Experiencia técnica", exp(D["tecnica"])), ("Experiencia profesional", exp(D["experiencia"])),
      ("Formación", edu()), ("Datos de interés", interes)],

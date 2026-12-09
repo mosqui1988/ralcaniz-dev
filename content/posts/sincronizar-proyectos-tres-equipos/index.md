@@ -11,7 +11,7 @@ cover:
   hiddenInSingle: true
 ---
 
-Tengo tres ordenadores: la torre, donde estudio DAM; un portátil, para cuando me muevo; y el servidor de casa, que está siempre encendido. Lo que quería era sencillo de decir: **que lo que guardo en uno aparezca solo en los otros dos, en la misma carpeta y con el mismo nombre**.
+Tengo tres ordenadores: la torre, donde estudio y programo; un portátil, para cuando me muevo; y el servidor de casa, que está siempre encendido. Lo que quería era sencillo de decir: **que lo que guardo en uno aparezca solo en los otros dos, en la misma carpeta y con el mismo nombre**.
 
 {{< captura wide="true" src="sync-tres-equipos.png" alt="Tres cajas, torre, servidor y portátil, cada una con la carpeta Proyectos, unidas por flechas de copia" caption="Lo que quería: la misma carpeta en los tres equipos, sincronizada sola" >}}
 
