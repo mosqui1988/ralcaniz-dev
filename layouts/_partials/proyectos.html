@@ -9,7 +9,7 @@
   <div class="proyectos__grid">
     {{- range hugo.Data.proyectos }}
     {{- $p := . }}
-    {{- $post := site.GetPage (printf "/posts/%s" $p.post) }}
+    {{- $post := cond (isset $p "pagina") (site.GetPage (or $p.pagina "")) (site.GetPage (printf "/posts/%s" (or $p.post ""))) }}
     <article class="proyecto">
       {{- with $post }}
       {{- with .Resources.GetMatch $p.imagen }}
@@ -24,7 +24,7 @@
         <p class="proyecto__que">{{ $p.que }}</p>
         <ul class="card-tags">{{ range $p.stack }}<li>{{ . }}</li>{{ end }}</ul>
         <p class="proyecto__enlaces">
-          {{- with $post }}<a href="{{ .RelPermalink }}">Cómo lo hice</a>{{ end }}
+          {{- with $post }}<a href="{{ .RelPermalink }}">{{ or $p.enlace "Cómo lo hice" }}</a>{{ end }}
           {{- with $p.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Código en GitHub</a>{{ end }}
         </p>
       </div>

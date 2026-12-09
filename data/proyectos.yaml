@@ -1,4 +1,11 @@
 # Proyectos destacados (portada y /proyectos/). Imagen: la portada del post.
+# Con «pagina» en vez de «post», la tarjeta enlaza esa página (imagen de su carpeta); «enlace» cambia el texto del botón.
+- nombre: Llevadera
+  pagina: /llevadera
+  imagen: portada.webp
+  enlace: Qué hace y qué no
+  que: App Android gratuita para el dolor crónico. Diario con mapa del cuerpo en 3D, medicación, citas e informe en PDF para el médico. Sin cuentas ni internet, los datos no salen del móvil.
+  stack: [React, TypeScript, Capacitor, Android, three.js]
 - nombre: PaleBlue
   post: paleblue-tierra-pixel-art-kde
   imagen: fondo.png

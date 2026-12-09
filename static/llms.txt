@@ -14,7 +14,8 @@
 ## Páginas principales
 - [Sobre mí](https://ralcaniz.dev/sobre-mi/): trayectoria, proyectos y hacia dónde va.
 - [CV](https://ralcaniz.dev/cv/): currículum completo, descargable en PDF ([PDF](https://ralcaniz.dev/cv/CV_Ruben_Alcaniz.pdf)).
-- [Proyectos](https://ralcaniz.dev/proyectos/): temas de KDE Plasma publicados con su código y el homelab.
+- [Proyectos](https://ralcaniz.dev/proyectos/): la app Llevadera, temas de KDE Plasma publicados con su código y el homelab.
+- [Llevadera](https://ralcaniz.dev/llevadera/): app Android gratuita para el dolor crónico (diario, medicación, citas, informe en PDF), sin cuentas ni internet. Qué hace, qué no, guía de uso y política de privacidad.
 - [Webs](https://ralcaniz.dev/webs/): webs hechas para negocios pequeños, cada una con su «cómo la hice».
 - [Serie «Mi homelab»](https://ralcaniz.dev/series/mi-homelab/): el servidor de casa contado por capítulos, en orden.
 - [Posts](https://ralcaniz.dev/posts/): todos los artículos técnicos ([archivo por fechas](https://ralcaniz.dev/archivo/)).

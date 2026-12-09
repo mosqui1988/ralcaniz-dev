@@ -980,3 +980,14 @@ h1, h2, h3, h4, h5, h6 {
   .terminal__cuerpo { font-size: .78rem; }
 }
 .webs-inicio { margin-bottom: 2rem; }
+
+/* Capturas de móvil (Llevadera): verticales enteras, sin recortar; dos por fila en pantallas pequeñas. */
+.post-content .gallery--movil .gallery__item img {
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .gallery--movil.gallery--cols3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

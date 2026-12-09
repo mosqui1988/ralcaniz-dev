@@ -5,4 +5,4 @@ layout: "proyectos"
 hidemeta: true
 disableShare: true
 ---
-Cosas que he hecho de principio a fin y se pueden usar: el código está en GitHub y en cada post cuento cómo lo hice, con los errores incluidos.
+Cosas que he hecho de principio a fin y se pueden usar. Casi todas tienen el código en GitHub y un post donde cuento cómo las hice, con los errores incluidos.
