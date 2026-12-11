@@ -16,7 +16,7 @@ Quien convive con dolor crónico lo sabe: en la consulta hay diez minutos, y en 
 
 Es una app para Android **gratis, completa y sin anuncios**. No tiene cuentas, ni servidores, ni permiso para usar internet: **lo que apuntas se queda en tu móvil**.
 
-> **Estado: en pruebas.** Todavía no está en Google Play y **busco probadores**. Si tienes un móvil Android, mira [cómo apuntarte](#quieres-probarla): son cinco minutos y dos semanas con la app instalada.
+> **Ya puedes usarla.** [**Descárgala gratis aquí**](/llevadera/descargar/). Todavía no está en Google Play, así que se instala desde esta web.
 
 {{< gallery cols="3" movil="true" >}}
 {{< foto src="/llevadera/hoy.webp" alt="Pantalla Hoy: saludo, botón grande «Registrar dolor» y resumen de la semana" caption="Hoy · todo a mano" >}}
@@ -110,17 +110,11 @@ Letra normal, grande o **muy grande**, botones amplios, **tema claro u oscuro** 
 {{< foto src="/llevadera/hoy-oscuro.webp" alt="La pantalla Hoy en tema oscuro" caption="Tema oscuro" >}}
 {{< /gallery >}}
 
-## ¿Quieres probarla?
+## Descárgala
 
-Google pide que una app nueva pase **14 días de prueba cerrada con al menos 12 personas** antes de publicarse. Si quieres echar una mano, esto es todo lo que hay que hacer:
+Es gratis y solo hace falta un móvil Android 7.0 o más nuevo: [**descargar Llevadera e instrucciones**](/llevadera/descargar/).
 
-1. **Escríbeme** a **llevadera@ralcaniz.dev** con el correo de tu cuenta de Google (el que usas en Google Play, normalmente un Gmail).
-2. **Te llegará un enlace.** Ábrelo con esa misma cuenta y pulsa el botón para **unirte a la prueba**.
-3. **Instálala** desde Google Play, como cualquier otra app (el mismo enlace te lleva).
-4. **Déjala instalada 14 días seguidos** y ábrela de vez en cuando: un registro al día, añadir algún medicamento de prueba, mirar el informe… Puedes usar datos inventados.
-5. **Cuéntame qué falla** o qué no se entiende, por correo. Cualquier cosa vale: «este botón no lo encontraba» es oro.
-
-Solo hace falta un móvil Android 7.0 o más nuevo. **No hace falta tener dolor crónico**, ni rellenar encuestas, ni dar ningún dato: la app no envía nada a ningún sitio. Si desinstalas antes de los 14 días no pasa nada grave, pero esa persona deja de contar para Google, así que te pediría aguantar las dos semanas.
+Si la pruebas, **cuéntame qué falla** o qué no se entiende en **llevadera@ralcaniz.dev**. «Este botón no lo encontraba» es oro.
 
 ## Lo que no hace (y conviene saber)
 
@@ -145,6 +139,7 @@ Solo hace falta un móvil Android 7.0 o más nuevo. **No hace falta tener dolor 
 
 ## Para saber más
 
+- [Descargar e instalar](/llevadera/descargar/)
 - [Cómo se usa, pantalla a pantalla](/llevadera/ayuda/)
 - [Política de privacidad](/llevadera/privacidad/)
 
