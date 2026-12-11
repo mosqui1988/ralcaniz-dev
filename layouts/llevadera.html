@@ -1,0 +1,49 @@
+{{- define "main" }}
+{{- /* Página de presentación de Llevadera: portada, ventajas, detalle plegado (un bloque por cada h2) y asociaciones. */ -}}
+<article class="post-single lv">
+  <header class="lv-hero">
+    <div class="lv-hero__texto">
+      <img class="lv-hero__icono" src="/llevadera/icono.png" alt="" width="72" height="72">
+      <h1>{{ .Title }}</h1>
+      <p class="lv-hero__lema">Tu diario del dolor crónico. Llega a la consulta con datos, no con recuerdos.</p>
+      <a class="lv-boton" href="/llevadera/descargar/">Descargar gratis</a>
+      <p class="lv-hero__nota">Para Android · Sin anuncios · Sin cuentas · Sin internet</p>
+    </div>
+    <div class="lv-hero__moviles">
+      <img src="/llevadera/hoy.webp" alt="Pantalla Hoy, con el botón grande «Registrar dolor» y el resumen de la semana">
+      <img src="/llevadera/mapa3d.webp" alt="Mapa del cuerpo en 3D con la zona lumbar marcada">
+    </div>
+  </header>
+
+  <ul class="lv-ventajas">
+    <li><img src="/llevadera/registro-rapido.webp" alt="Escala del 0 al 10 con caras de colores" loading="lazy">
+      <h2>Apuntar en dos toques</h2><p>Eliges un número y guardas. Los días buenos, cuentas más; los malos, con eso basta.</p></li>
+    <li><img src="/llevadera/informe.webp" alt="Pantalla para crear el informe" loading="lazy">
+      <h2>Un informe para tu médico</h2><p>Un PDF claro con cómo han ido las semanas, tu medicación y tus preguntas.</p></li>
+    <li><img src="/llevadera/bloqueo.webp" alt="Pantalla para poner un PIN" loading="lazy">
+      <h2>Tus datos no salen del móvil</h2><p>La app no tiene permiso de internet. Puedes protegerla con PIN o huella.</p></li>
+  </ul>
+
+  <h2 class="lv-titulo">Todo lo que hace</h2>
+  {{- $partes := split .Content "<h2 " }}
+  <div class="post-content md-content lv-detalle">
+    {{- range after 1 $partes }}
+      {{- $trozos := split . "</h2>" }}
+      {{- $titulo := replaceRE `^[^>]*>` "" (index $trozos 0) | plainify }}
+      <details>
+        <summary>{{ $titulo }}</summary>
+        {{ delimit (after 1 $trozos) "</h2>" | safeHTML }}
+      </details>
+    {{- end }}
+  </div>
+
+  <aside class="lv-asoc">
+    <h2>¿Sois una asociación de pacientes?</h2>
+    <p>Me gustaría que Llevadera estuviera en Google Play, y Google solo permite publicar apps como esta a organizaciones. <strong>Puede salir a nombre de vuestra asociación</strong>: yo me encargo de todo lo técnico y de las actualizaciones, sin cobraros por ello.</p>
+    <a class="lv-boton lv-boton--suave" href="mailto:llevadera@ralcaniz.dev?subject=Llevadera%20para%20nuestra%20asociaci%C3%B3n">Escribidme</a>
+  </aside>
+
+  <p class="lv-enlaces"><a href="/llevadera/descargar/">Descargar</a> · <a href="/llevadera/ayuda/">Guía de uso</a> · <a href="/llevadera/privacidad/">Privacidad</a> · <a href="mailto:llevadera@ralcaniz.dev">llevadera@ralcaniz.dev</a></p>
+  <p class="lv-creditos">Hecha por Rubén Alcañiz. Usa el modelo de cuerpo de MakeHuman (CC0) y three.js (MIT), entre otras piezas de software libre; la lista completa está en la app.</p>
+</article>
+{{- end }}

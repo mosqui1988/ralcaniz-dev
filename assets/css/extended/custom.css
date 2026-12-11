@@ -996,3 +996,38 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.65rem;
   }
 }
+
+/* ---------- Llevadera: página de presentación ---------- */
+.lv-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; align-items: center; margin-bottom: 2.5rem; }
+.lv-hero__icono { border-radius: 18px; margin-bottom: 0.6rem; }
+.lv-hero h1 { font-size: 2.4rem; margin: 0; }
+.lv-hero__lema { font-size: 1.15rem; line-height: 1.5; margin: 0.5rem 0 1.2rem; color: var(--content); }
+.lv-hero__nota { margin-top: 0.8rem; font-size: 0.85rem; color: var(--secondary); }
+.lv-boton { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px; background: var(--accent); color: var(--theme); font-weight: 700; font-size: 1.05rem; }
+.lv-boton:hover { opacity: 0.85; }
+.lv-boton--suave { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.lv-hero__moviles { display: flex; gap: 0.8rem; }
+.lv-hero__moviles img { width: calc(50% - 0.4rem); height: auto; align-self: flex-start; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.5); }
+.lv-hero__moviles img:last-child { margin-top: 1.8rem; }
+.lv-ventajas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.lv-ventajas li { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); }
+.lv-ventajas img { width: 100%; height: 190px; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 0.8rem; }
+.lv-ventajas h2 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 0.4rem; }
+.lv-ventajas p { font-size: 0.9rem; line-height: 1.55; color: var(--content); }
+.lv-titulo { font-size: 1.4rem; margin-bottom: 0.8rem; }
+.lv-detalle details { border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); margin-bottom: 0.6rem; padding: 0 1rem; }
+.lv-detalle summary { cursor: pointer; padding: 0.85rem 0; font-weight: 700; }
+.lv-detalle summary:hover { color: var(--accent); }
+.lv-detalle details[open] { padding-bottom: 0.8rem; }
+.lv-asoc { margin: 2.5rem 0 1.5rem; padding: 1.5rem; border-inline-start: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: color-mix(in srgb, var(--accent) 8%, var(--entry)); }
+.lv-asoc h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.lv-asoc p { margin-bottom: 1rem; color: var(--content); }
+.lv-enlaces { text-align: center; margin-bottom: 0.6rem; }
+.lv-enlaces a { color: var(--accent); }
+.lv-creditos { text-align: center; font-size: 0.8rem; color: var(--secondary); }
+@media (max-width: 640px) {
+  .lv-hero { grid-template-columns: 1fr; text-align: center; }
+  .lv-ventajas { grid-template-columns: 1fr; }
+  .lv-ventajas img { display: none; }
+  .lv-hero__icono { margin-inline: auto; }
+}

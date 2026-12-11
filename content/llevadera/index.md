@@ -1,5 +1,6 @@
 ---
 title: "Llevadera"
+layout: "llevadera"
 date: 2026-12-09
 description: "App Android gratuita para llevar el día a día del dolor crónico: diario del dolor con mapa del cuerpo en 3D, medicación, citas e informe en PDF para tu médico. Sin cuentas, sin anuncios y sin internet: tus datos no salen del móvil."
 hidemeta: true
@@ -11,18 +12,6 @@ cover:
   hiddenInSingle: true
   hiddenInList: true
 ---
-
-Quien convive con dolor crónico lo sabe: en la consulta hay diez minutos, y en esos diez minutos tienes que acordarte de cómo han ido las últimas semanas, qué te ha sentado bien, cuándo empezó lo de la rodilla y qué ibas a preguntar. **Llevadera** está hecha para eso: apuntar lo justo cada día, sin esfuerzo, y llegar al médico con datos en vez de con recuerdos.
-
-Es una app para Android **gratis, completa y sin anuncios**. No tiene cuentas, ni servidores, ni permiso para usar internet: **lo que apuntas se queda en tu móvil**.
-
-> **Ya puedes usarla.** [**Descárgala gratis aquí**](/llevadera/descargar/). Todavía no está en Google Play, así que se instala desde esta web.
-
-{{< gallery cols="3" movil="true" >}}
-{{< foto src="/llevadera/hoy.webp" alt="Pantalla Hoy: saludo, botón grande «Registrar dolor» y resumen de la semana" caption="Hoy · todo a mano" >}}
-{{< foto src="/llevadera/registro-rapido.webp" alt="Registro rápido: escala del 0 al 10 con caras de colores" caption="Dos toques y listo" >}}
-{{< foto src="/llevadera/mapa3d.webp" alt="Mapa del cuerpo en 3D, de espaldas, con la zona lumbar marcada" caption="Dónde duele, en 3D" >}}
-{{< /gallery >}}
 
 ## Apuntar el dolor sin que cueste
 
@@ -110,12 +99,6 @@ Letra normal, grande o **muy grande**, botones amplios, **tema claro u oscuro** 
 {{< foto src="/llevadera/hoy-oscuro.webp" alt="La pantalla Hoy en tema oscuro" caption="Tema oscuro" >}}
 {{< /gallery >}}
 
-## Descárgala
-
-Es gratis y solo hace falta un móvil Android 7.0 o más nuevo: [**descargar Llevadera e instrucciones**](/llevadera/descargar/).
-
-Si la pruebas, **cuéntame qué falla** o qué no se entiende en **llevadera@ralcaniz.dev**. «Este botón no lo encontraba» es oro.
-
 ## Lo que no hace (y conviene saber)
 
 - **No es un producto sanitario.** No diagnostica, no trata, no cura ni previene nada, y **nunca te sugiere dosis**. Lo que ves son tus propias anotaciones, ordenadas. Para cualquier decisión, tu médico. En una urgencia, el **112**.
@@ -136,11 +119,3 @@ Si la pruebas, **cuéntame qué falla** o qué no se entiende en **llevadera@ral
 **¿Y si cambio de móvil?** Haces la copia completa, la pasas al móvil nuevo y la recuperas desde la misma pantalla. También se puede importar desde la bienvenida.
 
 **¿Dónde pregunto o aviso de un fallo?** En **llevadera@ralcaniz.dev**.
-
-## Para saber más
-
-- [Descargar e instalar](/llevadera/descargar/)
-- [Cómo se usa, pantalla a pantalla](/llevadera/ayuda/)
-- [Política de privacidad](/llevadera/privacidad/)
-
-*Llevadera usa el modelo de cuerpo de MakeHuman (dominio público, CC0) y three.js (MIT), entre otras piezas de software libre. La lista completa está en la app, en «Acerca de».*
