@@ -1031,3 +1031,7 @@ h1, h2, h3, h4, h5, h6 {
   .lv-ventajas img { display: none; }
   .lv-hero__icono { margin-inline: auto; }
 }
+
+/* Series y etiquetas: PaperMod oculta ahí las portadas (.tag-entry), pero la tarjeta
+   en rejilla les guardaba el hueco y quedaba vacío. Se muestran como en /posts/ (2026-12-15). */
+.tag-entry .entry-cover { display: block; }

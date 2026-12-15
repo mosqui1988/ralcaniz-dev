@@ -4,6 +4,11 @@ draft = false
 title = 'Mi servidor me dice por WhatsApp cuánta ducha caliente tengo mañana'
 description = 'Un script de Python que cada tarde coge el precio de la luz de Red Eléctrica y lo traduce a lo que importa en casa: cuándo hay agua caliente, cuántos minutos de ducha y a qué hora poner cada aparato.'
 tags = ['homelab', 'python', 'automatizacion']
+
+[cover]
+  image = "/img/portadas/precio-luz-whatsapp.webp"
+  alt = "Portada: Mi servidor me dice por WhatsApp cuánta ducha caliente tengo mañana"
+  hiddenInSingle = true
 +++
 
 Todo empezó con un programador de enchufe roto.

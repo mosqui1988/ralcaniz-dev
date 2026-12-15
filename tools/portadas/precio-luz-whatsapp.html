@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1, h1 .pero { text-wrap: balance; }
+h1 { font-size: 74px; }
+.movil { width: 560px; margin: 0 auto; border-radius: 46px; padding: 18px; background: var(--panel-2); border: 2px solid var(--borde); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
+.chat { border-radius: 32px; background: var(--panel); padding: 26px 24px 30px; }
+.cab { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 2px solid var(--borde); font-family: var(--mono); font-size: 24px; color: var(--suave); }
+.cab .av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(45 212 191 / .14); color: var(--acento); font-size: 30px; }
+.cab b { color: var(--texto); font-weight: 700; display: block; }
+.burbuja { background: var(--panel-2); border: 2px solid var(--borde); border-radius: 22px 22px 22px 6px; padding: 22px 26px; font-family: var(--mono); font-size: 25px; line-height: 1.6; color: #c9d1d9; }
+.burbuja .t { color: var(--texto); font-weight: 700; }
+.burbuja .v { color: var(--verde); }
+.burbuja .a { color: var(--ambar); }
+.burbuja .r { color: var(--rojo); }
+.burbuja .sep { height: 12px; }
+.burbuja .hora { display: block; text-align: right; font-size: 19px; color: var(--suave); margin-top: 6px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ python3 precio_luz.py</p>
+  <h1>Mi servidor me dice por WhatsApp<span class="pero">cuánta ducha caliente tengo mañana.</span></h1>
+</div>
+<div class="movil">
+  <div class="chat">
+    <div class="cab"><div class="av"><svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div><b>Servidor de casa</b>WhatsApp</div></div>
+    <div class="burbuja">
+      <span class="t">⚡ Luz de mañana</span><br>
+      <span class="a">●</span> Madrugada · 0,207<br>
+      <span class="v">●</span> Mediodía · 0,160<br>
+      <span class="r">●</span> Tarde · 0,254<br>
+      <div class="sep"></div>
+      <span class="t">🚿 Agua caliente</span><br>
+      <span class="v">✓</span> 5:30 → 14:00<br>
+      <span class="v">✓</span> 16:30 → 3:00<br>
+      ≈ 14 min de ducha
+      <span class="hora">20:30</span>
+    </div>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>
