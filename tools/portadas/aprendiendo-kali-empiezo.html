@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 78px; }
+.terminal { font-size: 27px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ aprendiendo kali · #1</p>
+  <h1>Empiezo desde cero.<span class="pero">Y a la primera, desaparece mi IP.</span></h1>
+</div>
+<div class="ventana">
+  <div class="barra">kali@kali: ~ (red aislada)</div>
+  <div class="terminal">
+    <span class="p">$</span> ip -br a<br>
+    eth0 UP <span class="ok">10.10.10.10/24</span><br>
+    <span class="gris"># un rato después…</span><br>
+    <span class="p">$</span> ip -br a<br>
+    eth0 UP <span class="mal">(sin IPv4)</span><br>
+    <span class="p">$</span> sudo nmcli con up lab<br>
+    <span class="ok">✓ Conexión activada</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>
