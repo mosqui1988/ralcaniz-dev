@@ -1035,3 +1035,20 @@ h1, h2, h3, h4, h5, h6 {
 /* Series y etiquetas: PaperMod oculta ahí las portadas (.tag-entry), pero la tarjeta
    en rejilla les guardaba el hueco y quedaba vacío. Se muestran como en /posts/ (2026-12-15). */
 .tag-entry .entry-cover { display: block; }
+
+/* Hito: artículo de la AEE sobre Llevadera */
+.hito { margin: 2rem 0; padding: 1.8rem 1.5rem; border-radius: 16px; text-align: center; color: #fff;
+  background: linear-gradient(135deg, #3f6b59, #172b23); box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+.post-content .hito p, .hito p { margin: .35rem 0; color: #dce8e1; }
+.post-content .hito .hito__sello, .hito .hito__sello { color: #f0bd5a; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.post-content .hito .hito__titulo, .hito .hito__titulo { color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+.post-content .hito a.hito__boton, .hito a.hito__boton { display: inline-block; margin-top: 1rem; padding: .7rem 1.6rem;
+  border-radius: 999px; background: #f0bd5a; color: #172b23; font-weight: 700; box-shadow: none; text-decoration: none; }
+.post-content ol.camino { list-style: none; margin: 1.5rem 0; padding: 0; }
+.post-content ol.camino li { position: relative; margin: 0; padding: 0 0 1.2rem 1.8rem; border-left: 2px solid var(--border); }
+.camino li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.camino li strong, .camino li span { display: block; }
+.post-content ol.camino li.camino__hoy { border-color: transparent; }
+.camino li.camino__hoy::before { background: #f0bd5a; box-shadow: 0 0 0 5px rgba(240,189,90,.25); }
+.pantallas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1.5rem 0; }
+.post-content .pantallas img { margin: 0; width: 100%; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--border); }
