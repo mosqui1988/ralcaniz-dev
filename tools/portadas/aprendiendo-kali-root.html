@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 78px; }
+.terminal { font-size: 27px; }
+</style></head><body>
+<div>
+  <p class="kicker">$ aprendiendo kali · #2</p>
+  <h1>Monto mi primera víctima.<span class="pero">Y casi la meto en mi WiFi.</span></h1>
+</div>
+<div class="ventana">
+  <div class="barra">kali@kali: ~ (red aislada)</div>
+  <div class="terminal">
+    <span class="gris"># nic1 de la víctima:</span><br>
+    <span class="mal">Adaptador puente (wlan0)</span><br>
+    <span class="gris"># a un paso de mi WiFi…</span><br>
+    <span class="p">$</span> VBoxManage modifyvm \<br>
+    &nbsp;&nbsp;metasploitable2 --nic1 intnet \<br>
+    &nbsp;&nbsp;--intnet1 lab-aislada<br>
+    <span class="ok">✓ Aislada a tiempo</span>
+  </div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>

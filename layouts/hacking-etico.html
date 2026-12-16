@@ -1,0 +1,74 @@
+{{- define "main" }}
+<article class="he">
+
+  <header class="he-hero">
+    <p class="he-kicker">$ whoami</p>
+    <h1 class="he-titulo">{{ .Title }}</h1>
+    <p class="he-lema">{{ .Params.lema }}</p>
+    <ul class="he-chips">
+      {{- range .Params.chips }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- with .Content }}<div class="he-intro">{{ . }}</div>{{ end }}
+  </header>
+
+  <section class="he-lab">
+    <h2 class="he-h2"><span class="he-h2__sel">## </span>El laboratorio</h2>
+    <p class="he-lab__pie">Dos máquinas dentro de mi portátil, en una red cerrada: sin salida a internet ni a mi casa.</p>
+    <div class="he-lab__dibujo" role="img" aria-label="Kali y la máquina víctima en una red interna aislada, sin internet">
+      <div class="he-nodo he-nodo--kali"><span class="he-nodo__t">Kali</span><span class="he-nodo__s">el atacante</span></div>
+      <div class="he-flecha"><span>escanea · entra</span></div>
+      <div class="he-nodo he-nodo--victima"><span class="he-nodo__t">Víctima</span><span class="he-nodo__s">a propósito vulnerable</span></div>
+      <div class="he-lab__red">red interna · sin internet</div>
+    </div>
+  </section>
+
+  <section class="he-camino">
+    <h2 class="he-h2"><span class="he-h2__sel">## </span>El camino</h2>
+    <ol class="he-ruta">
+      {{- range .Params.camino }}
+      <li class="he-hito he-hito--{{ .estado }}">
+        <span class="he-hito__punto"></span>
+        <div class="he-hito__cuerpo">
+          <h3>{{ .titulo }}
+            {{- if eq .estado "hecho" }}<span class="he-tag he-tag--ok">hecho</span>
+            {{- else if eq .estado "ahora" }}<span class="he-tag he-tag--now">aquí voy</span>{{ end }}</h3>
+          <p>{{ .detalle }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+
+  {{- $lecciones := where site.RegularPages "Params.series" "intersect" (slice "Aprendiendo Kali") }}
+  {{- with $lecciones }}
+  <section class="he-lecciones">
+    <h2 class="he-h2"><span class="he-h2__sel">## </span>Las lecciones</h2>
+    <ol class="he-cards">
+      {{- range $i, $p := sort . "Date" "asc" }}
+      <li class="he-card">
+        <a href="{{ $p.RelPermalink }}">
+          <span class="he-card__num">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="he-card__texto">
+            <span class="he-card__t">{{ $p.Title }}</span>
+            <span class="he-card__h">{{ with $p.Params.hook }}{{ . }}{{ else }}{{ $p.Description }}{{ end }}</span>
+          </span>
+          <span class="he-card__ir">Leer →</span>
+        </a>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <aside class="he-cierre">
+    <p class="he-kicker">$ echo "¿me sigues?"</p>
+    <p>Voy publicando cada lección según la hago. Si te interesa, puedes seguirla.</p>
+    <p class="he-cierre__enlaces">
+      <a href="/index.xml">Seguir por RSS</a> ·
+      <a href="/posts/">Todos los posts</a> ·
+      <a href="mailto:ruben@ralcaniz.dev">Escribirme</a>
+    </p>
+  </aside>
+
+</article>
+{{- end }}

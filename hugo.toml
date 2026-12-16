@@ -60,6 +60,11 @@ theme = 'PaperMod'
   weight = 20
 
 [[menu.main]]
+  name = "Hacking ético"
+  url = "/hacking-etico/"
+  weight = 22
+
+[[menu.main]]
 name = "Impresión 3D"
 url = "/impresion-3d/"
 weight = 25

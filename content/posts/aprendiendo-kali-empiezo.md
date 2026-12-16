@@ -5,6 +5,7 @@ draft: false
 description: "Empiezo a aprender seguridad con Kali Linux en una máquina virtual aislada. Qué monté, qué se rompió y qué viene después."
 tags: ["linux", "seguridad"]
 series: ["Aprendiendo Kali"]
+hook: "Monto el laboratorio y, a la primera, se me desaparece la IP."
 cover:
   image: "/img/portadas/aprendiendo-kali-empiezo.webp"
   alt: "Portada: Aprendiendo Kali, empiezo desde cero"
