@@ -65,6 +65,7 @@ proyecto:
   puntos:
     - "Sitio web propio con Hugo, desplegado en Cloudflare Workers y con control de versiones en Git/GitHub."
     - "Web real para un negocio: herranzmasia.com (taller mecánico), estática y bilingüe, con SEO local, y una app privada de sorteos en SvelteKit + TypeScript + Cloudflare D1 con más de 500 tests."
+    - "Llevadera: app Android gratuita y sin conexión para registrar el dolor crónico. Difundida por la Asociación Endometriosis España. Diseñada y dirigida por mí; programada con IA."
     - "Acceso remoto seguro mediante VPN mesh (Tailscale), sin exponer puertos a internet."
     - "Servidor casero (Debian + Docker) con backups cifrados, avisos por correo y simulacro de recuperación."
     - "Sistema operativo diario: CachyOS (Arch Linux)."
