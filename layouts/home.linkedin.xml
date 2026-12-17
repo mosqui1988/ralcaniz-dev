@@ -1,0 +1,23 @@
+{{- /* Feed para Make → LinkedIn. El <description> es el texto completo del post en LinkedIn. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0">
+  <channel>
+    <title>{{ .Site.Title }} · LinkedIn</title>
+    <link>{{ .Site.Home.Permalink }}</link>
+    <description>Textos para LinkedIn</description>
+    {{- range first 10 (where .Site.RegularPages "Section" "posts") }}
+    {{- $tags := slice }}
+    {{- range first 4 .Params.tags }}{{ $tags = $tags | append (printf "#%s" (replace . "-" "")) }}{{ end }}
+    {{- $texto := printf "%s\n\n👉 Léelo entero: %s" .Description .Permalink }}
+    {{- if .Params.hook }}{{ $texto = printf "%s\n\n%s" .Params.hook $texto }}{{ end }}
+    {{- if $tags }}{{ $texto = printf "%s\n\n%s" $texto (delimit $tags " ") }}{{ end }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid>{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <description>{{ $texto | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

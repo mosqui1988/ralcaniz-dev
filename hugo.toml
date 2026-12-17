@@ -37,7 +37,7 @@ theme = 'PaperMod'
     keys = ["title", "summary", "content"]
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LinkedIn"]
 
 [[menu.main]]
   name = "Sobre mí"
@@ -73,3 +73,9 @@ weight = 25
 name = "Buscar"
 url = "/buscar/"
 weight = 30
+
+# Feed solo para Make → LinkedIn: cada <description> es el texto ya montado del post
+[outputFormats.LinkedIn]
+  mediaType = "application/rss+xml"
+  baseName = "linkedin"
+  isPlainText = false
