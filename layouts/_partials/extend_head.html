@@ -17,3 +17,18 @@
 }
 </script>
 {{- end }}
+{{- /* Imagen para LinkedIn (la coge Make): /img/linkedin/<slug>.jpg, 1200x630, a partir de la portada de cada post. */ -}}
+{{- if and .IsPage (eq .Section "posts") }}
+  {{- $portada := "" }}
+  {{- with .Params.cover }}{{ with .image }}{{ $portada = . }}{{ end }}{{ end }}
+  {{- $img := false }}
+  {{- with $portada }}{{ with $.Resources.GetMatch . }}{{ $img = . }}{{ end }}{{ end }}
+  {{- if not $img }}
+    {{- /* portada en static/: se lee el fichero; si falta, imagen genérica para que Make nunca falle */ -}}
+    {{- $ruta := printf "static/%s" (strings.TrimPrefix "/" $portada) }}
+    {{- if or (not $portada) (not (os.FileExists $ruta)) }}{{ $ruta = "static/img/og-image.jpg" }}{{ end }}
+    {{- $img = resources.FromString (printf "linkedin-src/%s%s" (path.Base .RelPermalink) (path.Ext $ruta)) (os.ReadFile $ruta) }}
+  {{- end }}
+  {{- $jpg := $img.Process "fill 1200x630 jpg q90" | resources.Copy (printf "img/linkedin/%s.jpg" (path.Base .RelPermalink)) }}
+  {{- $_ := $jpg.RelPermalink }}
+{{- end }}
