@@ -31,10 +31,18 @@
   {{- end }}
   {{- $jpg := $img.Process "fill 1200x630 jpg q90" | resources.Copy (printf "%slinkedin.jpg" (strings.TrimPrefix "/" .RelPermalink)) }}
   {{- $_ := $jpg.RelPermalink }}
-  {{- /* Instagram 4:5 (1080x1350): portada nítida centrada sobre la misma portada desenfocada. Se genera en <url del post>instagram.jpg */ -}}
-  {{- $fondo := $img.Process "fill 1080x1350 jpg q90" | images.Filter (images.GaussianBlur 28) }}
-  {{- $frente := $img.Process "resize 1080x jpg q90" }}
-  {{- $y := div (sub 1350 $frente.Height) 2 }}
-  {{- $ig := $fondo | images.Filter (images.Overlay $frente 0 $y) | resources.Copy (printf "%sinstagram.jpg" (strings.TrimPrefix "/" .RelPermalink)) }}
-  {{- $_ := $ig.RelPermalink }}
+  {{- /* Instagram 4:5 (1080x1350) en <url del post>instagram.jpg. Si existe la versión vertical <portada>-ig.jpg (tools/portadas/render_ig.py), se usa tal cual; si no, la portada nítida sobre la misma desenfocada. */ -}}
+  {{- $rutaIg := "" }}
+  {{- with $portada }}{{ $rutaIg = printf "static/%s-ig.jpg" (strings.TrimSuffix (path.Ext .) (strings.TrimPrefix "/" .)) }}{{ end }}
+  {{- if and $rutaIg (os.FileExists $rutaIg) }}
+    {{- $src := resources.FromString (printf "instagram-src/%s.jpg" (path.Base .RelPermalink)) (os.ReadFile $rutaIg) }}
+    {{- $ig := $src.Process "fill 1080x1350 jpg q92" | resources.Copy (printf "%sinstagram.jpg" (strings.TrimPrefix "/" .RelPermalink)) }}
+    {{- $_ := $ig.RelPermalink }}
+  {{- else }}
+    {{- $fondo := $img.Process "fill 1080x1350 jpg q90" | images.Filter (images.GaussianBlur 28) }}
+    {{- $frente := $img.Process "resize 1080x jpg q90" }}
+    {{- $y := div (sub 1350 $frente.Height) 2 }}
+    {{- $ig := $fondo | images.Filter (images.Overlay $frente 0 $y) | resources.Copy (printf "%sinstagram.jpg" (strings.TrimPrefix "/" .RelPermalink)) }}
+    {{- $_ := $ig.RelPermalink }}
+  {{- end }}
 {{- end }}
