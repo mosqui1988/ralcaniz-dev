@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+h1 { font-size: 76px; }
+body { grid-template-columns: 0.92fr 1.08fr; gap: 50px; }
+/* Monitor CRT de 2008 */
+.crt { position: relative; background: linear-gradient(160deg, #d8d2bf 0%, #bdb6a0 55%, #a39c87 100%);
+  border-radius: 38px; padding: 34px 34px 64px; box-shadow: 0 50px 90px -30px rgb(0 0 0 / .8), inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -6px 12px rgb(0 0 0 / .25); }
+.pantalla { position: relative; background: #04110a; border-radius: 46px / 38px; padding: 30px 34px; height: 470px; overflow: hidden;
+  box-shadow: inset 0 0 60px rgb(0 0 0 / .95), inset 0 0 0 6px #121a15, 0 0 0 4px #7d7765; }
+.pantalla::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .28) 0 2px, transparent 2px 5px); }
+.pantalla::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(ellipse at 50% 40%, rgb(120 255 160 / .10), transparent 60%), radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .55) 100%); }
+.txt { position: relative; z-index: 1; font-family: var(--mono); font-size: 25.5px; line-height: 1.55; color: #5dff8f; text-shadow: 0 0 8px rgb(93 255 143 / .65); white-space: pre; }
+.txt .dim { color: #2fa65a; text-shadow: none; }
+.txt .alerta { color: #ffd166; text-shadow: 0 0 8px rgb(255 209 102 / .6); }
+.txt .cur { display: inline-block; width: 14px; height: 26px; background: #5dff8f; vertical-align: -4px; box-shadow: 0 0 10px #5dff8f; }
+.peana { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: space-between; align-items: center; padding: 0 56px; font-family: var(--mono); font-size: 17px; color: #6f6a58; letter-spacing: .12em; }
+.led { width: 12px; height: 12px; border-radius: 50%; background: #3dff7a; box-shadow: 0 0 10px #3dff7a; display: inline-block; margin-left: 12px; vertical-align: -1px; }
+.anio { position: absolute; top: -22px; right: 40px; font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--ambar); border: 2px solid var(--ambar); background: var(--fondo); padding: 6px 18px; border-radius: 999px; z-index: 5; }
+</style></head><body>
+<div>
+  <p class="kicker">$ aprendiendo kali · #5</p>
+  <h1>Dos puertas abiertas y ni un exploit.<span class="pero">Root sin romper nada.</span></h1>
+</div>
+<div class="crt">
+  <span class="anio">kernel de 2008</span>
+  <div class="pantalla"><div class="txt"><span class="dim">$ nmap -n -sV 10.10.10.20</span>
+23/tcp   open  telnet     Linux telnetd
+<span class="alerta">1524/tcp open  bindshell  root shell</span>
+<span class="dim">$ nc 10.10.10.20 1524</span>
+whoami
+root
+uname -a
+Linux 2.6.24-16-server i686
+<span class="cur"></span></div></div>
+  <div class="peana"><span>CRT 17"</span><span>POWER<i class="led"></i></span></div>
+</div>
+<p class="firma"><b>~$</b> ralcaniz.dev</p>
+</body></html>
