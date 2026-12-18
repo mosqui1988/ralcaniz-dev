@@ -75,6 +75,3 @@ interes:
   - "Carnet de conducir C+E, CAP y tarjeta de tacógrafo digital en vigor; vehículo propio"
   - "Idiomas: español (nativo), inglés (básico, en aprendizaje activo)"
 
-# Solo en el CV público (web y PDF público); no va en el de administración.
-interes_publico:
-  - "Impresión 3D desde 2015: FDM y resina, con post-procesado y pintura de figuras"
