@@ -4,7 +4,7 @@ layout = "hacking-etico"
 url = "/hacking-etico/"
 description = "Aprendo seguridad informática desde cero, en público y en un laboratorio aislado. Cada lección, un post."
 lema = "De cero a hacker ético, en público y sin saltarme los tropiezos."
-chips = ["Laboratorio propio", "Una lección cada vez", "Rumbo a eJPT / OSCP"]
+chips = ["Laboratorio propio", "Una lección cada vez", "Sin prisa"]
 
 [[camino]]
   estado = "hecho"
@@ -24,8 +24,8 @@ chips = ["Laboratorio propio", "Una lección cada vez", "Rumbo a eJPT / OSCP"]
   detalle = "Plataformas de práctica: OverTheWire, TryHackMe y Hack The Box."
 [[camino]]
   estado = "pendiente"
-  titulo = "Meta"
-  detalle = "Certificaciones del oficio: eJPT → PNPT → OSCP."
+  titulo = "Más adelante"
+  detalle = "Windows, Active Directory y cómo se defiende uno."
 +++
 
 Cada entrada es una lección: qué quería hacer, el comando exacto, qué significa cada trozo y, sobre todo, lo que salió mal. Todo en máquinas mías o en laboratorios hechos para practicar.
