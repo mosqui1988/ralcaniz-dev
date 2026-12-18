@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 300' width='760' height='300' font-family='ui-monospace,JetBrains Mono,monospace'>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2dd4bf'/></marker></defs>
+<rect width='760' height='300' rx='16' fill='#0f1318'/>
+<text x='380' y='40' fill='#9aa6b2' font-size='20' text-anchor='middle' >Intentos por segundo con md5crypt</text>
+<text x='40' y='108' fill='#f3f5f7' font-size='16' text-anchor='start' >VM (4 núcleos CPU)</text>
+<rect x='270' y='80' width='4.0' height='40' rx='4' fill='#f5b942'/>
+<text x='286' y='107' fill='#f5b942' font-size='17' text-anchor='start' >46.000  (casi no se ve)</text>
+<text x='40' y='170' fill='#f3f5f7' font-size='16' text-anchor='start' >RTX 4090 (tope de gama)</text>
+<rect x='270' y='142' width='450.0' height='40' rx='4' fill='#2dd4bf'/>
+<text x='706' y='169' fill='#0f1318' font-size='18' text-anchor='end' font-weight='bold'>≈ 60.000.000</text>
+<text x='40' y='232' fill='#f3f5f7' font-size='16' text-anchor='start' >RTX 4070 Ti (mi torre)</text>
+<rect x='270' y='204' width='450' height='40' rx='8' fill='none' stroke='#2a3441' stroke-width='2' stroke-dasharray='6 6'/>
+<text x='495.0' y='231' fill='#9aa6b2' font-size='17' text-anchor='middle' >por medir</text>
+<text x='380' y='285' fill='#9aa6b2' font-size='14' text-anchor='middle' >misma escala para las tres barras · la 4090 va unas 1.300 veces más rápido</text>
+</svg>

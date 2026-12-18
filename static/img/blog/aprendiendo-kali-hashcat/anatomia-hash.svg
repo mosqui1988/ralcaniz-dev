@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 250' width='760' height='250' font-family='ui-monospace,JetBrains Mono,monospace'>
+<defs><marker id='f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#2dd4bf'/></marker></defs>
+<rect width='760' height='250' rx='16' fill='#0f1318'/>
+<text x='380' y='40' fill='#9aa6b2' font-size='20' text-anchor='middle' >Un hash md5crypt por dentro</text>
+<rect x='40' y='70' width='130' height='60' rx='12' fill='#161c24' stroke='#2dd4bf' stroke-width='2' />
+<text x='105.0' y='110' fill='#2dd4bf' font-size='28' text-anchor='middle' >$1$</text>
+<line x1='105.0' y1='134' x2='105.0' y2='158' stroke='#2a3441' stroke-width='2'/>
+<text x='105.0' y='184' fill='#2dd4bf' font-size='19' text-anchor='middle' font-weight='bold'>tipo de cálculo</text>
+<text x='105.0' y='208' fill='#9aa6b2' font-size='15' text-anchor='middle' >(md5crypt)</text>
+<rect x='190' y='70' width='230' height='60' rx='12' fill='#161c24' stroke='#f5b942' stroke-width='2' />
+<text x='305.0' y='110' fill='#f5b942' font-size='28' text-anchor='middle' >AbCdEfGh</text>
+<line x1='305.0' y1='134' x2='305.0' y2='158' stroke='#2a3441' stroke-width='2'/>
+<text x='305.0' y='184' fill='#f5b942' font-size='19' text-anchor='middle' font-weight='bold'>la sal</text>
+<text x='305.0' y='208' fill='#9aa6b2' font-size='15' text-anchor='middle' >distinta en cada cuenta</text>
+<rect x='450' y='70' width='270' height='60' rx='12' fill='#161c24' stroke='#f3f5f7' stroke-width='2' />
+<text x='585.0' y='110' fill='#f3f5f7' font-size='28' text-anchor='middle' >k3Jw9aZq…</text>
+<line x1='585.0' y1='134' x2='585.0' y2='158' stroke='#2a3441' stroke-width='2'/>
+<text x='585.0' y='184' fill='#9aa6b2' font-size='19' text-anchor='middle' font-weight='bold'>el hash</text>
+<text x='585.0' y='208' fill='#9aa6b2' font-size='15' text-anchor='middle' >la huella de la clave</text>
+<text x='430' y='110' fill='#9aa6b2' font-size='28' text-anchor='middle' >$</text>
+<text x='380' y='238' fill='#9aa6b2' font-size='13' text-anchor='middle' >ejemplo inventado; los $ separan los tres trozos</text>
+</svg>

@@ -217,18 +217,10 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--accent);
 }
 
-/* Subtítulos h2 con marca de acento, estilo Markdown. */
-.post-content h2::before {
-  content: '## ';
-  color: var(--accent);
-  font-family: var(--mono);
-  font-weight: 400;
-}
-.post-content h3::before {
-  content: '### ';
-  color: var(--accent);
-  font-family: var(--mono);
-  font-weight: 400;
+/* Subtítulos: h2 con barrita de acento a la izquierda; h3 sin marca. */
+.post-content h2 {
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
 }
 
 /* Bloques de código y código en línea. */

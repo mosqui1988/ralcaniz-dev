@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rojo:#c8372d;--azul:#1c2b4a;--oro:#f2b632;--papel:#f3e7cc}
+body{position:relative;overflow:hidden;font-family:'Noto Serif Display','Noto Serif',serif;color:var(--papel)}
+.mitad{position:absolute;overflow:hidden}
+.mitad::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.18) 2.2px,transparent 2.8px);background-size:20px 20px}
+.mitad::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.10),transparent 60%)}
+.roja{background:var(--rojo)} .azul{background:var(--azul)}
+.in{position:absolute;text-align:center;z-index:2}
+.esq{font-family:'Noto Sans',sans-serif;font-weight:800;letter-spacing:.42em;color:var(--oro)}
+.nom{font-weight:900;line-height:.9;letter-spacing:-.02em;text-shadow:6px 6px 0 rgba(0,0,0,.28)}
+.ap{font-style:italic;font-weight:700;opacity:.9}
+.stat{font-weight:900;color:var(--oro);line-height:1;text-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.det{font-family:'Noto Sans',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sello{position:absolute;z-index:5}
+.vs{position:absolute;z-index:6;font-weight:900;color:var(--azul);text-align:center;transform:rotate(-7deg)}
+.cinta{position:absolute;z-index:7;background:var(--papel);color:var(--azul);font-family:'Noto Sans',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-align:center;border:4px solid var(--azul)}
+
+html,body{width:1080px;height:1350px}
+.roja{left:0;top:0;width:1080px;height:675px} .azul{left:0;top:675px;width:1080px;height:675px}
+.in{width:1000px;left:40px} .r{top:104px} .a{top:800px}
+.esq{font-size:26px;margin-bottom:14px}
+.nom{display:flex;justify-content:center;align-items:flex-end;height:190px}.r .nom{font-size:200px} .a .nom{font-size:150px;height:150px}
+.ap{font-size:40px;margin-top:8px}
+.stat{font-size:84px;margin-top:22px}
+.det{font-size:25px;margin-top:10px}
+.sello{left:540px;top:675px;transform:translate(-50%,-50%)}
+.vs{left:540px;top:675px;width:240px;transform:translate(-50%,-50%) rotate(-7deg);font-size:82px;line-height:1}
+.cinta.sup{left:50%;top:34px;transform:translateX(-50%);font-size:24px;padding:10px 30px;white-space:nowrap}
+.cinta.inf{left:50%;bottom:48px;transform:translateX(-50%);font-size:22px;padding:10px 30px;white-space:nowrap}
+</style></head><body>
+<div class="mitad roja"></div><div class="mitad azul"></div>
+<div class="cinta sup">Aprendiendo Kali · Nº 6</div>
+<div class="in r"><p class="esq">ESQUINA ROJA</p><h1 class="nom">JOHN</h1><p class="ap">the Ripper</p><p class="stat">2 min 50 s</p><p class="det">el diccionario entero</p></div>
+<div class="in a"><p class="esq">ESQUINA AZUL</p><h1 class="nom">HASHCAT</h1><p class="ap">el «más rápido»</p><p class="stat">13 %</p><p class="det">y se acabó el tiempo</p></div>
+<svg class="sello" width="210" height="210" viewBox="0 0 420 420"><polygon points="210.0,5.0 232.8,51.6 267.8,13.3 276.5,64.5 320.8,37.5 314.8,89.1 364.9,75.8 344.6,123.5 396.5,124.8 363.5,164.9 412.9,180.8 370.0,210.0 412.9,239.2 363.5,255.1 396.5,295.2 344.6,296.5 364.9,344.2 314.8,330.9 320.8,382.5 276.5,355.5 267.8,406.7 232.8,368.4 210.0,415.0 187.2,368.4 152.2,406.7 143.5,355.5 99.2,382.5 105.2,330.9 55.1,344.2 75.4,296.5 23.5,295.2 56.5,255.1 7.1,239.2 50.0,210.0 7.1,180.8 56.5,164.9 23.5,124.8 75.4,123.5 55.1,75.8 105.2,89.1 99.2,37.5 143.5,64.5 152.2,13.3 187.2,51.6" fill="#f2b632" stroke="#1c2b4a" stroke-width="7" stroke-linejoin="round"/></svg>
+<div class="vs">VS</div>
+<div class="cinta inf">Sin tarjeta gráfica · ralcaniz.dev</div>
+</body></html>
