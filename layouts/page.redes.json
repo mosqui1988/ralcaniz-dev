@@ -1,0 +1,25 @@
+{{- /* Textos por red para Make (un solo escenario, tres ramas). Sale en <url del post>redes.json */ -}}
+{{- $hook := .Params.hook | default "" }}
+{{- $desc := .Description }}
+{{- $linkedinTags := slice }}
+{{- range first 4 .Params.tags }}{{ $linkedinTags = $linkedinTags | append (printf "#%s" (replace . "-" "")) }}{{ end }}
+{{- $igTags := slice "#ralcaniz" }}
+{{- range first 5 .Params.tags }}{{ $igTags = $igTags | append (printf "#%s" (replace . "-" "")) }}{{ end }}
+
+{{- $li := printf "%s\n\n👉 Léelo entero: %s" $desc .Permalink }}
+{{- if $hook }}{{ $li = printf "%s\n\n%s" $hook $li }}{{ end }}
+{{- if $linkedinTags }}{{ $li = printf "%s\n\n%s" $li (delimit $linkedinTags " ") }}{{ end }}
+
+{{- $fb := $desc }}
+{{- if $hook }}{{ $fb = printf "%s\n\n%s" $hook $desc }}{{ end }}
+
+{{- $ig := printf "%s\n\n🔗 Enlace en la bio: ralcaniz.dev\n\n%s" $desc (delimit $igTags " ") }}
+{{- if $hook }}{{ $ig = printf "%s\n\n%s" $hook $ig }}{{ end }}
+
+{{- dict
+  "titulo" .Title
+  "enlace" .Permalink
+  "linkedin" (dict "texto" $li "imagen" (printf "%slinkedin.jpg" .Permalink))
+  "facebook" (dict "texto" $fb "enlace" .Permalink)
+  "instagram" (dict "texto" $ig "imagen" (printf "%sinstagram.jpg" .Permalink))
+  | jsonify (dict "indent" "  ") -}}

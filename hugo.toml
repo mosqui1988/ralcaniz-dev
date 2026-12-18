@@ -74,3 +74,10 @@ weight = 30
   mediaType = "application/rss+xml"
   baseName = "linkedin"
   isPlainText = false
+
+# JSON por post para Make: <url del post>redes.json con el texto y la imagen de cada red
+[outputFormats.Redes]
+  mediaType = "application/json"
+  baseName = "redes"
+  isPlainText = true
+  notAlternative = true
