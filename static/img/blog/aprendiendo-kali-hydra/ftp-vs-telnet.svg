@@ -1,0 +1,24 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 430' width='760' height='430' font-family='ui-monospace,JetBrains Mono,monospace'>
+<rect width='760' height='430' rx='16' fill='#0f1318'/>
+<text x='380' y='38' fill='#9aa6b2' font-size='20' text-anchor='middle'>El mismo ataque en dos puertas</text>
+<rect x='30' y='60' width='340' height='300' rx='14' fill='none' stroke='#2a3441' stroke-width='2'/>
+<text x='200' y='92' fill='#2dd4bf' font-size='20' text-anchor='middle' font-weight='bold'>FTP (puerta 21)</text>
+<text x='200' y='128' fill='#9aa6b2' font-size='14' text-anchor='middle'>responde con un código claro</text>
+<rect x='60' y='145' width='280' height='46' rx='12' fill='#161c24' stroke='#2dd4bf' stroke-width='2'/>
+<text x='200' y='175' fill='#2dd4bf' font-size='16' text-anchor='middle'>230 Login successful → sí</text>
+<rect x='60' y='205' width='280' height='46' rx='12' fill='#161c24' stroke='#ff4d5e' stroke-width='2'/>
+<text x='200' y='235' fill='#ff4d5e' font-size='16' text-anchor='middle'>530 Login incorrect → no</text>
+<text x='200' y='300' fill='#2dd4bf' font-size='17' text-anchor='middle' font-weight='bold'>hydra acierta</text>
+<text x='200' y='322' fill='#9aa6b2' font-size='14' text-anchor='middle'>4 de 6 cuentas en 4 segundos</text>
+<rect x='390' y='60' width='340' height='300' rx='14' fill='none' stroke='#2a3441' stroke-width='2'/>
+<text x='560' y='92' fill='#ff4d5e' font-size='20' text-anchor='middle' font-weight='bold'>TELNET (puerta 23)</text>
+<text x='560' y='128' fill='#9aa6b2' font-size='14' text-anchor='middle'>solo una pantalla de texto</text>
+<rect x='420' y='145' width='280' height='106' rx='12' fill='#161c24' stroke='#2a3441' stroke-width='2'/>
+<text x='560' y='178' fill='#9aa6b2' font-size='15' text-anchor='middle'>metasploitable login:</text>
+<text x='560' y='204' fill='#9aa6b2' font-size='15' text-anchor='middle'>Password:</text>
+<text x='560' y='234' fill='#f5b942' font-size='15' text-anchor='middle'>¿ha entrado o no? no lo dice</text>
+<text x='560' y='300' fill='#ff4d5e' font-size='17' text-anchor='middle' font-weight='bold'>hydra se pierde</text>
+<text x='560' y='322' fill='#9aa6b2' font-size='14' text-anchor='middle'>13 min colgado, 0 encontradas</text>
+<text x='380' y='392' fill='#2dd4bf' font-size='16' text-anchor='middle' font-weight='bold'>a mano, postgres/postgres sí entraba</text>
+<text x='380' y='412' fill='#9aa6b2' font-size='14' text-anchor='middle'>un «0» de hydra no prueba nada</text>
+</svg>
