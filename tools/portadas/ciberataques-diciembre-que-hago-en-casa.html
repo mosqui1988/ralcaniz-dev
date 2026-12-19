@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--papel:#efe6d2;--tinta:#16130f;--rojo:#d4261c;--azul:#1537c8;--amar:#ffd83a}
+html,body{width:1800px;height:945px}
+body{position:relative;overflow:hidden;background:var(--papel);color:var(--tinta);font-family:'Noto Serif Display','Noto Serif',serif}
+/* grano de papel de prensa */
+body::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(60,40,10,.10) 1.4px,transparent 1.8px);background-size:9px 9px;z-index:0}
+body::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(90,60,10,.22));z-index:9;pointer-events:none}
+.cab{position:absolute;left:60px;right:60px;top:42px;display:flex;justify-content:space-between;align-items:center;font-family:'Noto Sans',sans-serif;font-weight:800;letter-spacing:.3em;text-transform:uppercase;font-size:24px;border-top:5px solid var(--tinta);border-bottom:2px solid var(--tinta);padding:12px 0;z-index:2}
+.cab b{color:var(--rojo)}
+.ult{position:absolute;left:60px;top:150px;background:var(--rojo);color:#fff;font-family:'Noto Sans',sans-serif;font-weight:900;letter-spacing:.22em;font-size:30px;padding:10px 26px;text-transform:uppercase;z-index:2}
+.tit{position:absolute;left:56px;top:215px;width:1050px;font-weight:900;font-size:162px;line-height:.86;letter-spacing:-.025em;text-transform:uppercase;z-index:2}
+.tit span{color:var(--rojo)}
+.sub{position:absolute;left:62px;top:560px;width:1000px;font-family:'Noto Sans',sans-serif;font-weight:700;font-size:38px;line-height:1.5;z-index:2}
+.red{background:var(--tinta);color:var(--tinta);border-radius:3px;padding:0 10px;margin:0 3px;letter-spacing:.04em;user-select:none}
+.sub em{font-style:normal;background:var(--amar);padding:0 8px}
+.pie{position:absolute;left:62px;bottom:44px;font-family:'Noto Sans',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:24px;z-index:2}
+.pie i{font-style:normal;color:var(--rojo)}
+/* sello */
+.sello{position:absolute;right:70px;top:190px;width:600px;transform:rotate(-8deg);z-index:6;color:var(--azul);border:14px solid var(--azul);border-radius:26px;padding:10px;background:rgba(239,230,210,.55);box-shadow:0 0 0 4px var(--papel),0 0 0 8px var(--azul)}
+.sello .in{border:4px solid var(--azul);border-radius:14px;padding:26px 20px 28px;text-align:center}
+.sello .ap{font-family:'Noto Sans',sans-serif;font-weight:900;letter-spacing:.3em;font-size:36px;text-transform:uppercase}
+.sello .big{font-weight:900;font-size:96px;line-height:.95;letter-spacing:-.01em;margin:8px 0 6px;text-transform:uppercase}
+.sello .an{display:inline-block;background:var(--amar);color:var(--tinta);font-family:'Noto Sans',sans-serif;font-weight:900;font-size:68px;letter-spacing:.02em;padding:2px 22px;text-transform:uppercase;transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--azul)}
+.sello .pr{font-family:'Noto Sans',sans-serif;font-weight:800;font-size:31px;line-height:1.25;margin-top:20px;text-transform:uppercase;letter-spacing:.06em}
+.sello .da{font-family:'Noto Sans',sans-serif;font-weight:800;font-size:27px;letter-spacing:.2em;margin-top:14px;border-top:3px solid var(--azul);padding-top:14px;text-transform:uppercase}
+/* versión Instagram 4:5 */
+body.ig,html.ig{width:1080px;height:1350px}
+.ig .cab{left:44px;right:44px;top:34px;font-size:17px;letter-spacing:.16em}
+.ig .ult{left:44px;top:128px;font-size:28px}
+.ig .tit{left:40px;top:190px;width:1000px;font-size:158px}
+.ig .sub{left:46px;top:500px;width:990px;font-size:36px}
+.ig .pie{display:none}
+.ig .sello{right:auto;left:180px;top:660px;width:720px}
+.ig .sello .big{font-size:104px}
+.ig .sello .an{font-size:74px}
+.ig .sello .pr{font-size:33px}
+</style></head><body>
+<script>if(location.hash==='#ig'){document.documentElement.classList.add('ig');document.body.classList.add('ig')}</script>
+<div class="cab"><span>Edición especial · 19 dic 2026</span><b>Ciberseguridad</b><span>ralcaniz.dev</span></div>
+<div class="ult">Última hora</div>
+<div class="tit">Diciembre <span>negro</span></div>
+<div class="sub"><span class="red">Renfe</span> <span class="red">GLS</span> <span class="red">Redsys</span> y más han perdido datos esta semana. <em>Esto hago yo en casa.</em></div>
+<div class="sello"><div class="in">
+  <div class="ap">Aprobado</div>
+  <div class="big">Ciber<br>defensa</div>
+  <div class="an">Anthropic</div>
+  <div class="pr">Cyber Verification Program</div>
+  <div class="da">Defense Access</div>
+</div></div>
+<div class="pie">Lo estudio en mi <i>laboratorio</i> · Sin tocar nada ajeno</div>
+</body></html>
