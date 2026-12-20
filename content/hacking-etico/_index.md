@@ -17,7 +17,7 @@ chips = ["Laboratorio propio", "Una lección cada vez", "Sin prisa"]
 [[camino]]
   estado = "ahora"
   titulo = "Profundizar"
-  detalle = "Más servicios, contraseñas y aplicaciones web vulnerables."
+  detalle = "Primero el mapa completo de una auditoría (permiso, red, wifi propia, informe) y después más servicios y aplicaciones web."
 [[camino]]
   estado = "pendiente"
   titulo = "Retos"
@@ -29,3 +29,5 @@ chips = ["Laboratorio propio", "Una lección cada vez", "Sin prisa"]
 +++
 
 Cada entrada es una lección: qué quería hacer, el comando exacto, qué significa cada trozo y, sobre todo, lo que salió mal. Todo en máquinas mías o en laboratorios hechos para practicar.
+
+**Si empiezas hoy, lee primero [el mapa de una auditoría](/posts/aprendiendo-kali-mapa-pentest/):** las fases en orden y dónde encaja cada herramienta.
