@@ -65,7 +65,7 @@ Con lo que has ido apuntando, Llevadera prepara un **PDF** para llevar a la cons
 
 Eliges **para quién es**: para **tu médico**, para **tu abogado, el sindicato o el INSS** (con tus limitaciones junto a las exigencias de tu puesto) o **completo**. Solo lleva lo que tú has anotado, sin conclusiones, y lo compartes tú, cuando quieras y con quien quieras.
 
-En **Estadísticas** ves tu evolución a 7, 30 o 90 días, con comparaciones prudentes: tendencias, nunca causas.
+En **Cómo voy** ves tu evolución a 7, 30 o 90 días, con comparaciones prudentes: tendencias, nunca causas.
 
 {{< gallery cols="3" movil="true" >}}
 {{< foto src="/llevadera/informe.webp" alt="Pantalla del informe: periodo y para quién es (Médico, Abogado o INSS, Completo)" caption="Para quién es el informe" >}}

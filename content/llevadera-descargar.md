@@ -17,7 +17,7 @@ cover:
 
 Llevadera es gratis y se descarga directamente desde aquí. Necesitas un móvil **Android 7.0 o más nuevo** (no hay versión para iPhone). Abre esta página **desde el móvil**.
 
-## [⬇ Descargar Llevadera 1.0.0 (7 MB)](/llevadera/llevadera-1.0.0.apk)
+## [⬇ Descargar Llevadera 1.0.1 (7 MB)](/llevadera/llevadera-1.0.1.apk)
 
 ## Cómo instalarla
 
@@ -35,8 +35,14 @@ Cuando la tengas instalada puedes quitar el permiso del paso 2.
 
 La app no usa internet, así que **no te avisa de versiones nuevas**. Cuando haya una, estará en esta página: antes haz una [copia completa](/llevadera/ayuda/) desde la app y luego instala la nueva **encima**, sin desinstalar la anterior (si desinstalas, se borran tus datos).
 
+### Novedades de la 1.0.1 (22 de diciembre de 2026)
+
+- **Corregido:** en el informe para abogado o INSS, aunque quitaras la medicación, podían seguir saliendo medicamentos que habías empezado o dejado y las tomas de rescate. Si has enviado alguno así, revísalo.
+- **Más fácil de leer y de usar:** letra grande sin cortes, modo sencillo y las citas se ven enteras al tocarlas.
+- **Mis documentos** por apartados y por cita.
+
 ## ¿Algo no va?
 
 Escríbeme a **llevadera@ralcaniz.dev**.
 
-*Comprobación del archivo (opcional). SHA-256:* `6c8cf310c43ffbb7749026a11d6b96b49cbf4cddd19dd44bd3d4f1a2113ba348`
+*Comprobación del archivo (opcional). SHA-256:* `f6d38ecaf6cedb9e225b6949bdc8c14165c69b010d10576b2b457789c6574067`

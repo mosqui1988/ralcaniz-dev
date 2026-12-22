@@ -47,3 +47,5 @@
 /tags/arch/ /tags/linux/ 301
 /tags/windows/ /tags/linux/ 301
 /tags/principiantes/ /tags/linux/ 301
+# La 1.0.0 tenía un fallo en el informe para abogado o INSS (2026-12-22)
+/llevadera/llevadera-1.0.0.apk /llevadera/llevadera-1.0.1.apk 302
