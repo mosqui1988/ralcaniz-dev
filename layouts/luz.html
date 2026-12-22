@@ -1,0 +1,26 @@
+{{- define "main" }}
+<article class="he luz">
+  <h1 class="he-titulo">{{ .Title }}</h1>
+  <section class="luz-ya" id="luz-ya" aria-live="polite"><p>Mirando el precio…</p></section>
+  <noscript><p>Esta página necesita JavaScript para leer los precios.</p></noscript>
+
+  <div class="luz-filas" id="luz-filas"></div>
+  <p class="luz-pista">Toca un aparato para ver cuánto gasta y cuánto cuesta. Son medias orientativas: puedes poner lo del tuyo.</p>
+
+  <div id="luz-graf" class="luz-graf" hidden></div>
+
+  <section class="luz-notas">
+    <h2>Antes de fiarte</h2>
+    <ul>
+      <li><strong>Solo vale con la tarifa regulada (PVPC).</strong> Búscalo en tu factura: pone «PVPC». Si pagas un precio fijo, esto no te afecta.</li>
+      <li><strong>Son estimaciones,</strong> con el precio oficial de cada hora y sin impuestos.</li>
+      <li><strong>El precio de mañana</strong> sale por la noche, sobre las 20:30.</li>
+      <li><strong>No guardo nada tuyo.</strong> Tu navegador pide los precios directamente a <a href="https://www.ree.es/es/datos/apidatos">Red Eléctrica</a>.</li>
+    </ul>
+    <p>La idea salió de aquí: <a href="/posts/precio-luz-whatsapp/">mi servidor me dice por WhatsApp cuánta ducha caliente tengo mañana</a>.</p>
+  </section>
+</article>
+{{- with resources.Get "js/luz.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}

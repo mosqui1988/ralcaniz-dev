@@ -1118,3 +1118,41 @@ h1, h2, h3, h4, h5, h6 {
   .he-flecha { transform: none; margin: 0; }
   .he-flecha::after { content: "▼"; letter-spacing: 0; }
 }
+
+/* ===================== ¿Está cara la luz ahora? (/luz/) ===================== */
+.luz { --barata: #15803d; --normal: #b45309; --cara: #c81e1e; }
+[data-theme="dark"] .luz { --barata: #4ade80; --normal: #fbbf24; --cara: #f87171; }
+.luz .he-titulo { padding-top: 1rem; }
+.luz-ya { --c: var(--secondary); min-height: 12rem; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 1.6rem 1.2rem; border-radius: 18px; border: 3px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--entry)); }
+.luz-ya p { margin: 0; font-size: 1.15rem; }
+.luz-ya .luz-gorda { font-size: clamp(3rem, 15vw, 5rem); font-weight: 800; line-height: 1.15; color: var(--c); }
+.luz [data-nivel="barata"] { --c: var(--barata); }
+.luz [data-nivel="normal"] { --c: var(--normal); }
+.luz [data-nivel="cara"] { --c: var(--cara); }
+.luz h2 { font-size: 1.4rem; margin: 2.2rem 0 .8rem; }
+.luz-grupo[hidden] { display: none; }
+.luz-grupo[data-grupo="ya"] h2 { color: var(--barata); }
+.luz-grupo[data-grupo="espera"] h2 { color: var(--normal); }
+.luz-lista { display: grid; gap: .5rem; }
+.luz-lista details { border: 1px solid var(--border); border-radius: 14px; background: var(--entry); }
+.luz-lista summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; font-size: 1.1rem; font-weight: 700; }
+.luz-lista summary::-webkit-details-marker { display: none; }
+.luz-lista .i { font-size: 1.6rem; line-height: 1; }
+.luz-lista .h { margin-left: auto; text-align: right; }
+.luz-campos .luz-det { color: var(--primary); font-size: 1rem; }
+.luz-campos { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: .2rem 1rem 1rem; }
+.luz-campos label { font-size: .95rem; display: flex; flex-direction: column; gap: .3rem; }
+.luz-campos .todo { grid-column: 1 / -1; margin: 0; color: var(--secondary); font-size: .92rem; }
+.luz-campos input[type="number"] { width: 100%; font-size: 1rem; padding: .5rem .6rem; border: 1px solid var(--secondary); border-radius: 8px; background: var(--theme); color: var(--primary); }
+.luz-campos label.todo { flex-direction: row; align-items: center; color: var(--primary); cursor: pointer; }
+.luz-campos input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.luz-pista { color: var(--secondary); font-size: .92rem; margin: .6rem 0 0; }
+.luz-graf[hidden] { display: none; }
+.luz-barras { display: flex; align-items: flex-end; gap: 3px; height: 130px; margin-top: 1.6rem; }
+.luz-barras i { position: relative; flex: 1; min-width: 0; border-radius: 4px 4px 0 0; background: var(--c); }
+.luz-barras i.pasada { opacity: .3; }
+.luz-barras i.ya::before { content: "▼"; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .8rem; color: var(--primary); }
+.luz-eje { display: flex; justify-content: space-between; font-size: .8rem; color: var(--secondary); border-top: 1px solid var(--border); padding-top: .3rem; }
+.luz-notas ul { padding-left: 1.2rem; }
+.luz-notas li { margin-bottom: .5rem; }
+.luz-notas a { color: var(--accent); text-decoration: underline; }
