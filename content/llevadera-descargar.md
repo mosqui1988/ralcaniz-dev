@@ -35,11 +35,18 @@ Cuando la tengas instalada puedes quitar el permiso del paso 2.
 
 La app no usa internet, así que **no te avisa de versiones nuevas**. Cuando haya una, estará en esta página: antes haz una [copia completa](/llevadera/ayuda/) desde la app y luego instala la nueva **encima**, sin desinstalar la anterior (si desinstalas, se borran tus datos).
 
-### Novedades de la 1.0.1 (22 de diciembre de 2026)
+## Cambios de cada versión
+
+### 1.0.1 · 22 de diciembre de 2026
 
 - **Corregido:** en el informe para abogado o INSS, aunque quitaras la medicación, podían seguir saliendo medicamentos que habías empezado o dejado y las tomas de rescate. Si has enviado alguno así, revísalo.
 - **Más fácil de leer y de usar:** letra grande sin cortes, modo sencillo y las citas se ven enteras al tocarlas.
 - **Mis documentos** por apartados y por cita.
+- **Informe:** lo principal al principio, opción de 3 meses y guardarlo en la app.
+
+### 1.0.0 · 11 de diciembre de 2026
+
+- Primera versión pública.
 
 ## ¿Algo no va?
 
