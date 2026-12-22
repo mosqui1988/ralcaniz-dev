@@ -19,7 +19,7 @@
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
 <meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
+    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else if eq .Kind "term" }}Posts sobre {{ .Title }} en {{ site.Title }}: {{ len .Pages }} {{ if eq (len .Pages) 1 }}artículo{{ else }}artículos{{ end }} con los pasos y los errores incluidos.{{- else }}
     {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
 <link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">

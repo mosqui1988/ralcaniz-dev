@@ -12,48 +12,35 @@ Soy Rubén Alcañiz Meseguer. He trabajado en la logística del vidrio desde den
 
 Tras años de trabajo físico, decidí cambiar de rumbo y reinventarme hacia lo que más me engancha: la informática y el desarrollo de software.
 
-No parto completamente de cero. Hace años saqué el título de Técnico en Sistemas Microinformáticos y Redes y trabajé un tiempo dando soporte técnico — la vida me llevó por otro camino, pero esa base sigue ahí, y ahora quiero recuperarla y construir encima.
+No parto completamente de cero. Hace años saqué el título de Técnico en Sistemas Microinformáticos y Redes y trabajé un tiempo dando soporte técnico: la vida me llevó por otro camino, pero esa base sigue ahí, y ahora quiero recuperarla y construir encima.
 
 Hoy me formo a mi manera: con proyectos reales, un servidor que no se apaga y un blog donde dejo constancia de todo. Aprendo **Linux y administración de sistemas**, **redes y seguridad** y **programación** (Python y Java), y lo pongo a prueba en cosas que de verdad uso.
 
 ### En resumen
 - **Homelab propio 24/7**: Debian + Docker, VPN mesh sin puertos abiertos, backups cifrados y simulacro de recuperación.
-- **Linux a diario**: CachyOS (Arch) como único sistema en torre y portátil, cifrado de disco con LUKS y btrfs.
-- **Webs reales para negocios**: una web bilingüe con SEO local y una app privada de sorteos en SvelteKit + TypeScript con más de 500 tests.
-- **Temas para KDE publicados** y un blog técnico propio, hecho con Hugo y desplegado en Cloudflare.
+- **Seguridad**: auditoría de mi propio servidor y la serie [«Aprendiendo Kali»](/hacking-etico/), en un laboratorio aislado.
+- **Una app publicada**: [Llevadera](/llevadera/), gratis y sin internet, para el día a día del dolor crónico. Diseñada y dirigida por mí; programada con IA.
+- **Webs reales**: [la de un taller](/webs/), bilingüe y con SEO local, y una app privada de sorteos en SvelteKit + TypeScript con más de 500 tests.
+- **Linux a diario**: CachyOS (Arch) en torre y portátil, con [temas propios para KDE](/proyectos/) publicados.
 - **Formación continua**: curso de Linux Foundation (LF-UPV-101x) con el LPIC como meta.
 
 ## Mientras tanto, no me quedo quieto
 
-Este blog, **"De Reparto a Root"**, es donde documento lo que voy aprendiendo por mi cuenta: monté mi propio homelab, migré a CachyOS (Arch Linux), y voy resolviendo problemas reales según me los encuentro. El patrón es siempre el mismo: quiero algo → investigo → la lío al intentarlo → lo resuelvo → lo cuento aquí, tal cual, sin postureo.
+Este blog, **"De Reparto a Root"**, es donde documento lo que voy aprendiendo por mi cuenta. El patrón es siempre el mismo: quiero algo → investigo → la lío al intentarlo → lo resuelvo → lo cuento aquí, tal cual, sin postureo.
+
+### Si solo vas a leer unos pocos
+- [Levanté mi propio servidor casero](/posts/servidor-bridge-wol/) y enciendo mi PC principal desde cualquier red del mundo
+- [Audité mi propio servidor](/posts/auditoria-mi-servidor-casa/), y quedaban puertas abiertas
+- [Hice un simulacro de catástrofe](/posts/simulacro-catastrofe-contrasenas/) para comprobar que puedo recuperar mis contraseñas desde cero
+- [Conseguí mi primer root](/posts/aprendiendo-kali-root/) en el laboratorio de Kali
+- [Hice una app gratis y Google Play no me deja publicarla](/posts/app-rechazada-google-play/)
+- [Diagnostiqué una torre que no arrancaba](/posts/odisea-diagnostico-ram-cpu/) pieza por pieza, y evité mandar a RMA una CPU sana
+
+El resto está en la [serie del homelab](/series/mi-homelab/), en [Proyectos](/proyectos/) y en el [archivo](/archivo/). Y fuera de los ordenadores, la [impresión 3D](/impresion-3d/).
 
 ### Con qué trabajo
 
-`Linux (Arch/CachyOS, Debian)` `Docker` `Tailscale` `Syncthing` `Immich` `Vaultwarden` `SQLite` `btrfs` `LUKS` `Wake-on-LAN` `Moonlight / Sunshine` `RustDesk` `msmtp`
-
-### Sistemas y Linux
-- [Cambié de sistema operativo por completo](/posts/migracion-cachyos/), tanto en mi PC principal como en un dispositivo portátil, sustituyendo Windows por Linux sin vuelta atrás
-- [Instalé CachyOS en un ThinkPad T14s](/posts/instalacion-cachyos-thinkpad-t14s/) con cifrado de disco, btrfs y Limine
-- [Le metí Linux a mi ROG Ally](/posts/post-cachyos-rog-ally/) (CachyOS Handheld Edition, instalada con Ventoy)
-- [Me apunté a un curso de Linux Foundation](/posts/curso-linux-lf-upv-101x/), con el LPIC en el horizonte
-
-### Servidor y red
-- [Levanté mi propio servidor casero](/posts/servidor-bridge-wol/) (Debian + Docker) como puente de infraestructura, con Wake-on-LAN real: enciendo mi PC principal desde cualquier red del mundo
-- [Diseñé acceso remoto seguro a toda mi red](/posts/acceso-remoto-tailscale/) sin abrir un solo puerto a internet, usando una VPN mesh (Tailscale)
-- [Monté streaming remoto de juegos de punta a punta](/posts/servidor-streaming-personal/), confirmado incluso jugando desde datos móviles fuera de casa
-- [Probé escritorio remoto en Wayland](/posts/post-rustdesk-wayland/) con VNC y RustDesk, aprendiendo a leer logs en vez de probar a ciegas
-- [Hice que el servidor me avise por correo](/posts/aviso-reinicio-servidor-msmtp/) cuando se va la luz y vuelve
-- [Le cambié el disco al servidor](/posts/migracion-ssd-servidor/) sin perder nada por el camino
-
-### Mis datos, bajo mi control
-- [Monté mi propio backup de fotos entre mis dispositivos](/posts/backup-fotos-syncthing/) con Syncthing, sin depender de Google Fotos ni de ninguna nube de terceros
-- [Me hice mi propio Google Fotos en casa](/posts/immich-galeria-fotos/) con Immich, en solo lectura y accesible únicamente por mi red privada
-- [Me monté mi propio gestor de contraseñas](/posts/post-vaultwarden-tailscale/) (Vaultwarden) y luego [probé a recuperarlo desde cero](/posts/simulacro-catastrofe-contrasenas/) en un simulacro de catástrofe
-- [Descubrí que mi plan de seguridad tenía un agujero](/posts/creia-que-lo-tenia-blindado/) (si perdía el móvil, me quedaba sin acceso a todo) y lo arreglé
-- [Automaticé un backup semanal cifrado](/posts/servidor-tambien-necesitaba-seguro/) del servidor a la nube, copiando la base de datos de forma segura
-
-### Hardware
-- [Diagnostiqué una torre que no arrancaba](/posts/odisea-diagnostico-ram-cpu/) descartando pieza por pieza, y evité mandar a RMA una CPU sana
+`Linux (Arch/CachyOS, Debian)` `Docker` `Tailscale` `Syncthing` `Immich` `Vaultwarden` `SQLite` `btrfs` `LUKS` `Wake-on-LAN` `Kali Linux` `Git` `Hugo` `Cloudflare`
 
 ## Hacia dónde voy
 

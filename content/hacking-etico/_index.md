@@ -9,11 +9,11 @@ chips = ["Laboratorio propio", "Una lección cada vez", "Sin prisa"]
 [[camino]]
   estado = "hecho"
   titulo = "Fundamentos"
-  detalle = "Montar Kali, aislarlo del mundo y entender la red. (Lecciones 1-4)"
+  detalle = "Montar Kali, aislarlo del mundo y entender la red."
 [[camino]]
   estado = "hecho"
   titulo = "Primer objetivo"
-  detalle = "Mi primera máquina víctima y el primer acceso de administrador. (Lecciones 5-6)"
+  detalle = "Mi primera máquina víctima y el primer acceso de administrador."
 [[camino]]
   estado = "ahora"
   titulo = "Profundizar"

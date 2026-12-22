@@ -17,7 +17,7 @@
   imagen: noche.png
   repo: https://github.com/mosqui1988/neongrid
   que: Una ciudad cyberpunk animada donde cada cartel de neón enseña un dato real de tu equipo. Sol, luna, lluvia y un zepelín, sin sudo.
-  stack: [Python, Pillow, GLSL, QML]
+  stack: [Python, Pillow, GLSL, QML, KDE Plasma 6]
 - nombre: PixelZen
   post: pixelzen-escritorio-kde-pixel-art
   imagen: escritorio-dia.png

@@ -9,7 +9,6 @@
 - Contacto: ruben@ralcaniz.dev
 - GitHub: https://github.com/mosqui1988
 - LinkedIn: https://es.linkedin.com/in/ralcaniz
-- YouTube: https://www.youtube.com/@ralcaniz
 
 ## Páginas principales
 - [Sobre mí](https://ralcaniz.dev/sobre-mi/): trayectoria, proyectos y hacia dónde va.
@@ -18,6 +17,7 @@
 - [Llevadera](https://ralcaniz.dev/llevadera/): app Android gratuita para el dolor crónico (diario, medicación, citas, informe en PDF), sin cuentas ni internet. Qué hace, qué no, guía de uso y política de privacidad.
 - [Webs](https://ralcaniz.dev/webs/): webs hechas para negocios pequeños, cada una con su «cómo la hice».
 - [Serie «Mi homelab»](https://ralcaniz.dev/series/mi-homelab/): el servidor de casa contado por capítulos, en orden.
+- [Hacking ético](https://ralcaniz.dev/hacking-etico/): serie «Aprendiendo Kali», seguridad informática desde cero en un laboratorio propio y aislado.
 - [Posts](https://ralcaniz.dev/posts/): todos los artículos técnicos ([archivo por fechas](https://ralcaniz.dev/archivo/)).
 - [Impresión 3D](https://ralcaniz.dev/impresion-3d/): su afición desde 2015.
 

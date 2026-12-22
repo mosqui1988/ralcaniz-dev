@@ -57,6 +57,9 @@
       </li>
       {{- end }}
     </ol>
+    {{- with site.GetPage "/aprender-un-programa" }}
+    <p class="he-lab__pie">¿Te pierdes con un comando? Empieza por <a href="{{ .RelPermalink }}">cómo aprender un programa de terminal</a>.</p>
+    {{- end }}
   </section>
   {{- end }}
 

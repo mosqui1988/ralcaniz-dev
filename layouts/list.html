@@ -53,7 +53,7 @@
 
 {{- if and .IsHome (eq $paginator.PageNumber 1) }}
 {{- $nPosts := len (where site.RegularPages "Section" "posts") }}
-{{- $nProyectos := len hugo.Data.proyectos }}
+{{- $nTemas := 0 }}{{ range hugo.Data.proyectos }}{{ if in .stack "KDE Plasma 6" }}{{ $nTemas = add $nTemas 1 }}{{ end }}{{ end }}
 {{- $nWebs := len hugo.Data.webs }}
 {{- $nHomelab := 0 }}{{ with site.GetPage "/series/mi-homelab" }}{{ $nHomelab = len .Pages }}{{ end }}
 <section class="inicio" aria-labelledby="inicio-nombre">
@@ -96,7 +96,7 @@
 </section>
 <ul class="cifras" aria-label="En números">
   <li><strong>{{ $nPosts }}</strong><span>posts</span></li>
-  <li><strong>{{ $nProyectos }}</strong><span>temas KDE publicados</span></li>
+  <li><strong>{{ $nTemas }}</strong><span>temas KDE publicados</span></li>
   <li><strong>{{ $nHomelab }}</strong><span>capítulos de homelab</span></li>
   <li><strong>{{ $nWebs }}</strong><span>{{ if eq $nWebs 1 }}web para un negocio{{ else }}webs para negocios{{ end }}</span></li>
 </ul>
@@ -185,7 +185,7 @@
   {{- end }}
   {{- if (ne (.Param "hideSummary") true) }}
   <div class="entry-content">
-    <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}{{ end }}</p>
   </div>
   {{- if .Truncated }}
   <a class="read-more-link" href="{{ .Permalink }}">Leer más →</a>
