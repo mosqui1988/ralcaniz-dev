@@ -1109,3 +1109,12 @@ h1, h2, h3, h4, h5, h6 {
   .he-flecha { transform: rotate(90deg); margin: .3rem 0; }
   .he-card a { flex-wrap: wrap; }
 }
+
+/* Hacking ético: esquema en columna en móvil y aire antes del enlace final */
+.he-lecciones .he-lab__pie { margin: 1.2rem 0 0; }
+.he-lab__pie a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) {
+  .he-lab__dibujo { flex-direction: column; flex-wrap: nowrap; }
+  .he-flecha { transform: none; margin: 0; }
+  .he-flecha::after { content: "▼"; letter-spacing: 0; }
+}
