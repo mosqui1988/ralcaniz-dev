@@ -52,8 +52,6 @@
 
 <p>Lo que pasa con esos libros lo sabe cualquiera que haya regalado uno. Muchos se quedan a medias. Escribir a mano cuesta, sobre todo a los ochenta y tantos, con la vista cansada y el pulso que ya no es el de antes. Y cuando alguien sí los completa, queda lo que pone, no cómo lo dice. Se pierde la risa antes de decir el nombre del pueblo, el «mira, hijo» con que empieza cualquier historia, la canción que se arranca a cantar sin que se la pidas.</p>
 
-<p class="marker">[RUBÉN: tu historia real aquí. Qué te hizo pensar en esto, a quién te habría gustado grabar o a quién estás grabando. Dos o tres párrafos, sin adornos.]</p>
-
 <p>La idea de Voces de casa es esa misma estantería, pero en el móvil y con voz. Abres la app, eliges a quién vas a entrevistar y un tema (la infancia, la cocina, el amor, el trabajo) y te sale una pregunta en letra grande para leérsela en voz alta. Pulsas grabar, escuchas, y su respuesta se guarda tal cual. Si se queda corta, debajo hay dos o tres preguntas pequeñas para tirar del hilo: «¿dónde fue?», «¿quién estaba contigo?», «¿qué se comió?». Ahora mismo hay 137 preguntas en 13 temas, adaptadas a cada idioma, porque en Valencia los regalos los traen los Reyes y en Londres no.</p>
 
 <h2>Lo que no quería que tuviera</h2>
@@ -78,13 +76,13 @@
 
 <p>Grabar está bien, pero las grabaciones metidas en una app no las escucha nadie. Lo que la familia quiere es algo que se pueda pasar, guardar y abrir el día que haga falta. Por eso existe «el libro».</p>
 
-<p>Cuando ya hay unas cuantas historias, la app crea un archivo ZIP. Dentro va una sola página web, <code>abrir-libro.html</code>, con los audios y las fotos en sus carpetas. La página no carga nada de fuera: ni fuentes, ni scripts, ni nada que dependa de que un servidor siga encendido. Los datos van dentro de la propia página y un trocito de JavaScript la monta: portada, dedicatoria, índice por temas y cada historia con su audio, sus fotos y sus notas. Se abre con doble clic en cualquier ordenador o móvil, sin internet y sin instalar nada. Si lo quieres en papel, tiene una versión para imprimir o guardar como PDF.</p>
+<p>Cuando ya hay unas cuantas historias, la app crea un solo archivo: una página web con los audios y las fotos dentro. Solo si pasa de 120 MB sale en un ZIP. La página no carga nada de fuera: ni fuentes, ni scripts, ni nada que dependa de que un servidor siga encendido. Los datos van dentro de la propia página y un trocito de JavaScript la monta: portada, dedicatoria, índice por temas y cada historia con su audio, sus fotos y sus notas. Se abre con doble clic en cualquier ordenador o móvil, sin internet y sin instalar nada. Si lo quieres en papel, tiene una versión para imprimir o guardar como PDF.</p>
 
 <p>Elegí HTML a propósito. Es el formato con más probabilidades de seguir abriéndose dentro de veinte años; las páginas web de los noventa todavía se ven. Ninguna app mía va a durar tanto, y no hace falta. El libro tiene que poder abrirse aunque Voces de casa ya no exista.</p>
 
 <h2>Cómo está hecha, para quien le interese</h2>
 
-<p>Es una sola aplicación web (React y TypeScript) que funciona igual en el navegador y, empaquetada con Capacitor, como app de Android. Los datos se guardan con Dexie sobre IndexedDB y los ZIP se generan en el propio móvil con fflate. La versión del navegador también funciona en iPhone, aunque ahí conviene añadirla a la pantalla de inicio y hacer copias más a menudo, porque Safari borra los datos de las webs que no se abren en semanas.</p>
+<p>Es una sola aplicación web (React y TypeScript) que funciona igual en el navegador y, empaquetada con Capacitor, como app de Android. Los datos se guardan con Dexie sobre IndexedDB y las copias se generan en el propio móvil con fflate. La versión del navegador también funciona en iPhone, aunque ahí conviene añadirla a la pantalla de inicio y hacer copias más a menudo, porque Safari borra los datos de las webs que no se abren en semanas.</p>
 
 <p>Hay cosas que todavía no hace. No pasa la voz a texto: de momento puedes escribir lo que dice en las notas. Estoy mirando cómo hacerlo dentro del propio móvil, sin mandar la voz a ningún servicio, y prefiero tardar a hacerlo mal. Tampoco sincroniza entre los móviles de la familia, y eso no va a cambiar, por todo lo anterior.</p>
 
