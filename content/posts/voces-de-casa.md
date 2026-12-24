@@ -50,10 +50,15 @@ Eso tiene una pega: si pierdes el móvil y no hiciste copia, lo pierdes todo. La
 
 El código lo ha escrito la IA. Yo he puesto la idea, he decidido qué tenía que hacer y qué no, y la he probado en mi móvil.
 
-## Cómo probarla
+## Busco 12 personas para probarla
 
-- **En Android:** descarga el APK desde [la página de Voces de casa](/voces-de-casa/). Como todavía no está en Google Play, el móvil te pedirá permiso para instalarla.
-- **En iPhone o en el ordenador:** usa la [versión web](/voces-de-casa/app/).
+Para publicarla en Google Play necesito que al menos 12 personas la tengan instalada 14 días seguidos. No hace falta saber de informática, solo tener un móvil Android.
+
+1. Escríbeme a [ruben@ralcaniz.dev](mailto:ruben@ralcaniz.dev) con el Gmail que usas en Google Play. Solo lo usaré para darte acceso.
+2. Cuando Google apruebe la prueba, te mando el enlace para instalarla.
+3. La dejas instalada 14 días, la usas de vez en cuando y me cuentas qué falla o qué no se entiende.
+
+Si solo quieres verla, tienes la [versión web](/voces-de-casa/app/), que se abre en el navegador sin instalar nada. También está el APK en [la página de Voces de casa](/voces-de-casa/), pero si vas a apuntarte a la prueba, espera al enlace de Google Play: puede que tengas que borrar una para instalar la otra.
 
 Todavía no pasa la voz a texto, y las traducciones a otros idiomas están pendientes de que las revise alguien que los hable de casa.
 
