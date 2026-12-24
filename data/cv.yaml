@@ -1,23 +1,21 @@
 nombre: "Rubén Alcañiz Meseguer"
 titular: "Técnico de sistemas junior · Linux, redes y ciberseguridad"
 perfil: >-
-  Técnico en Sistemas Microinformáticos y Redes, con dos años y medio de soporte técnico y diez años en logística,
-  donde llegué a coordinar el equipo. Retomo la informática con foco en sistemas Linux y seguridad: mantengo un
-  servidor propio 24/7 con VPN sin puertos abiertos, copias cifradas y simulacro de recuperación, lo he auditado
-  yo mismo y practico hacking ético en laboratorio. Lo documento todo en mi blog. Busco un primer puesto en
-  soporte, sistemas o seguridad donde aportar método, constancia y ganas de aprender.
+  Técnico en Sistemas Microinformáticos y Redes, con dos años y medio de soporte técnico y diez en logística,
+  donde llegué a coordinar el equipo. Retomo la informática con foco en sistemas Linux y seguridad. Trabajo con
+  IA (Claude Code) como herramienta: yo planteo el problema, decido y compruebo que funciona. Así mantengo un
+  servidor propio 24/7 y practico hacking ético en laboratorio. Busco un primer puesto en soporte o sistemas
+  donde aportar método, constancia y ganas de aprender.
 
 habilidades:
   - grupo: "Sistemas"
-    items: ["Linux (Arch/CachyOS, Debian)", "Administración de sistemas", "Docker", "btrfs", "LUKS"]
+    items: ["Linux a diario (CachyOS, Debian)", "Docker (básico)", "Soporte a usuarios y hardware"]
   - grupo: "Redes y seguridad"
-    items: ["Tailscale (VPN mesh)", "Fail2ban", "Backups cifrados", "Vaultwarden", "Wake-on-LAN"]
-  - grupo: "Hacking ético (laboratorio)"
-    items: ["Kali Linux", "Nmap", "Hydra", "John the Ripper", "Hashcat"]
-  - grupo: "Herramientas"
-    items: ["Git y GitHub", "Hugo", "Cloudflare (Workers, D1, Registrar, Email Routing)", "Syncthing", "Immich"]
-  - grupo: "En aprendizaje activo"
-    items: ["Certificación LPIC", "Programación (Python, Java)", "Inglés"]
+    items: ["VPN (Tailscale)", "Copias cifradas", "Vaultwarden", "Kali Linux (laboratorio)"]
+  - grupo: "Forma de trabajar"
+    items: ["Proyectos dirigidos con IA (Claude Code)", "Git y GitHub", "Documentación técnica"]
+  - grupo: "En formación"
+    items: ["Certificación LPIC", "Inglés"]
 
 formacion:
   - titulo: "Introducción a Linux (LF-UPV-101x)"
@@ -64,14 +62,12 @@ experiencia:
 
 proyecto:
   titulo: "De Reparto a Root"
-  texto: "Blog técnico y homelab propio (ralcaniz.dev), construido y documentado desde cero como ejercicio práctico de aprendizaje."
+  texto: "Blog técnico y servidor casero (ralcaniz.dev). Uso la IA como herramienta: yo decido qué se hace, lo pruebo y lo cuento."
   puntos:
-    - "Servidor casero 24/7 (Debian + Docker) con backups cifrados, simulacro de recuperación, avisos por correo y acceso remoto por VPN (Tailscale) sin exponer puertos a internet."
-    - "Auditoría de seguridad de mi propio servidor: servicios expuestos, permisos y accesos. Cerré un servicio innecesario, corregí un script que permitía escalar a root y limité intentos de acceso con Fail2ban."
-    - "Serie «Aprendiendo Kali»: reconocimiento, fuerza bruta y escalada de privilegios en un laboratorio aislado, hasta conseguir root."
-    - "Llevadera: app Android gratuita y sin conexión para registrar el dolor crónico. Difundida por la Asociación Endometriosis España. Diseñada y dirigida por mí; programada con IA."
-    - "Web real para un negocio: herranzmasia.com (taller mecánico), estática y bilingüe, con SEO local, y una app privada de sorteos en SvelteKit + TypeScript + Cloudflare D1 con más de 500 tests."
-    - "Sitio web propio con Hugo, desplegado en Cloudflare Workers y con control de versiones en Git/GitHub."
+    - "Servidor casero 24/7 (Debian + Docker): VPN sin puertos abiertos, copias cifradas con simulacro de recuperación y avisos por correo."
+    - "Seguridad: auditoría de mi propio servidor y serie «Aprendiendo Kali» en un laboratorio aislado."
+    - "Llevadera: app Android gratuita para el dolor crónico, difundida por la Asociación Endometriosis España. Idea, diseño y pruebas míos; código hecho con IA."
+    - "Webs: este blog y la de un taller mecánico (herranzmasia.com), hechas con IA bajo mi dirección."
 
 interes:
   - "Carnet de conducir C+E, CAP y tarjeta de tacógrafo digital en vigor; vehículo propio"

@@ -20,7 +20,7 @@ Hoy me formo con proyectos reales, un servidor que no se apaga y un blog donde d
 - **Homelab propio 24/7**: Debian + Docker, VPN mesh sin puertos abiertos, backups cifrados y simulacro de recuperación.
 - **Seguridad**: auditoría de mi propio servidor y la serie [«Aprendiendo Kali»](/hacking-etico/), en un laboratorio aislado.
 - **Una app publicada**: [Llevadera](/llevadera/), gratis y sin internet, para el día a día del dolor crónico. Diseñada y dirigida por mí; programada con IA.
-- **Webs reales**: [la de un taller](/webs/), bilingüe y con SEO local, y una app privada de sorteos en SvelteKit + TypeScript con más de 500 tests.
+- **Webs reales**: [la de un taller](/webs/), bilingüe y con SEO local, hecha con IA bajo mi dirección.
 - **Linux a diario**: CachyOS (Arch) en torre y portátil, con [temas propios para KDE](/proyectos/) publicados.
 - **Formación continua**: curso de Linux Foundation (LF-UPV-101x) con el LPIC como meta.
 
