@@ -1,0 +1,7 @@
+{{- /* Vídeo vertical propio: {{< video-vertical src="/ruta.mp4" poster="/ruta.jpg" caption="…" >}} */ -}}
+<figure style="max-width:320px;margin:2rem auto">
+  <video controls playsinline preload="none" poster="{{ .Get "poster" }}" aria-label="{{ .Get "caption" }}" style="width:100%;aspect-ratio:9/16;display:block;border-radius:16px;background:#0a0a0b">
+    <source src="{{ .Get "src" }}" type="video/mp4">
+  </video>
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
