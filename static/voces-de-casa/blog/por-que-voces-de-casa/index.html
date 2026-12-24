@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por qué hice una app para grabar a los abuelos (y por qué no tiene nube) · Voces de casa</title>
+<meta name="description" content="Rubén Alcañiz cuenta por qué creó Voces de casa, por qué guarda la voz y no solo el texto, y cómo funciona por dentro: grabación por trozos, IndexedDB, un libro que se abre sin internet y una app sin permiso de internet.">
+<link rel="canonical" href="https://ralcaniz.dev/voces-de-casa/blog/por-que-voces-de-casa/">
+<meta name="theme-color" content="#fbf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1815" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/voces-de-casa/favicon.ico" sizes="48x48">
+<link rel="icon" href="/voces-de-casa/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/voces-de-casa/img/apple-touch-icon.png">
+<link rel="manifest" href="/voces-de-casa/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voces de casa">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Por qué hice una app para grabar a los abuelos (y por qué no tiene nube) · Voces de casa">
+<meta property="og:description" content="Rubén Alcañiz cuenta por qué creó Voces de casa, por qué guarda la voz y no solo el texto, y cómo funciona por dentro: grabación por trozos, IndexedDB, un libro que se abre sin internet y una app sin permiso de internet.">
+<meta property="og:url" content="https://ralcaniz.dev/voces-de-casa/blog/por-que-voces-de-casa/">
+<meta property="og:image" content="https://ralcaniz.dev/voces-de-casa/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Voces de casa y el titular «Un día querrás volver a oír cómo lo contaba».">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Por qué hice una app para grabar a los abuelos (y por qué no tiene nube) · Voces de casa">
+<meta name="twitter:description" content="Rubén Alcañiz cuenta por qué creó Voces de casa, por qué guarda la voz y no solo el texto, y cómo funciona por dentro: grabación por trozos, IndexedDB, un libro que se abre sin internet y una app sin permiso de internet.">
+<meta name="twitter:image" content="https://ralcaniz.dev/voces-de-casa/img/og.png">
+<link rel="stylesheet" href="/voces-de-casa/css/web.css">
+<script src="/voces-de-casa/js/web.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Por qué hice una app para grabar a los abuelos (y por qué no tiene nube)","description":"Rubén Alcañiz cuenta por qué creó Voces de casa, por qué guarda la voz y no solo el texto, y cómo funciona por dentro: grabación por trozos, IndexedDB, un libro que se abre sin internet y una app sin permiso de internet.","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"es","author":{"@type":"Person","name":"Rubén Alcañiz"},"image":"https://ralcaniz.dev/voces-de-casa/img/og.png","mainEntityOfPage":"https://ralcaniz.dev/voces-de-casa/blog/por-que-voces-de-casa/","publisher":{"@type":"Person","name":"Rubén Alcañiz"}}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="/voces-de-casa/"><img src="/voces-de-casa/favicon.svg" alt="" width="34" height="34">Voces de casa</a>
+<nav class="site-nav" aria-label="Principal"><ul><li class="opt"><a href="/voces-de-casa/#como-funciona">Cómo funciona</a></li><li><a href="/voces-de-casa/tutorial/">Tutorial</a></li><li><a href="/voces-de-casa/preguntas-frecuentes/">Preguntas</a></li><li><a href="/voces-de-casa/blog/" aria-current="page">Blog</a></li><li><a href="/voces-de-casa/#descargar">Descargar</a></li><li><a class="lang" href="/voces-de-casa/en/" hreflang="en" lang="en">English</a></li></ul></nav>
+</div>
+</header>
+<main id="contenido" tabindex="-1">
+
+<article class="post">
+<div class="wrap">
+<div class="page-head prose">
+<p class="eyebrow"><a href="/voces-de-casa/blog/">Blog</a></p>
+<h1>Por qué hice una app para grabar a los abuelos (y por qué no tiene nube)</h1>
+<p class="byline">Rubén Alcañiz · <time datetime="2026-12-24">24 de diciembre de 2026</time> · 6 minutos de lectura</p>
+</div>
+<div class="prose">
+<p>En las librerías hay una estantería entera de libros para rellenar. «Mamá, háblame de ti» y sus versiones para el abuelo o la abuela. Cada página trae una pregunta y un hueco para la respuesta: dónde naciste, cómo era tu casa, qué querías ser de mayor. Son un regalo muy habitual en Navidad y en el Día de la Madre, y la idea es buena. Las preguntas ya están pensadas, que es justo lo difícil.</p>
+
+<p>Lo que pasa con esos libros lo sabe cualquiera que haya regalado uno. Muchos se quedan a medias. Escribir a mano cuesta, sobre todo a los ochenta y tantos, con la vista cansada y el pulso que ya no es el de antes. Y cuando alguien sí los completa, queda lo que pone, no cómo lo dice. Se pierde la risa antes de decir el nombre del pueblo, el «mira, hijo» con que empieza cualquier historia, la canción que se arranca a cantar sin que se la pidas.</p>
+
+<p class="marker">[RUBÉN: tu historia real aquí. Qué te hizo pensar en esto, a quién te habría gustado grabar o a quién estás grabando. Dos o tres párrafos, sin adornos.]</p>
+
+<p>La idea de Voces de casa es esa misma estantería, pero en el móvil y con voz. Abres la app, eliges a quién vas a entrevistar y un tema (la infancia, la cocina, el amor, el trabajo) y te sale una pregunta en letra grande para leérsela en voz alta. Pulsas grabar, escuchas, y su respuesta se guarda tal cual. Si se queda corta, debajo hay dos o tres preguntas pequeñas para tirar del hilo: «¿dónde fue?», «¿quién estaba contigo?», «¿qué se comió?». Ahora mismo hay 137 preguntas en 13 temas, adaptadas a cada idioma, porque en Valencia los regalos los traen los Reyes y en Londres no.</p>
+
+<h2>Lo que no quería que tuviera</h2>
+
+<p>Antes de escribir una línea de código tenía claro lo que no iba a hacer.</p>
+
+<p>No quería cuentas. Si para empezar a grabar a tu abuela tienes que inventarte una contraseña y confirmar un correo, mucha gente lo deja antes de la primera pregunta. Y no quería nube. Una nube significa un servidor que alguien paga cada mes. Al final eso acaba siendo una cuota, o anuncios, o los datos de alguien vendidos a un tercero. Y si el servicio cierra dentro de cinco años, las voces se van con él. Las voces de tu familia no deberían depender de que a una empresa le salgan las cuentas.</p>
+
+<p>Así que todo se guarda en tu móvil. En la versión de Android fui un paso más allá: quité el permiso de internet del manifiesto. Es una línea, <code>tools:node="remove"</code> sobre <code>android.permission.INTERNET</code>, y es la mejor promesa de privacidad que sé hacer. No es que la app decida no conectarse. Es que Android no la deja aunque quisiera. Cualquiera puede comprobarlo mirando los permisos de la app en su móvil.</p>
+
+<p>Los únicos permisos que pide son el micrófono, la primera vez que pulsas grabar y después de explicarte para qué es, y las notificaciones, solo si activas el recordatorio semanal. Las fotos se eligen con el selector del sistema, que no necesita permiso de galería. La app ni siquiera entra en la copia automática de Google, para que «nada sale del móvil» sea literal.</p>
+
+<h2>Que no se pierda ni un segundo</h2>
+
+<p>Lo que más miedo me daba era perder una grabación. Imagina que tu abuelo lleva diez minutos contando cómo conoció a tu abuela, entra una llamada y la app se cierra. Eso no se repite igual nunca.</p>
+
+<p>Por eso la grabación va por trozos. El navegador del móvil graba con <code>MediaRecorder</code>, y le pido que me entregue lo grabado cada segundo. Cada trozo se guarda en el momento en la base de datos del propio dispositivo (IndexedDB). Si la app se cierra a mitad, por una llamada, la batería o lo que sea, al volver a abrirla busca trozos huérfanos, los junta en orden y los guarda en su pregunta. Te avisa con un mensaje: «Se ha recuperado una grabación que se cortó». Como mucho se pierde el último segundo. Hay pruebas automáticas que simulan exactamente eso, porque es la parte de la app que no me puedo permitir que falle.</p>
+
+<p>La otra cara de no tener nube es que la copia de seguridad es cosa tuya. La app te lo recuerda de vez en cuando y lo hace fácil: un botón y sale un único archivo con todo, que guardas en el ordenador, en un pendrive o en tu propia nube si la usas. Con ese archivo lo recuperas todo en un móvil nuevo.</p>
+
+<h2>Un libro que se abra dentro de veinte años</h2>
+
+<p>Grabar está bien, pero las grabaciones metidas en una app no las escucha nadie. Lo que la familia quiere es algo que se pueda pasar, guardar y abrir el día que haga falta. Por eso existe «el libro».</p>
+
+<p>Cuando ya hay unas cuantas historias, la app crea un archivo ZIP. Dentro va una sola página web, <code>abrir-libro.html</code>, con los audios y las fotos en sus carpetas. La página no carga nada de fuera: ni fuentes, ni scripts, ni nada que dependa de que un servidor siga encendido. Los datos van dentro de la propia página y un trocito de JavaScript la monta: portada, dedicatoria, índice por temas y cada historia con su audio, sus fotos y sus notas. Se abre con doble clic en cualquier ordenador o móvil, sin internet y sin instalar nada. Si lo quieres en papel, tiene una versión para imprimir o guardar como PDF.</p>
+
+<p>Elegí HTML a propósito. Es el formato con más probabilidades de seguir abriéndose dentro de veinte años; las páginas web de los noventa todavía se ven. Ninguna app mía va a durar tanto, y no hace falta. El libro tiene que poder abrirse aunque Voces de casa ya no exista.</p>
+
+<h2>Cómo está hecha, para quien le interese</h2>
+
+<p>Es una sola aplicación web (React y TypeScript) que funciona igual en el navegador y, empaquetada con Capacitor, como app de Android. Los datos se guardan con Dexie sobre IndexedDB y los ZIP se generan en el propio móvil con fflate. La versión del navegador también funciona en iPhone, aunque ahí conviene añadirla a la pantalla de inicio y hacer copias más a menudo, porque Safari borra los datos de las webs que no se abren en semanas.</p>
+
+<p>Hay cosas que todavía no hace. No pasa la voz a texto: de momento puedes escribir lo que dice en las notas. Estoy mirando cómo hacerlo dentro del propio móvil, sin mandar la voz a ningún servicio, y prefiero tardar a hacerlo mal. Tampoco sincroniza entre los móviles de la familia, y eso no va a cambiar, por todo lo anterior.</p>
+
+<p>La app es gratis y no tiene anuncios. Está en español, valenciano, inglés, francés y portugués. Se puede instalar el APK desde esta web o usar en el navegador, y Google Play llegará cuando termine la prueba cerrada que Google pide a los desarrolladores nuevos. Si la pruebas y algo no va, o se te ocurre una pregunta que falta, escríbeme a <a href="mailto:vocesdecasa@ralcaniz.dev">vocesdecasa@ralcaniz.dev</a>. Las preguntas que más se repitan acabarán dentro de la app.</p>
+
+<p class="more"><a class="btn btn--primary" href="/voces-de-casa/#descargar">Descargar Voces de casa</a> <a class="btn" href="/voces-de-casa/tutorial/">Ver el tutorial</a></p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<nav aria-label="Pie de página"><ul><li><a href="/voces-de-casa/privacidad/">Privacidad</a></li><li><a href="/voces-de-casa/prensa/">Prensa</a></li><li><a href="mailto:vocesdecasa@ralcaniz.dev">Contacto</a></li><li><a href="/voces-de-casa/tutorial/">Tutorial</a></li><li><a href="/voces-de-casa/preguntas-frecuentes/">Preguntas frecuentes</a></li><li><a href="/voces-de-casa/blog/">Blog</a></li></ul></nav>
+<div><p>Hecho en Valencia por Rubén Alcañiz.</p><p>Esta web no usa cookies ni analítica.</p></div>
+</div>
+</footer>
+</body>
+</html>

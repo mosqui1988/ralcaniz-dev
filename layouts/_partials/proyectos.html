@@ -27,7 +27,14 @@
     {{- range hugo.Data.proyectos }}
     {{- $p := . }}
     {{- $post := cond (isset $p "pagina") (site.GetPage (or $p.pagina "")) (site.GetPage (printf "/posts/%s" (or $p.post ""))) }}
+    {{- if $p.url }}{{- $post = "" }}{{- end }}
     <article class="proyecto">
+      {{- /* «url» + «imagen_url»: proyecto que es una web suelta en static/ (p. ej. /voces-de-casa/), sin página de Hugo. */ -}}
+      {{- with $p.url }}
+      <a class="proyecto__imagen" href="{{ . | relURL }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ $p.imagen_url | relURL }}" width="720" height="405" alt="" loading="lazy">
+      </a>
+      {{- end }}
       {{- with $post }}
       {{- with .Resources.GetMatch $p.imagen }}
       {{- $mini := .Resize "720x webp q78" }}
@@ -37,10 +44,11 @@
       {{- end }}
       {{- end }}
       <div class="proyecto__cuerpo">
-        <h3 class="proyecto__nombre">{{ with $post }}<a href="{{ .RelPermalink }}">{{ $p.nombre }}</a>{{ else }}{{ $p.nombre }}{{ end }}</h3>
+        <h3 class="proyecto__nombre">{{ with $p.url }}<a href="{{ . | relURL }}">{{ $p.nombre }}</a>{{ else }}{{ with $post }}<a href="{{ .RelPermalink }}">{{ $p.nombre }}</a>{{ else }}{{ $p.nombre }}{{ end }}{{ end }}</h3>
         <p class="proyecto__que">{{ $p.que }}</p>
         <ul class="card-tags">{{ range $p.stack }}<li>{{ . }}</li>{{ end }}</ul>
         <p class="proyecto__enlaces">
+          {{- with $p.url }}<a href="{{ . | relURL }}">{{ or $p.enlace "Ver la web" }}</a>{{ end }}
           {{- with $post }}<a href="{{ .RelPermalink }}">{{ or $p.enlace "Cómo lo hice" }}</a>{{ end }}
           {{- with $p.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Código en GitHub</a>{{ end }}
         </p>

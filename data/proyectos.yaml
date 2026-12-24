@@ -6,6 +6,12 @@
   enlace: Qué hace y qué no
   que: App Android gratuita para el dolor crónico. Diario con mapa del cuerpo en 3D, medicación, citas e informe en PDF para el médico. Sin cuentas ni internet, los datos no salen del móvil.
   stack: [React, TypeScript, Capacitor, Android, three.js]
+- nombre: Voces de casa
+  url: /voces-de-casa/
+  imagen_url: /voces-de-casa/img/portada-proyecto.webp
+  enlace: Qué es y descargar
+  que: App gratuita para entrevistar a los abuelos y guardar sus historias con su voz. Al final crea un libro con fotos y música que se abre con un toque, también desde WhatsApp. Sin cuentas ni internet.
+  stack: [React, TypeScript, Capacitor, Android, WebAudio]
 - nombre: PaleBlue
   post: paleblue-tierra-pixel-art-kde
   imagen: fondo.png

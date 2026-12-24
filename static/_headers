@@ -12,3 +12,13 @@
 
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+# Voces de casa (app web): necesita el micrófono y reproducir sus propios audios (blob:).
+# Se quitan la CSP y la Permissions-Policy generales del blog: manda la CSP de la propia app (meta en su index.html).
+/voces-de-casa/app/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+/voces-de-casa/descargar/*
+  Content-Type: application/vnd.android.package-archive
