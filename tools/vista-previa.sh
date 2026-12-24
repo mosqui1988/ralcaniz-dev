@@ -4,7 +4,7 @@
 # Ojo: si cambias data/cv.yaml, regenera antes el PDF (tools/make_cv_pdf.py en la torre).
 set -e
 S="${VISTA_DIR:-$HOME/.cache/vista-blog}"; mkdir -p "$S/web-out" "$S/cap"
-cd ~/Proyectos/web && tar czf $S/web.tgz --exclude=.git --exclude=public --exclude=resources ralcaniz-dev && scp -q $S/web.tgz torre:/tmp/web.tgz
+cd ~/Proyectos/web && tar czf $S/web.tgz --exclude=.git --exclude=public --exclude=resources ralcaniz-dev && scp -q $S/web.tgz torre:/tmp/web.tgz && scp -q "$(dirname "$0")/capturas.mjs" torre:/tmp/web.mjs
 PAGS="${*:-portada=/}"
 timeout 300 ssh torre bash -s -- $PAGS <<'REMOTO'
 set -e
