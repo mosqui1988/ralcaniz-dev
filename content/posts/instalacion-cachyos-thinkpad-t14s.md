@@ -1,5 +1,6 @@
 ---
 title: "Instalé CachyOS en un ThinkPad T14s (y mi teclado en inglés casi me gana)"
+seo_title: "Instalar CachyOS con cifrado LUKS2 en un ThinkPad T14s"
 date: 2026-10-30T16:46:48+01:00
 draft: false
 tags: ["linux", "cachyos", "hardware", "seguridad"]

@@ -1,8 +1,9 @@
 ---
 title: "Aprendiendo Kali: probé hydra con una lista de claves y falló; con una sola idea funcionó"
+seo_title: "Hydra en Kali Linux: cómo atacar un servicio en vivo"
 date: 2026-12-19T20:30:00+01:00
 draft: false
-description: "Hydra no ataca ficheros, ataca el servicio en vivo. Cómo se usa, qué significa cada opción, por qué una lista enorme no sirvió y por qué un «0 encontradas» no prueba nada."
+description: "Hydra no ataca ficheros, ataca el servicio en vivo. Cómo se usa en Kali, qué significa cada opción y por qué un «0 encontradas» no prueba nada."
 tags: ["linux", "seguridad"]
 series: ["Aprendiendo Kali"]
 hook: "Hydra probó toda la lista y no encontró nada. La clave era el nombre del usuario."

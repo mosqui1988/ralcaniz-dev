@@ -1,8 +1,9 @@
 ---
 title: "Una tormenta, un certificado a punto de caducar y un simulacro de catástrofe"
+seo_title: "Simulacro de recuperación de contraseñas tras una tormenta"
 date: 2026-10-02T21:58:04+02:00
 draft: false
-description: "Una tarde de tormenta reinició mi servidor siete veces. Al revisar que todo seguía bien encontré un certificado que caducaba en once días, un backup que 'no existía' y una pregunta incómoda: si mañana se rompe el servidor, me roban el móvil o pasa algo peor, ¿de verdad podría recuperar mis contraseñas?"
+description: "Una tormenta reinició mi servidor siete veces. Revisándolo encontré un certificado a punto de caducar y una duda: ¿podría recuperar mis contraseñas?"
 tags: ["seguridad", "homelab", "copias-de-seguridad"]
 series: ["Mi homelab"]
 cover:

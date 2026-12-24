@@ -1,0 +1,164 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+
+<style>
+.cc{--ok:#1f9d55;--medio:#d98a00;--mal:#d63b2f;--acento:#ff5a1f}
+.cc .caja{background:var(--entry);border:1px solid var(--border);border-radius:16px;padding:1.4rem;margin:1.6rem 0}
+.cc label{font-weight:600;display:block;margin-bottom:.5rem}
+.cc .fila{display:flex;gap:.5rem}
+.cc input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--theme);color:var(--primary)}
+.cc input:focus{outline:none;border-color:var(--acento)}
+.cc button,.cc .boton{font:inherit;font-weight:600;border-radius:12px;padding:.7rem 1rem;border:1.5px solid var(--border);
+  background:var(--theme);color:var(--primary);cursor:pointer;text-decoration:none;display:inline-block}
+.cc .boton.lleno{background:var(--acento);border-color:var(--acento);color:#111}
+.cc .barras{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:1rem 0 .4rem}
+.cc .barras i{height:7px;border-radius:4px;background:var(--border);transition:background .3s}
+.cc .veredicto{font-size:1.35rem;font-weight:700;margin:.2rem 0}
+.cc .tiempo{color:var(--secondary)}
+.cc .filtrada{border-radius:12px;padding:.9rem 1rem;margin-top:1rem;font-weight:600}
+.cc .filtrada.si{background:rgba(214,59,47,.12);color:var(--mal)}
+.cc .filtrada.no{background:rgba(31,157,85,.12);color:var(--ok)}
+.cc .filtrada.esperando{background:var(--code-bg);color:var(--secondary);font-weight:500}
+.cc ul.consejos{margin:.8rem 0 0 1.1rem}
+.cc .privado{font-size:.85rem;color:var(--secondary);margin-top:1rem}
+.cc .privado b{color:var(--primary)}
+</style>
+
+<div class="cc post-content">
+  <div class="caja">
+    <label for="clave">Escribe una contraseña</label>
+    <div class="fila">
+      <input id="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="No se guarda ni se envía">
+      <button type="button" id="ver" aria-pressed="false">Ver</button>
+    </div>
+    <div class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="veredicto" id="veredicto" aria-live="polite">Esperando…</p>
+    <p class="tiempo" id="tiempo"></p>
+    <div class="filtrada esperando" id="filtrada" aria-live="polite">Te diré también si aparece en filtraciones conocidas.</div>
+    <ul class="consejos" id="consejos"></ul>
+    <p class="privado"><b>Tu contraseña no sale de tu navegador.</b> La fuerza se calcula aquí mismo. Para las filtraciones se envían solo
+      los 5 primeros caracteres de su huella SHA-1 a <a href="https://haveibeenpwned.com/Passwords" rel="noopener">Have I Been Pwned</a>,
+      que devuelve cientos de huellas parecidas; la comparación se hace en tu dispositivo (método «k-anonimato»). Aun así, si es una
+      contraseña que usas de verdad, mejor prueba una parecida.</p>
+  </div>
+
+  <h2>¿Se ha filtrado tu correo?</h2>
+  <p>Cuando hackean una web, a menudo se publican los correos (y a veces las contraseñas) de sus usuarios. Para saber si el tuyo está en
+    alguna de esas filtraciones, la referencia mundial es <strong>Have I Been Pwned</strong>, del investigador Troy Hunt: gratis y sin registro.</p>
+  <p><a class="boton lleno" href="https://haveibeenpwned.com/" rel="noopener">Comprobar mi correo en Have I Been Pwned</a></p>
+  <p>Escribe tu correo allí y te dirá en qué filtraciones aparece. <em>No lo hago desde esta página a propósito:</em> esa consulta
+    necesita una clave privada que no se puede poner en una web pública, y prefiero mandarte a la fuente oficial antes que pedirte el
+    correo yo.</p>
+  <h3>Si aparece, haz esto</h3>
+  <ol>
+    <li><strong>Cambia la contraseña</strong> de la web filtrada y de cualquier otra donde usaras la misma.</li>
+    <li><strong>Activa la verificación en dos pasos</strong>, empezando por el correo: quien controla tu correo puede recuperar todas tus cuentas.</li>
+    <li><strong>Desconfía de mensajes</strong> que mencionen esa web o tus datos: los estafadores usan las filtraciones para parecer creíbles.</li>
+    <li><strong>Usa un gestor de contraseñas</strong> (Bitwarden es gratis) para tener una distinta en cada sitio sin memorizarlas.</li>
+  </ol>
+  <p>¿Dudas, o quieres que revise la seguridad de tu casa o tu negocio? <a href="/hola/">Cuéntamelo</a>.</p>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const campo = $('clave'), barras = document.querySelectorAll('.cc .barras i');
+  const COLORES = ['var(--mal)', 'var(--mal)', 'var(--medio)', 'var(--ok)', 'var(--ok)'];
+  const COMUNES = ['123456','123456789','12345678','12345','1234567','password','contraseña','contrasena','qwerty','qwertyuiop','111111',
+    '123123','abc123','iloveyou','teamo','tequiero','admin','administrador','welcome','bienvenido','000000','654321','1q2w3e4r',
+    'barcelona','realmadrid','valencia','sevilla','madrid','españa','espana','futbol','princesa','dragon','monkey','superman',
+    'batman','letmein','passw0rd','p4ssw0rd','hola','holahola','amor','familia','verano','invierno','navidad','alejandro','maria',
+    'javier','david','daniel','carlos','laura','lucia','pepe','dios','hola123','secreto'];
+  const PALABRAS = ['password','contrase','qwerty','admin','hola','amor','teamo','futbol','barca','madrid','valencia','dragon',
+    'princes','iloveyou','welcome','login','usuario','clave','secret','sol','luna','perro','gato','casa'];
+  const SECUENCIAS = ['abcdefghijklmnopqrstuvwxyz', '01234567890', 'qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
+
+  function tamañoAlfabeto(c) {
+    let n = 0;
+    if (/[a-zñ]/.test(c)) n += 27; if (/[A-ZÑ]/.test(c)) n += 27; if (/\d/.test(c)) n += 10;
+    if (/[^a-zA-ZñÑ\d]/.test(c)) n += 33; return n || 1;
+  }
+  function analizar(c) {
+    const b = c.toLowerCase(), avisos = [];
+    if (COMUNES.includes(b) || COMUNES.includes(b.replace(/[\d!.]+$/, ''))) return { bits: 4, avisos: ['Es una de las contraseñas más usadas del mundo: es lo primero que se prueba.'] };
+    let bits = c.length * Math.log2(tamañoAlfabeto(c));
+    const deleet = b.replace(/4|@/g, 'a').replace(/3/g, 'e').replace(/1|!/g, 'i').replace(/0/g, 'o').replace(/5|\$/g, 's');
+    for (const p of PALABRAS) if (deleet.includes(p)) { bits -= p.length * 3.2; avisos.push(`Contiene una palabra muy común («${p}»), aunque cambies letras por números.`); break; }
+    for (const s of SECUENCIAS) for (let i = 0; i + 4 <= s.length; i++) if (b.includes(s.slice(i, i + 4))) { bits -= 10; avisos.push('Tiene una secuencia fácil (abcd, 1234, qwer…).'); i = 99; }
+    if (/(.)\1\1/.test(c)) { bits -= 8; avisos.push('Repite el mismo carácter varias veces.'); }
+    if (/(19[4-9]\d|20[0-3]\d)/.test(c)) { bits -= 8; avisos.push('Contiene un año: los atacantes prueban fechas primero.'); }
+    if (/^[A-Z][a-z]+\d+[!.]?$/.test(c)) { bits -= 10; avisos.push('Sigue el patrón típico «Palabra + números»: es de lo primero que se prueba.'); }
+    if (c.length < 12) avisos.push('Es corta: usa al menos 12 caracteres (mejor una frase de varias palabras).');
+    if (!/[^a-zA-ZñÑ]/.test(c) && c.length < 20) avisos.push('Solo tiene letras: añade más palabras o algún número o símbolo.');
+    return { bits: Math.max(1, bits), avisos };
+  }
+  function tiempo(bits) {
+    // Ataque offline con tarjetas gráficas: ~10 000 millones de intentos por segundo; de media se acierta a mitad.
+    const s = Math.pow(2, bits - 1) / 1e10;
+    const u = [['siglos', 3.15e9], ['años', 3.15e7], ['meses', 2.6e6], ['días', 86400], ['horas', 3600], ['minutos', 60], ['segundos', 1]];
+    if (s < 1) return 'al instante';
+    if (s > 3.15e11) return 'más que la edad del universo… a efectos prácticos, nunca';
+    for (const [n, v] of u) if (s >= v) { const x = Math.round(s / v); return `unos ${x.toLocaleString('es-ES')} ${n}`; }
+  }
+
+  // SHA-1: crypto.subtle si hay https; si no (vista previa en red local), versión en JavaScript.
+  async function sha1(texto) {
+    const datos = new TextEncoder().encode(texto);
+    if (crypto.subtle) return [...new Uint8Array(await crypto.subtle.digest('SHA-1', datos))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const l = datos.length, w = new Uint32Array(80), m = new Uint8Array(((l + 9 + 63) >> 6) << 6); m.set(datos); m[l] = 0x80;
+    const dv = new DataView(m.buffer); dv.setUint32(m.length - 4, l * 8);
+    let [a, b, c, d, e] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+    const r = (x, n) => (x << n) | (x >>> (32 - n));
+    for (let o = 0; o < m.length; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+      for (let i = 16; i < 80; i++) w[i] = r(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+      let [A, B, C, D, E] = [a, b, c, d, e];
+      for (let i = 0; i < 80; i++) {
+        const f = i < 20 ? (B & C) | (~B & D) : i < 40 ? B ^ C ^ D : i < 60 ? (B & C) | (B & D) | (C & D) : B ^ C ^ D;
+        const k = i < 20 ? 0x5A827999 : i < 40 ? 0x6ED9EBA1 : i < 60 ? 0x8F1BBCDC : 0xCA62C1D6;
+        const t = (r(A, 5) + f + E + k + w[i]) >>> 0; E = D; D = C; C = r(B, 30) >>> 0; B = A; A = t;
+      }
+      a = (a + A) >>> 0; b = (b + B) >>> 0; c = (c + C) >>> 0; d = (d + D) >>> 0; e = (e + E) >>> 0;
+    }
+    return [a, b, c, d, e].map(x => x.toString(16).padStart(8, '0')).join('').toUpperCase();
+  }
+
+  let turno = 0, espera;
+  async function filtraciones(c) {
+    const yo = ++turno, caja = $('filtrada');
+    caja.className = 'filtrada esperando'; caja.textContent = 'Buscando en filtraciones conocidas…';
+    try {
+      const h = await sha1(c), pre = h.slice(0, 5), suf = h.slice(5);
+      const r = await fetch(`https://api.pwnedpasswords.com/range/${pre}`, { headers: { 'Add-Padding': 'true' } });
+      const linea = (await r.text()).split('\n').find(l => l.startsWith(suf));
+      const veces = linea ? parseInt(linea.split(':')[1], 10) : 0;
+      if (yo !== turno) return;
+      if (veces > 0) { caja.className = 'filtrada si'; caja.textContent = `⚠ Filtrada: aparece ${veces.toLocaleString('es-ES')} veces en filtraciones. No la uses en ningún sitio.`; }
+      else { caja.className = 'filtrada no'; caja.textContent = '✓ No aparece en las filtraciones conocidas de Have I Been Pwned.'; }
+    } catch { if (yo === turno) { caja.className = 'filtrada esperando'; caja.textContent = 'No he podido consultar las filtraciones ahora mismo (¿sin conexión?).'; } }
+  }
+
+  campo.addEventListener('input', () => {
+    const c = campo.value; clearTimeout(espera);
+    if (!c) { barras.forEach(b => b.style.background = ''); $('veredicto').textContent = 'Esperando…'; $('tiempo').textContent = ''; $('consejos').innerHTML = '';
+      $('filtrada').className = 'filtrada esperando'; $('filtrada').textContent = 'Te diré también si aparece en filtraciones conocidas.'; turno++; return; }
+    const { bits, avisos } = analizar(c);
+    const nivel = bits < 28 ? 0 : bits < 40 ? 1 : bits < 55 ? 2 : bits < 75 ? 3 : 4;
+    barras.forEach((b, i) => b.style.background = i <= nivel ? COLORES[nivel] : '');
+    $('veredicto').textContent = ['Muy débil', 'Débil', 'Aceptable', 'Fuerte', 'Muy fuerte'][nivel];
+    $('veredicto').style.color = COLORES[nivel];
+    $('tiempo').textContent = `Tiempo estimado para adivinarla con un ordenador potente: ${tiempo(bits)}.`;
+    $('consejos').innerHTML = avisos.map(a => `<li>${a}</li>`).join('');
+    espera = setTimeout(() => filtraciones(c), 450);
+  });
+  $('ver').addEventListener('click', e => {
+    const ver = campo.type === 'password'; campo.type = ver ? 'text' : 'password';
+    e.target.textContent = ver ? 'Ocultar' : 'Ver'; e.target.setAttribute('aria-pressed', ver);
+  });
+})();
+</script>
+{{- end }}

@@ -2,7 +2,8 @@
 date = '2026-12-13T21:00:00+01:00'
 draft = false
 title = 'Mi servidor me dice por WhatsApp cuánta ducha caliente tengo mañana'
-description = 'Un script de Python que cada tarde coge el precio de la luz de Red Eléctrica y lo traduce a lo que importa en casa: cuándo hay agua caliente, cuántos minutos de ducha y a qué hora poner cada aparato.'
+seo_title = 'Precio de la luz por WhatsApp con Python y Red Eléctrica'
+description = 'Un script de Python coge cada tarde el precio de la luz de Red Eléctrica y me dice por WhatsApp cuándo hay agua caliente y a qué hora poner cada aparato.'
 tags = ['homelab', 'python', 'automatizacion']
 
 [cover]
@@ -94,3 +95,15 @@ También pensé en subir el termo a 70 °C para tener más agua. Lo descarté: c
 El programador sigue con las mismas horas que tenía antes de romperse. Lo que ha cambiado es que ahora en casa sabemos cuándo hay agua caliente, cuánta queda y cuándo no compensa poner el horno, sin abrir ninguna web.
 
 Si tienes un ordenador encendido en casa (una Raspberry Pi vale), montarlo es un rato. Yo lo hice con Claude Code en el propio servidor, paso a paso. Si te interesa el script, escríbeme y lo subo a GitHub.
+
+## Actualización (22 de diciembre): ahora lo puedes mirar tú
+
+He dicho «sin abrir ninguna web» y al final he hecho una. El WhatsApp solo nos llega a los de casa, así que he montado una página para cualquiera:
+
+**[¿Está cara la luz ahora?](/luz/)**
+
+Entras y te dice si la luz está barata, normal o cara en este momento, qué aparatos puedes poner ya y con cuáles sale mejor esperar. Sin registro y sin anuncios.
+
+Solo vale si tienes la tarifa regulada (PVPC). Y lo que gasta cada aparato es una media orientativa: tócalo y pon lo que gasta el tuyo.
+
+Haciéndola me quedó clara una cosa: **esperar para poner la lavadora suele ahorrar céntimos; donde de verdad se nota es en el termo.** Justo por donde empezó todo.

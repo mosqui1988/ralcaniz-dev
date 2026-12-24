@@ -2,6 +2,7 @@
 date = '2026-12-16T16:30:00+01:00'
 draft = false
 title = 'La Asociación Endometriosis España ha publicado un artículo sobre Llevadera'
+seo_title = 'Llevadera, en la web de la Asociación Endometriosis España'
 description = 'Google Play rechazó mi app por ser de un particular. Una asociación de pacientes la está dando a conocer.'
 tags = ['llevadera', 'android', 'endometriosis']
 

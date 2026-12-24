@@ -1,8 +1,9 @@
 ---
 title: "Mi propio Google Fotos en casa (y un botón de Guardar que no vi)"
+seo_title: "Immich: mi propio Google Fotos en el servidor de casa"
 date: 2026-10-02T20:52:02+02:00
 draft: false
-description: "Ya tenía las fotos del móvil copiándose solas al servidor, pero verlas era como mirar una carpeta de archivos. Instalé Immich para tener una galería de verdad, sin reconocimiento facial y sin poder borrar nada por accidente. Por el camino: un navegador que se negaba a entrar, el miedo a las fotos duplicadas y unos ajustes que no se guardaban."
+description: "Instalé Immich en mi servidor casero para tener mi propio Google Fotos, sin reconocimiento facial ni borrados por accidente. Y lo que se torció."
 tags: ["homelab", "copias-de-seguridad", "docker"]
 series: ["Mi homelab"]
 cover:

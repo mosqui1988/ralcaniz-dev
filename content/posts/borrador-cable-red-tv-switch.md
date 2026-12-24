@@ -1,11 +1,12 @@
 ---
 title: "Le quité la antena a la tele (y acabé diagnosticando un switch, un cable y dos gatas sospechosas)"
+seo_title: "Diagnóstico de red: el fallo era el switch, no el cable"
 date: 2026-08-11T10:00:00+02:00
 draft: false
 slug: "cable-red-tv-switch"
 aliases: ["/posts/borrador-cable-red-tv-switch/"]
 tags: ["redes", "hardware", "homelab"]
-description: "Quité la antena de la tele para pasar un cable de red por el mismo conducto y acabé aislando variables hasta dar con el culpable real: un switch, no el cable."
+description: "Quité la antena de la tele para pasar un cable de red por el mismo conducto y, aislando variables, di con el culpable real: el switch, no el cable."
 cover:
   image: "/img/portadas/borrador-cable-red-tv-switch.webp"
   alt: "Portada: Le quité la antena a la tele (y acabé diagnosticando un switch, un cable y dos gatas sospechosas)"

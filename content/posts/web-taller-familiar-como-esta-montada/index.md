@@ -1,5 +1,6 @@
 ---
 title: "Hice la web de un taller familiar: cómo está montada, cuánto cuesta y qué salió mal"
+seo_title: "Web de un taller mecánico: estática, sin WordPress y barata"
 date: 2026-12-02T20:35:00+01:00
 draft: false
 tags: ["web", "ia"]
@@ -8,7 +9,7 @@ cover:
   alt: "Portada de herranzmasia.com: la fachada del taller con el título y los botones de llamar y WhatsApp"
   relative: true
   hiddenInSingle: true
-description: "La web de Herranz Masia, un taller mecánico de Riola (Valencia): estática, sin WordPress y casi sin coste. La arquitectura, las fotos retocadas con IA local, el SEO y los fallos que me tocó arreglar."
+description: "La web de Herranz Masia, un taller mecánico de Riola (Valencia): estática, sin WordPress y casi sin coste. Arquitectura, fotos con IA local, SEO y fallos."
 ---
 
 Herranz Masia es un taller mecánico familiar de Riola (Valencia). Lo fundó su padre en 1993, mecánico de vocación desde los 12 años, y hoy lo llevan sus dos hijos, Norman y Fran. Más de 30 años funcionando por el boca a boca. Tenían una ficha de Google con buenas reseñas, pero a nombre de otra persona, con la dirección y el teléfono desfasados y sin web. Me pidieron algo sencillo: **que los encuentren, que se vea serio y que se pueda llamar o escribir por WhatsApp con un toque.**

@@ -1,5 +1,6 @@
 ---
 title: "Aprendiendo Kali: mi primer root (y casi meto una víctima en mi WiFi)"
+seo_title: "Mi primer root con Kali Linux en Metasploitable"
 date: 2026-12-16T19:15:01+01:00
 draft: false
 description: "Monto mi primera máquina vulnerable a propósito, la escaneo y entro como administrador por un fallo de 2011. Todo en un laboratorio aislado."

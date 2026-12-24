@@ -1,8 +1,9 @@
 ---
 title: "Me hice un escritorio KDE de Japón antiguo en pixel art (y su fondo sigue al sol)"
+seo_title: "PixelZen: escritorio KDE Plasma 6 en pixel art japonés"
 date: 2026-11-01T17:00:00+01:00
 draft: false
-description: "Un tema completo para KDE Plasma 6: paisaje pixel art animado que cambia con la hora de tu ciudad, iconos y cursor pixel, y un panel de datos que se adapta al tamaño de tu pantalla. Lo construí paso a paso con Claude Code. Sin dependencias, en un paquete de 1 MB."
+description: "PixelZen: tema completo para KDE Plasma 6 con un paisaje japonés en pixel art que cambia con la hora de tu ciudad, iconos, cursor y panel de datos."
 tags: ["kde", "linux", "cachyos", "python", "ia"]
 ShowToc: true
 TocOpen: false

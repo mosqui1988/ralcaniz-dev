@@ -1,8 +1,9 @@
 ---
 title: "Aprendiendo Kali: probé hashcat, «el más rápido», y John le ganó"
+seo_title: "Hashcat en Kali Linux: cómo se usa y por qué perdió con John"
 date: 2026-12-18T18:00:00+01:00
 draft: false
-description: "Vuelvo a atacar las claves de la lección anterior, ahora con hashcat. Cómo se usa, qué significa cada parámetro, dónde se mira y por qué en una máquina virtual no fue más rápido que John."
+description: "Vuelvo a atacar las claves de la lección anterior con hashcat en Kali Linux: cómo se usa, qué significa cada parámetro y por qué en una VM no ganó a John."
 tags: ["linux", "seguridad"]
 series: ["Aprendiendo Kali"]
 hook: "hashcat tiene fama de ser el más rápido. En mi máquina virtual, John le ganó."

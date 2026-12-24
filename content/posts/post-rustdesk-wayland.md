@@ -1,8 +1,9 @@
 ---
 title: "Quería un Chrome Remote Desktop para Linux (y me topé con un bug real)"
+seo_title: "Escritorio remoto en Linux con Wayland: VNC, RustDesk y SSH"
 date: 2026-07-06T10:00:00
 draft: false
-description: "Probé VNC con Krfb y Krdc y luego RustDesk para controlar mi ROG Ally y mi torre desde el móvil en Wayland, hasta toparme con un bug real y aprender a leer logs."
+description: "Probé VNC (Krfb y Krdc) y RustDesk para controlar mi ROG Ally y mi torre desde el móvil en Wayland, hasta dar con un bug real y quedarme con SSH."
 tags: ["linux", "redes"]
 cover:
   image: "/img/portadas/post-rustdesk-wayland.webp"
@@ -10,7 +11,7 @@ cover:
   hiddenInSingle: true
 ---
 
-Con CachyOS ya instalado y funcionando en la Ally ([como conté en el post anterior](/posts/post-cachyos-rog-ally/)), quería poder controlar tanto la Ally como mi torre desde el móvil, cómodamente, como cuando usas Chrome Remote Desktop. Me parecía lo más sencillo del mundo. No lo fue, pero el camino hasta rendirme (y lo que aprendí por el camino) merece contarse.
+Con CachyOS ya instalado y funcionando en la Ally ([como conté en el post anterior](/posts/post-cachyos-rog-ally/)), quería poder controlar tanto la Ally como mi torre desde el móvil, cómodamente, como cuando usas Chrome Remote Desktop. Me parecía lo más sencillo del mundo. No lo fue, pero lo que aprendí hasta rendirme merece contarse.
 
 ## Intento 1: VNC con Krfb y Krdc
 
@@ -25,9 +26,9 @@ Ni idea de qué estaba haciendo mal. Probé con el prefijo `vnc://` delante, sin
 
 ## Intento 2: RustDesk
 
-Cambiamos de estrategia hacia **RustDesk** — de código abierto, gratis, con apps para móvil, y pensado para funcionar con un simple ID + contraseña, sin líos de direcciones IP ni puertos.
+Cambiamos de estrategia hacia **RustDesk**: de código abierto, gratis, con apps para móvil, y pensado para funcionar con un simple ID + contraseña, sin líos de direcciones IP ni puertos.
 
-Lo instalé en la torre y en la Ally desde el AUR (`paru -S rustdesk-bin` — bueno, en realidad la primera vez escribí `rustdesk.bin` con un punto en vez de guion, y pacman ni lo encontró; cosas de ir aprendiendo la sintaxis). Conecté desde el móvil, y esta vez sí conectó... pero lo que vi no fue el escritorio real: **un fondo de pantalla genérico**, y solo era capaz de mover el ratón, nada de ver lo que de verdad había en pantalla.
+Lo instalé en la torre y en la Ally desde el AUR (`paru -S rustdesk-bin`; bueno, en realidad la primera vez escribí `rustdesk.bin` con un punto en vez de guion, y pacman ni lo encontró; cosas de ir aprendiendo la sintaxis). Conecté desde el móvil, y esta vez sí conectó... pero lo que vi no fue el escritorio real: **un fondo de pantalla genérico**, y solo era capaz de mover el ratón, nada de ver lo que de verdad había en pantalla.
 
 ## Aprendiendo a leer logs en vez de seguir probando a ciegas
 
@@ -42,11 +43,11 @@ Entre líneas que no entendía nada, había una que llamaba la atención:
 Response from DBus: response: 0, results: {"streams": ..., "size": [1920, 1080] ...}
 ```
 
-Pregunté qué significaba eso de "response: 0", porque para mí eran solo números sueltos. Me explicaron que un `0` ahí es señal de **éxito** — el sistema de permisos de KDE (algo llamado "portal", que en Wayland —el protocolo gráfico moderno de Linux— hace de intermediario entre las apps y tu pantalla para que ninguna pueda "espiarte" sin permiso) sí había aceptado compartir la pantalla, incluso había acordado bien la resolución. El problema no estaba en el permiso. Estaba en un paso posterior: RustDesk no conseguía leer de verdad los fotogramas de ese vídeo que el sistema le había entregado.
+Pregunté qué significaba eso de "response: 0", porque para mí eran solo números sueltos. Me explicaron que un `0` ahí es señal de **éxito**: el sistema de permisos de KDE (algo llamado "portal", que en Wayland, el protocolo gráfico moderno de Linux, hace de intermediario entre las apps y tu pantalla para que ninguna pueda "espiarte" sin permiso) sí había aceptado compartir la pantalla, incluso había acordado bien la resolución. El problema no estaba en el permiso. Estaba en un paso posterior: RustDesk no conseguía leer de verdad los fotogramas de ese vídeo que el sistema le había entregado.
 
 Buscando un poco más sobre ese error concreto, resultó ser un **bug conocido y documentado** de RustDesk, específico de KDE Plasma sobre Wayland. Otros usuarios en GitHub reportaban exactamente el mismo síntoma, y hasta un desarrollador del propio proyecto había confirmado que ya sabían la causa, pero que todavía no había una corrección publicada.
 
-Fue un alivio, la verdad — llevaba un rato pensando que estaba haciendo algo mal yo, y resultó ser un agujero real del software, no mío.
+Fue un alivio, la verdad: llevaba un rato pensando que estaba haciendo algo mal yo, y resultó ser un agujero real del software, no mío.
 
 ## Desinstalar en vez de forzar
 
@@ -60,7 +61,7 @@ No tenía sentido dejar instalado algo que no funciona "por si algún día se ar
 
 ## Lo que de verdad necesitaba: SSH
 
-Parándome a pensar qué era lo que realmente quería hacer con ese acceso remoto, me di cuenta de que casi siempre era simplemente **escribir comandos en la terminal de la Ally sin sacar un teclado externo cada vez** (la Ally no trae uno propio, solo pantalla táctil). No necesitaba ver el escritorio entero — necesitaba teclear cómodo.
+Parándome a pensar qué era lo que realmente quería hacer con ese acceso remoto, me di cuenta de que casi siempre era simplemente **escribir comandos en la terminal de la Ally sin sacar un teclado externo cada vez** (la Ally no trae uno propio, solo pantalla táctil). No necesitaba ver el escritorio entero, solo teclear cómodo.
 
 Y para eso, **SSH** ya lo resolvía de sobra, sin ningún bug de por medio:
 

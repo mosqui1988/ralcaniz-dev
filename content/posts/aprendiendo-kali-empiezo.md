@@ -1,5 +1,6 @@
 ---
 title: "Aprendiendo Kali desde cero: mi laboratorio y las primeras trampas"
+seo_title: "Aprender Kali Linux desde cero: mi laboratorio en una VM"
 date: 2026-12-16T13:00:00+01:00
 draft: false
 description: "Empiezo a aprender seguridad con Kali Linux en una máquina virtual aislada. Qué monté, qué se rompió y qué viene después."

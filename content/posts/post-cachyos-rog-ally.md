@@ -12,13 +12,13 @@ cover:
 
 Tengo una ROG Ally Z1 Extreme. La compré para jugar, como cualquiera. Pero después de meterle CachyOS a mi torre y quedarme enganchado a esto de Linux, empecé a mirarla con otros ojos: ¿y si le hago lo mismo a la Ally?
 
-Antes de lanzarme a nada, le pregunté a Claude si tenía sentido siquiera planteárselo. Porque yo sabía una cosa: en handhelds de gaming, meter Linux suele chocar con los anticheats — esos sistemas antitrampas que muchos juegos multijugador usan para evitar que hagas trampas online. Y resulta que como yo no juego a nada competitivo ni online, ese problema directamente no me afecta. Con eso ya tenía luz verde para investigar en serio.
+Antes de lanzarme a nada, le pregunté a Claude si tenía sentido siquiera planteárselo. Porque yo sabía una cosa: en handhelds de gaming, meter Linux suele chocar con los anticheats, esos sistemas antitrampas que muchos juegos multijugador usan para evitar que hagas trampas online. Y resulta que como yo no juego a nada competitivo ni online, ese problema directamente no me afecta. Con eso ya tenía luz verde para investigar en serio.
 
 ## Lo que fuimos descubriendo antes de tocar nada
 
-Le pedí que buscara qué opciones había, y resultó que CachyOS (la distro que ya uso en mi torre) tiene una **Handheld Edition** — una versión pensada específicamente para dispositivos como el Steam Deck, la Legion Go y la propia ROG Ally. Instalador propio, KDE Plasma, un kernel optimizado para handhelds.
+Le pedí que buscara qué opciones había, y resultó que CachyOS (la distro que ya uso en mi torre) tiene una **Handheld Edition**: una versión pensada específicamente para dispositivos como el Steam Deck, la Legion Go y la propia ROG Ally. Instalador propio, KDE Plasma, un kernel optimizado para handhelds.
 
-Antes de instalar nada, le pedí que investigara qué problemas de hardware me iba a encontrar seguro, porque un handheld no es como un PC de sobremesa — hay mandos, botones traseros, sensores, batería... cosas que en Windows gestiona el software propio de Asus (Armoury Crate) y que en Linux, según me explicó, no vienen resueltas de fábrica:
+Antes de instalar nada, le pedí que investigara qué problemas de hardware me iba a encontrar seguro, porque un handheld no es como un PC de sobremesa. Tiene mandos, botones traseros, sensores, batería... cosas que en Windows gestiona el software propio de Asus (Armoury Crate) y que en Linux, según me explicó, no vienen resueltas de fábrica:
 
 - **TDP, ventilador y RGB**: no funcionan de fábrica, hace falta instalar herramientas de la comunidad aparte.
 - **Brillo automático**: no funciona, sin arreglo limpio todavía.
@@ -51,7 +51,7 @@ La solución fue tan simple que me dio hasta un poco de vergüenza lo mucho que 
 
 El instalador me preguntó si quería usar **systemd-boot** o **Limine** como bootloader, y tuve que preguntar qué diferencia había, porque no tenía ni idea de qué es un bootloader más allá de "lo primero que arranca antes que Linux".
 
-Me explicaron que Limine, al usar BTRFS como sistema de archivos, viene con **snapshots automáticos** — cada vez que instalas o actualizas algo, el sistema guarda solo una "foto" del estado anterior, accesible desde el propio menú de arranque. Como sé que voy a estar trasteando bastante (instalando cosas, rompiendo cosas, aprendiendo así), me convenció tener esa red de seguridad tan a mano. Elegí Limine.
+Me explicaron que Limine, al usar BTRFS como sistema de archivos, viene con **snapshots automáticos**: cada vez que instalas o actualizas algo, el sistema guarda solo una "foto" del estado anterior, accesible desde el propio menú de arranque. Como sé que voy a estar trasteando bastante (instalando cosas, rompiendo cosas, aprendiendo así), me convenció tener esa red de seguridad tan a mano. Elegí Limine.
 
 Y de hecho ya lo he visto actuar solo, sin que yo hiciera nada especial: cada vez que instalo un paquete nuevo, veo en la terminal que hace un snapshot antes y después, sin que tenga que acordarme de nada.
 
@@ -63,7 +63,7 @@ Unos 15 minutos después, tenía CachyOS Handheld Edition arrancando en mi Ally.
 
 ## Metiéndole a Claude Code dentro del propio sistema
 
-Una vez instalado, quise probar algo que me parecía casi de ciencia ficción: instalar **Claude Code** directamente en la Ally — un agente de terminal que puede leer, ejecutar comandos y editar archivos del sistema, explicándote cada paso en vez de simplemente "arreglarlo él solo" sin que tú entiendas nada. Justo lo que necesito para no depender siempre de copiar comandos a ciegas.
+Una vez instalado, quise probar algo que me parecía casi de ciencia ficción: instalar **Claude Code** directamente en la Ally: un agente de terminal que puede leer, ejecutar comandos y editar archivos del sistema, explicándote cada paso en vez de simplemente "arreglarlo él solo" sin que tú entiendas nada. Justo lo que necesito para no depender siempre de copiar comandos a ciegas.
 
 La instalación fue un solo comando:
 ```
@@ -91,10 +91,10 @@ Probé primero `moonlight` a secas y me dio error de "no encontrado". El nombre 
 
 Con todo instalado, la prueba de fuego: streaming desde mi torre a la Ally por Sunshine + Moonlight. Funcionó a la primera, cosa que no esperaba dado todo lo anterior.
 
-Un detalle práctico que aprendí sobre la marcha: para salir de una sesión de streaming sin buscar un botón en pantalla, hay dos atajos — con teclado, `Ctrl + Alt + Shift + Q`; con el propio mando de la Ally, mantener pulsados `Select/View + Start + LB + RB` a la vez. (El gesto táctil de tres dedos que la documentación de Moonlight menciona para dispositivos sin teclado no me funcionó, porque resulta que KDE Plasma usa ese mismo gesto para cambiar de escritorio virtual, y gana el gesto del sistema antes de que le llegue a la app.)
+Un detalle práctico que aprendí sobre la marcha: para salir de una sesión de streaming sin buscar un botón en pantalla, hay dos atajos: con teclado, `Ctrl + Alt + Shift + Q`; con el propio mando de la Ally, mantener pulsados `Select/View + Start + LB + RB` a la vez. (El gesto táctil de tres dedos que la documentación de Moonlight menciona para dispositivos sin teclado no me funcionó, porque resulta que KDE Plasma usa ese mismo gesto para cambiar de escritorio virtual, y gana el gesto del sistema antes de que le llegue a la app.)
 
 ## ¿Merece la pena?
 
-De momento, con lo que llevo probado: para mi caso, sí, sin duda. Nada de anticheat bloqueándome, streaming funcionando, y un sistema que ya se siente más "mío" que cualquier Windows preinstalado — aunque todavía me quede mucho por entender.
+De momento, con lo que llevo probado: para mi caso, sí, sin duda. Nada de anticheat bloqueándome, streaming funcionando, y un sistema que ya se siente más "mío" que cualquier Windows preinstalado, aunque todavía me quede mucho por entender.
 
 Lo que queda pendiente (TDP, botones traseros, giroscopio, y un experimento de acceso remoto que no salió nada bien) te lo cuento en la siguiente entrada, porque ahí sí que me choqué con algo que no tuvo solución fácil.

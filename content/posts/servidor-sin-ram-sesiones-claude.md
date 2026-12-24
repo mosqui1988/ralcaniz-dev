@@ -1,8 +1,9 @@
 ---
 title: "Mi servidor se quedaba sin RAM: el culpable eran 6 sesiones de Claude que olvidé cerrar"
+seo_title: "Servidor sin RAM: 6 sesiones de Claude Code olvidadas"
 date: 2026-12-18T14:14:00+01:00
 draft: false
-description: "Mi servidor casero iba con 388 MB libres y tirando de swap. No era Immich ni Docker: eran seis sesiones de Claude Code abiertas desde hacía días. Cómo lo encontré y cómo evito que vuelva a pasar."
+description: "Mi servidor casero iba con 388 MB libres y tirando de swap. El culpable: seis sesiones de Claude Code abiertas desde hacía días. Cómo lo encontré."
 tags: ["homelab", "linux", "ia"]
 hook: "Mi servidor se quedaba sin RAM y el culpable era yo: seis sesiones de Claude olvidadas durante una semana."
 cover:

@@ -1,8 +1,9 @@
 ---
 title: "Le di memoria a Claude Code (y la comparten mis tres ordenadores)"
+seo_title: "Memoria compartida para Claude Code en tres ordenadores"
 date: 2026-11-16T15:04:35+01:00
 draft: false
-description: "Cada vez que abría Claude Code tenía que explicarle todo otra vez. Cómo monté una carpeta de notas, sincronizada entre mis tres equipos, para que sepa lo que hice y en qué ordenador."
+description: "Cada vez que abría Claude Code tenía que explicarle todo otra vez. Así monté una carpeta de notas sincronizada entre mis tres equipos para darle memoria."
 tags: ["ia", "copias-de-seguridad", "homelab", "linux"]
 cover:
   image: "portada.jpg"

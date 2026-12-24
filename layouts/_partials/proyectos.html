@@ -7,6 +7,23 @@
   </div>
   {{- end }}
   <div class="proyectos__grid">
+    {{- with site.GetPage "/series/mi-homelab" }}
+    <article class="proyecto proyecto--seguridad">
+      <a class="proyecto__panel" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="42" cy="50" r="38" fill="#ff5a1f"/><circle cx="42" cy="42.8" r="10" fill="#0a0a0b"/><path d="M37.2 47.6 L33.6 70.8 H50.4 L46.8 47.6 Z" fill="#0a0a0b"/><path d="M79 50 H89" stroke="#ff5a1f" stroke-width="5"/><circle cx="94" cy="50" r="6" fill="#ff5a1f"/></svg>
+        <p>Acceso remoto por VPN, sin puertos abiertos</p>
+        <p>Copias cifradas y simulacro de recuperación</p>
+        <p>Gestor de contraseñas propio</p>
+        <p>Auditoría de seguridad del propio servidor</p>
+      </a>
+      <div class="proyecto__cuerpo">
+        <h3 class="proyecto__nombre"><a href="{{ .RelPermalink }}">Mi homelab seguro</a></h3>
+        <p class="proyecto__que">Un mini PC de 45 € convertido en servidor de casa 24/7: VPN, copias cifradas, contraseñas, fotos y avisos. Lo audité yo mismo y cerré lo que encontré. Contado por capítulos.</p>
+        <ul class="card-tags"><li>Debian</li><li>Docker</li><li>Tailscale</li><li>Seguridad</li></ul>
+        <p class="proyecto__enlaces"><a href="{{ .RelPermalink }}">Leer la serie ({{ len .Pages }} capítulos)</a>{{ with site.GetPage "/posts/auditoria-mi-servidor-casa" }}<a href="{{ .RelPermalink }}">La auditoría</a>{{ end }}</p>
+      </div>
+    </article>
+    {{- end }}
     {{- range hugo.Data.proyectos }}
     {{- $p := . }}
     {{- $post := cond (isset $p "pagina") (site.GetPage (or $p.pagina "")) (site.GetPage (printf "/posts/%s" (or $p.post ""))) }}
@@ -27,25 +44,6 @@
           {{- with $post }}<a href="{{ .RelPermalink }}">{{ or $p.enlace "Cómo lo hice" }}</a>{{ end }}
           {{- with $p.repo }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Código en GitHub</a>{{ end }}
         </p>
-      </div>
-    </article>
-    {{- end }}
-    {{- with site.GetPage "/series/mi-homelab" }}
-    <article class="proyecto proyecto--terminal">
-      <div class="proyecto__terminal" aria-hidden="true">
-        <p><span class="t-prompt">$</span> homelab --servicios</p>
-        <p><span class="t-ok">●</span> acceso remoto por VPN</p>
-        <p><span class="t-ok">●</span> encendido a distancia (WoL)</p>
-        <p><span class="t-ok">●</span> gestor de contraseñas propio</p>
-        <p><span class="t-ok">●</span> galería de fotos y copias cifradas</p>
-        <p><span class="t-ok">●</span> streaming de juegos</p>
-        <p><span class="t-ok">●</span> avisos y auditoría</p>
-      </div>
-      <div class="proyecto__cuerpo">
-        <h3 class="proyecto__nombre"><a href="{{ .RelPermalink }}">Mi homelab</a></h3>
-        <p class="proyecto__que">Un mini PC de 45 € convertido en servidor de casa: VPN, copias, contraseñas, fotos y streaming. Contado por capítulos, con los tropiezos.</p>
-        <ul class="card-tags"><li>Debian</li><li>Docker</li><li>Tailscale</li><li>Seguridad</li></ul>
-        <p class="proyecto__enlaces"><a href="{{ .RelPermalink }}">Leer la serie ({{ len .Pages }} posts)</a></p>
       </div>
     </article>
     {{- end }}

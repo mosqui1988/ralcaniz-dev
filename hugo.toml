@@ -22,11 +22,14 @@ theme = 'PaperMod'
   TocOpen = false
   ShowBreadCrumbs = true
   ShowWordCount = false
+  [params.label]
+    text = "Rubén Alcañiz"
+    iconSVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="lc" cx="42" cy="50" r="38"/><circle class="lh" cx="42" cy="42.8" r="10"/><path class="lh" d="M37.2 47.6 L33.6 70.8 H50.4 L46.8 47.6 Z"/><path class="ll" d="M79 50 H89" stroke-width="5"/><circle class="lc" cx="94" cy="50" r="6"/></svg>'
   [params.schema]
     publisherType = "Person"
     sameAs = ["https://es.linkedin.com/in/ralcaniz", "https://github.com/mosqui1988", "https://www.instagram.com/ralcaniz.dev/", "https://www.facebook.com/profile.php?id=61597558928581"]
   [params.footer]
-    text = "[RSS](/index.xml) · [GitHub](https://github.com/mosqui1988) · [LinkedIn](https://es.linkedin.com/in/ralcaniz) · [Instagram](https://www.instagram.com/ralcaniz.dev/) · [Facebook](https://www.facebook.com/profile.php?id=61597558928581) · [Correo](mailto:ruben@ralcaniz.dev) · [¿Está cara la luz ahora?](/luz/)"
+    text = "[RSS](/index.xml) · [GitHub](https://github.com/mosqui1988) · [LinkedIn](https://es.linkedin.com/in/ralcaniz) · [Instagram](https://www.instagram.com/ralcaniz.dev/) · [Facebook](https://www.facebook.com/profile.php?id=61597558928581) · [Correo](mailto:ruben@ralcaniz.dev) · [Buscar](/buscar/)"
   [params.fuseOpts]
     isCaseSensitive = false
     shouldSort = true
@@ -50,12 +53,7 @@ theme = 'PaperMod'
   weight = 12
 
 [[menu.main]]
-  name = "CV"
-  url = "/cv/"
-  weight = 15
-
-[[menu.main]]
-  name = "Posts"
+  name = "Blog"
   url = "/posts/"
   weight = 20
 
@@ -65,9 +63,9 @@ theme = 'PaperMod'
   weight = 22
 
 [[menu.main]]
-name = "Buscar"
-url = "/buscar/"
-weight = 30
+  name = "CV"
+  url = "/cv/"
+  weight = 25
 
 # Feed solo para Make → LinkedIn: cada <description> es el texto ya montado del post
 [outputFormats.LinkedIn]

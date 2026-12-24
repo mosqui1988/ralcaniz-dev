@@ -1,20 +1,23 @@
 nombre: "Rubén Alcañiz Meseguer"
-titular: "Técnico en Sistemas Microinformáticos y Redes · Linux, homelab y desarrollo"
+titular: "Técnico de sistemas junior · Linux, redes y ciberseguridad"
 perfil: >-
-  Vengo de una etapa profesional muy distinta a la tecnología, pero con una base técnica que nunca dejé del todo:
-  soy Técnico en Sistemas Microinformáticos y Redes y trabajé un par de años en soporte técnico. Ahora estoy
-  retomando ese camino en serio: aprendo Linux, administración de sistemas y programación por mi cuenta, y lo
-  documento todo en un proyecto personal real: un homelab 24/7, un blog técnico y webs para negocios.
+  Técnico en Sistemas Microinformáticos y Redes, con dos años y medio de soporte técnico y diez años en logística,
+  donde llegué a coordinar el equipo. Retomo la informática con foco en sistemas Linux y seguridad: mantengo un
+  servidor propio 24/7 con VPN sin puertos abiertos, copias cifradas y simulacro de recuperación, lo he auditado
+  yo mismo y practico hacking ético en laboratorio. Lo documento todo en mi blog. Busco un primer puesto en
+  soporte, sistemas o seguridad donde aportar método, constancia y ganas de aprender.
 
 habilidades:
   - grupo: "Sistemas"
     items: ["Linux (Arch/CachyOS, Debian)", "Administración de sistemas", "Docker", "btrfs", "LUKS"]
   - grupo: "Redes y seguridad"
-    items: ["Tailscale (VPN mesh)", "Wake-on-LAN", "Backups cifrados", "Gestión de contraseñas (Vaultwarden)"]
+    items: ["Tailscale (VPN mesh)", "Fail2ban", "Backups cifrados", "Vaultwarden", "Wake-on-LAN"]
+  - grupo: "Hacking ético (laboratorio)"
+    items: ["Kali Linux", "Nmap", "Hydra", "John the Ripper", "Hashcat"]
   - grupo: "Herramientas"
     items: ["Git y GitHub", "Hugo", "Cloudflare (Workers, D1, Registrar, Email Routing)", "Syncthing", "Immich"]
   - grupo: "En aprendizaje activo"
-    items: ["Programación (Python, Java)", "Certificación LPIC", "Ciberseguridad", "Inglés"]
+    items: ["Certificación LPIC", "Programación (Python, Java)", "Inglés"]
 
 formacion:
   - titulo: "Introducción a Linux (LF-UPV-101x)"
@@ -48,11 +51,11 @@ experiencia:
     texto: "Encargado de la sección de logística: dirección y coordinación del equipo, con objetivos y acciones de mejora."
   - puesto: "Transportista"
     empresa: "Serraglass S.L."
-    fecha: "feb 2020 – ago 2022"
+    fecha: "feb 2020 – dic 2021"
     texto: "Transporte y montaje de vidrios con camión grúa autocargante."
   - puesto: "Operario de fábrica · preparación de expediciones"
     empresa: "Serraglass S.L."
-    fecha: "ene 2016 – ene 2020"
+    fecha: "mar 2016 – ene 2020"
     texto: "Preparación y organización de expediciones, control de material y apoyo en tareas de producción."
   - puesto: "Oficios varios"
     empresa: "Construcción, agricultura y electricidad"
@@ -63,13 +66,12 @@ proyecto:
   titulo: "De Reparto a Root"
   texto: "Blog técnico y homelab propio (ralcaniz.dev), construido y documentado desde cero como ejercicio práctico de aprendizaje."
   puntos:
-    - "Sitio web propio con Hugo, desplegado en Cloudflare Workers y con control de versiones en Git/GitHub."
-    - "Web real para un negocio: herranzmasia.com (taller mecánico), estática y bilingüe, con SEO local, y una app privada de sorteos en SvelteKit + TypeScript + Cloudflare D1 con más de 500 tests."
+    - "Servidor casero 24/7 (Debian + Docker) con backups cifrados, simulacro de recuperación, avisos por correo y acceso remoto por VPN (Tailscale) sin exponer puertos a internet."
+    - "Auditoría de seguridad de mi propio servidor: servicios expuestos, permisos y accesos. Cerré un servicio innecesario, corregí un script que permitía escalar a root y limité intentos de acceso con Fail2ban."
+    - "Serie «Aprendiendo Kali»: reconocimiento, fuerza bruta y escalada de privilegios en un laboratorio aislado, hasta conseguir root."
     - "Llevadera: app Android gratuita y sin conexión para registrar el dolor crónico. Difundida por la Asociación Endometriosis España. Diseñada y dirigida por mí; programada con IA."
-    - "Acceso remoto seguro mediante VPN mesh (Tailscale), sin exponer puertos a internet."
-    - "Servidor casero (Debian + Docker) con backups cifrados, avisos por correo y simulacro de recuperación."
-    - "Sistema operativo diario: CachyOS (Arch Linux)."
-    - "Correo profesional con dominio propio (Cloudflare Email Routing)."
+    - "Web real para un negocio: herranzmasia.com (taller mecánico), estática y bilingüe, con SEO local, y una app privada de sorteos en SvelteKit + TypeScript + Cloudflare D1 con más de 500 tests."
+    - "Sitio web propio con Hugo, desplegado en Cloudflare Workers y con control de versiones en Git/GitHub."
 
 interes:
   - "Carnet de conducir C+E, CAP y tarjeta de tacógrafo digital en vigor; vehículo propio"

@@ -1,10 +1,9 @@
 ---
 title: "Audité mi propio servidor (y quedaban puertas abiertas)"
+seo_title: "Auditoría de seguridad de mi servidor casero"
 date: 2026-11-27T12:00:00+01:00
 draft: false
-description: "> **En corto:** revisé mi servidor de casa, cerré tres puertas y me quedan unas cuantas. Sin ser experto y entendiendo cada paso.
-
-Quería saber si lo que tengo montado en casa es seguro. Qué encontré en mi servidor, qué arreglé, dónde me equivoqué y qué sigue pendiente."
+description: "Audité la seguridad de mi servidor de casa: qué encontré, qué arreglé, dónde me equivoqué y qué sigue pendiente. Sin ser experto y entendiendo cada paso."
 tags: ["seguridad", "homelab", "linux"]
 series: ["Mi homelab"]
 cover:
@@ -18,7 +17,7 @@ Quería saber si lo que tengo montado en casa es seguro. En ese servidor guardo 
 
 {{< captura wide="true" src="portada.png" alt="Tres puertas con candado: un programa de pruebas apagado, un script que solo cambia root y un límite de intentos de acceso" caption="Las tres puertas que cerré" >}}
 
-Aviso como siempre: no me sé estos comandos de memoria. Los hice con Claude Code echándome una mano, que me explicaba qué hacía cada uno antes de que yo lo ejecutara. Y todo es sobre **mi propio equipo**.
+Lo hice con Claude Code echándome una mano: me explicaba qué hacía cada comando antes de que yo lo ejecutara. Y todo es sobre **mi propio equipo**.
 
 ## Cómo lo miré
 

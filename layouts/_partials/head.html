@@ -8,7 +8,9 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}Rubén Alcañiz · {{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- /* Título para Google: seo_title si existe; sin coletilla si ya es largo (Google corta a ~60). */}}
+{{- $t := .Params.seo_title | default .Title }}
+<title>{{ if .IsHome }}Rubén Alcañiz · Sistemas y ciberseguridad{{ else if gt (strings.RuneCount $t) 42 }}{{ $t }}{{ else }}{{ $t }} · Rubén Alcañiz{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}

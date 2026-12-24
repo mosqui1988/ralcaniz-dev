@@ -1,8 +1,9 @@
 ---
 title: "Me he montado mi propio servidor de streaming: ahora puedo jugar en mi PC de casa desde cualquier sitio"
+seo_title: "Streaming de juegos a distancia con Sunshine y Moonlight"
 date: 2026-07-07T14:00:00
 draft: false
-description: "Cómo terminé de cerrar el círculo del proyecto del servidor casero: no solo encender el PC en remoto, sino también jugar en él desde una red completamente distinta a la de casa, usando el mando de mi ROG Ally."
+description: "Cómo cerré el proyecto del servidor casero: encender el PC en remoto y jugar en él desde otra red con Sunshine y Moonlight, con el mando de mi ROG Ally."
 tags: ["homelab", "gaming", "tailscale"]
 series: ["Mi homelab"]
 cover:

@@ -1,8 +1,9 @@
 ---
 title: "Cuando se va la luz: un correo que avisa de cuándo ha vuelto"
+seo_title: "Aviso por correo al reiniciar el servidor con msmtp"
 date: 2026-08-25T20:00:00+02:00
 draft: false
-description: "Quería que el servidor de casa avisara solo cuando se reiniciara, con la hora exacta. Parecía cosa de dos líneas, pero por el camino hubo una sesión SSH cortada a media tarea, un sudo que se negó a colaborar y una pregunta de AppArmor que no esperaba."
+description: "Cómo hice que mi servidor casero me mande un correo con msmtp y systemd cada vez que se reinicia tras un corte de luz, y lo que se torció."
 tags: ["homelab", "linux"]
 series: ["Mi homelab"]
 cover:
@@ -11,9 +12,7 @@ cover:
   hiddenInSingle: true
 ---
 
-Hay proyectos que parecen sencillos hasta que te metes dentro. Este era uno de esos: "que me llegue un correo cuando el servidor se reinicie, con la hora exacta". En la teoría, dos líneas de nada. En la práctica: una sesión de SSH que se cortó a media tarea, un `sudo` que se negó a hablar conmigo, una ruta tan larga que se rompía al copiarla, y una ventanita de AppArmor preguntándome cosas que no esperaba.
-
-No hace falta memorizar ni un solo comando de los que aparecen aquí abajo. Lo que importa es entender qué problema resuelve cada pieza, porque las piezas se repiten en cualquier proyecto de este estilo.
+Este parecía un proyecto sencillo: "que me llegue un correo cuando el servidor se reinicie, con la hora exacta". En la teoría, dos líneas de nada. En la práctica: una sesión de SSH que se cortó a media tarea, un `sudo` que se negó a hablar conmigo, una ruta tan larga que se rompía al copiarla, y una ventanita de AppArmor preguntándome cosas que no esperaba.
 
 ## El problema: enterarme tarde de un corte de luz
 
@@ -35,9 +34,9 @@ El script por sí solo no se ejecuta nunca; hace falta decirle al sistema cuánd
 
 ## Tropiezos por el camino
 
-A media instalación se cortó la conexión SSH y perdí la sesión con la que estaba trabajando. Al reconectar, lo que ya habíamos preparado —el script, la plantilla de configuración y la unidad de systemd— seguía esperando en una carpeta temporal, así que pudimos retomarlo justo donde lo habíamos dejado, sin repetir nada.
+A media instalación se cortó la conexión SSH y perdí la sesión con la que estaba trabajando. Al reconectar, lo que ya habíamos preparado (el script, la plantilla de configuración y la unidad de systemd) seguía esperando en una carpeta temporal, así que pudimos retomarlo justo donde lo habíamos dejado, sin repetir nada.
 
-El primer tropiezo serio fue con `sudo`. Intenté instalar todo directamente desde el propio chat, y `sudo` se negó en redondo: "necesito una terminal de verdad para pedirte la contraseña". Tiene sentido —es una medida de seguridad, no un capricho—: `sudo` no quiere que nadie le pueda colar una contraseña por un canal que no sea una terminal interactiva real. La solución fue abrir una ventana de terminal aparte, completamente separada del chat, y ejecutar ahí la instalación.
+El primer tropiezo serio fue con `sudo`. Intenté instalar todo directamente desde el propio chat, y `sudo` se negó en redondo: "necesito una terminal de verdad para pedirte la contraseña". Tiene sentido: `sudo` no quiere que nadie le pueda colar una contraseña por un canal que no sea una terminal interactiva real. La solución fue abrir una ventana de terminal aparte, completamente separada del chat, y ejecutar ahí la instalación.
 
 El segundo tropiezo fue más tonto: la ruta del script era tan larga (metida varios niveles dentro de una carpeta temporal con un identificador larguísimo) que, al copiarla y pegarla, la terminal la partía por la mitad y el comando fallaba buscando un fichero que "no existía", cuando en realidad sí existía, solo que con otro nombre roto a medias. Se arregló copiando todo a una ruta corta y sin sorpresas.
 
@@ -45,10 +44,10 @@ Y por último, al instalar `msmtp` con `apt` apareció una pregunta sobre AppArm
 
 ## La prueba
 
-Con todo instalado —`msmtp`, el script en `/usr/local/bin`, la configuración en `/etc/msmtprc` y la unidad de systemd activada— tocaba comprobarlo. Se lanzó el script a mano, y llegó el correo de prueba a mi Gmail. Desde ahora, cada arranque del servidor manda ese mismo aviso solo, sin que nadie tenga que acordarse de nada.
+Con todo instalado (`msmtp`, el script en `/usr/local/bin`, la configuración en `/etc/msmtprc` y la unidad de systemd activada), tocaba comprobarlo. Se lanzó el script a mano, y llegó el correo de prueba a mi Gmail. Desde ahora, cada arranque del servidor manda ese mismo aviso solo, sin que nadie tenga que acordarse de nada.
 
 ## Lo que me llevo de esta sesión
 
-Que un reinicio, o un corte de luz, no tiene por qué ser invisible: basta con pedirle al sistema que deje constancia y avise. Que una unidad de systemd es, en el fondo, un contrato muy simple entre un "cuándo" y un "qué". Y que `sudo` pidiendo una terminal real, o AppArmor preguntando antes de restringir un programa, no son obstáculos porque sí: son el sistema protegiéndose de que alguien —incluido yo mismo, sin darme cuenta— le cuele algo por la puerta de atrás.
+Que un reinicio, o un corte de luz, no tiene por qué ser invisible: basta con pedirle al sistema que deje constancia y avise. Que una unidad de systemd, en el fondo, solo dice cuándo hay que ejecutar qué. Y que `sudo` pidiendo una terminal real, o AppArmor preguntando antes de restringir un programa, no son obstáculos porque sí: el sistema se protege de que alguien (incluido yo mismo, sin darme cuenta) le cuele algo por la puerta de atrás.
 
 El siguiente paso, si algún día pongo un SAI en el server, será distinguir un corte de luz real de un reinicio cualquiera. Por ahora, con saber a qué hora ha vuelto, tengo suficiente.

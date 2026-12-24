@@ -1,5 +1,6 @@
 ---
 title: "Cómo monté acceso remoto a mi PC (y acabé reseteando el router sin querer)"
+seo_title: "Acceso remoto a mi PC con Tailscale, Moonlight y CGNAT"
 date: 2026-07-03
 draft: false
 tags: ["linux", "redes", "tailscale", "homelab"]
@@ -19,7 +20,7 @@ La respuesta corta es sí. La respuesta larga incluye una VPN, un firewall que n
 
 ## Paso 1: Tailscale, o cómo hacer que dos aparatos se vean sin abrir la casa a cualquiera
 
-Lo primero que aprendí es que "acceso remoto" no significa "abrir puertos en el router y rezar". Eso es básicamente poner un cartel en internet que dice "aquí hay un PC, pasen y vean" — y como te pille un bot escaneando puertos (que los hay, a puñados, todo el día), más vale que no tengas ninguna puerta mal cerrada.
+Lo primero que aprendí es que "acceso remoto" no significa "abrir puertos en el router y rezar". Eso es básicamente poner un cartel en internet que dice "aquí hay un PC, pasen y vean". Y como te pille un bot escaneando puertos (que los hay, a puñados, todo el día), más vale que no tengas ninguna puerta mal cerrada.
 
 La solución con cabeza se llama **Tailscale**: monta una red privada entre tus propios dispositivos, así estén en la otra punta del mundo, sin que nadie de fuera pueda ni verla. Instalarlo fue lo más fácil de toda la tarde:
 
@@ -42,7 +43,7 @@ La prueba de fuego fue hacer ping desde el móvil **con el WiFi apagado y datos 
 
 Cero paquetes perdidos. Primera victoria del día, y encima sin tener que entender qué es un NAT todavía (eso vino después, por las malas).
 
-## Paso 2: "Imposible conectar al ordenador" — la frase que te arruina la tarde
+## Paso 2: "Imposible conectar al ordenador", la frase que te arruina la tarde
 
 Con la VPN funcionando, tocaba lo divertido: conectar **Moonlight** (en el móvil) con **Sunshine** (en el PC), que ya tenía configurado desde hace tiempo para jugar en local con mi Ayn Thor. En teoría, cambiar la IP de local a la de Tailscale y listo.
 
@@ -62,7 +63,7 @@ Y no. Todos los puertos de Sunshine ya estaban abiertos, ordenaditos, desde que 
 
 Resulta que Sunshine tiene su propia idea de qué es "tu red local", separada por completo del firewall del sistema. Y esa idea es bastante estricta: solo confía en rangos de IP típicos de casa (tipo `192.168.x.x`). Tailscale usa un rango distinto (`100.64.0.0/10`, un rango especial llamado CGNAT), así que para Sunshine mi propio móvil, autenticado en mi propia red privada, era un completo desconocido llamando a la puerta.
 
-La solución estaba en una opción con nombre de examen de oposición: **"Origin Web UI Allowed"**, que tenía puesta en "Solo LAN". La cambié a "Cualquiera puede acceder" — el propio programa te suelta un aviso de seguridad bastante serio al hacerlo, cosa que agradecí, porque así entendí que esa opción sí importa y no es un checkbox cualquiera.
+La solución estaba en una opción con nombre de examen de oposición: **"Origin Web UI Allowed"**, que tenía puesta en "Solo LAN". La cambié a "Cualquiera puede acceder". El propio programa te suelta un aviso de seguridad bastante serio al hacerlo, cosa que agradecí, porque así entendí que esa opción sí importa y no es un checkbox cualquiera.
 
 Reinicié el servicio, probé otra vez desde el móvil con datos móviles... y **funcionó**. Vídeo, mando, todo. Estaba jugando desde mi propio PC sin estar físicamente cerca de él, por primera vez en mi vida.
 
@@ -81,7 +82,7 @@ Fui a entrar al panel de administración del router para comprobar si tenía alg
 
 Solución poco elegante pero efectiva: reset de fábrica con un clip, botón pequeño, mantener pulsado, esperar a que las lucecitas hagan su cosa. Al reconectar todo con las credenciales de fábrica (que sí venían impresas en la pegatina de abajo, cómo no), pude entrar por fin al panel.
 
-## Paso 6: el descubrimiento que no me esperaba — CGNAT
+## Paso 6: el descubrimiento que no me esperaba (CGNAT)
 
 Aquí venía la sorpresa del día. Mi router me mostraba esto como "IP pública":
 
@@ -89,7 +90,7 @@ Aquí venía la sorpresa del día. Mi router me mostraba esto como "IP pública"
 Public IPv4 Address: 100.84.225.146
 ```
 
-¿Os suena ese rango? Sí, el mismo tipo de rango que usa Tailscale por dentro. Resulta que mi operadora de internet usa **CGNAT** (Carrier-Grade NAT): comparte una única IP pública real entre varios clientes distintos, y mi router en realidad no tiene una IP propia visible desde internet — está detrás de otra capa de NAT que controla la operadora, no yo.
+¿Os suena ese rango? Sí, el mismo tipo de rango que usa Tailscale por dentro. Resulta que mi operadora de internet usa **CGNAT** (Carrier-Grade NAT): comparte una única IP pública real entre varios clientes distintos, y mi router en realidad no tiene una IP propia visible desde internet: está detrás de otra capa de NAT que controla la operadora, no yo.
 
 Traducido: aunque hubiera activado port forwarding a lo loco, en la práctica no habría servido de mucho, porque hay una puerta extra por delante que ni siquiera es mía. Una capa de seguridad gratis que ni sabía que tenía.
 
@@ -98,7 +99,7 @@ Aun así, revisé lo que sí controlo yo:
 - **UPnP** (que permite a programas abrirse puertos solos, sin preguntar): estaba activado. Lo desactivé.
 - **Tabla de reglas de port forwarding manuales**: completamente vacía.
 
-Conclusión: cero exposición directa a internet. El único camino de entrada real a mi PC es la tailnet de Tailscale, con mi cuenta autenticada. La opción "cualquiera puede acceder" de Sunshine, en mi caso concreto, es segura de verdad — no solo "probablemente esté bien".
+Conclusión: cero exposición directa a internet. El único camino de entrada real a mi PC es la tailnet de Tailscale, con mi cuenta autenticada. La opción "cualquiera puede acceder" de Sunshine, en mi caso concreto, es segura de verdad, no solo "probablemente esté bien".
 
 ## Lo que me llevo de esta tarde
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="945">
+<rect width="1800" height="945" fill="#0f1318"/>
+<g font-family="sans-serif" font-weight="800" font-size="78" fill="#f3f5f7">
+<text x="110" y="235" font-family="monospace" font-weight="400" font-size="34" fill="#2dd4bf">&gt; make.com + RSS</text>
+<text x="110" y="360">Publico en el blog</text><text x="110" y="450">y LinkedIn se entera solo.</text>
+<text x="110" y="570" fill="#ff4d5e">Con la portada grande.</text></g>
+<g font-family="monospace" font-size="32" fill="#c9d1d9">
+<rect x="1130" y="200" width="560" height="120" rx="22" fill="#161c24" stroke="#2a3441" stroke-width="2"/><text x="1170" y="272">1 · Blog (RSS)</text>
+<rect x="1130" y="380" width="560" height="120" rx="22" fill="#161c24" stroke="#2a3441" stroke-width="2"/><text x="1170" y="452">2 · Make baja la imagen</text>
+<rect x="1130" y="560" width="560" height="120" rx="22" fill="#161c24" stroke="#2dd4bf" stroke-width="3"/><text x="1170" y="632" fill="#2dd4bf">3 · LinkedIn, con foto</text>
+<path d="M1410 320v50M1410 500v50" stroke="#9aa6b2" stroke-width="4" fill="none"/></g>
+<text x="110" y="880" font-family="monospace" font-size="30" fill="#9aa6b2"><tspan fill="#2dd4bf">~$</tspan> ralcaniz.dev</text>
+</svg>

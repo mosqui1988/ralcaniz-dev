@@ -109,6 +109,10 @@
                 </a>
             </li>
             {{- end }}
+            {{- /* Contacto solo cuando la página de presentación está publicada */}}
+            {{- with site.GetPage "/hola" }}{{ if not .Draft }}
+            <li class="menu-contacto"><a href="{{ .RelPermalink }}"><span>Contacto</span></a></li>
+            {{- end }}{{ end }}
         </ul>
     </nav>
     {{- /* En la portada no: la tarjeta de presentación ya lo dice. */}}

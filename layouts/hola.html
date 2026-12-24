@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} · Sistemas y ciberseguridad</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/img/hola/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rubén Alcañiz · Sistemas y ciberseguridad">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "img/hola/og.jpg" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--negro:#0a0a0b;--grafito:#151517;--crema:#f4f2ee;--naranja:#ff5a1f;--naranja2:#ff7a45;--gris:#a3a09a;
+  --bg:var(--negro);--fg:#f4f2ee;--suave:#b9b6af;--linea:#2a2a2e;--tarjeta:#141416}
+body[data-tema=grafito]{--bg:var(--grafito);--tarjeta:#1d1d20;--linea:#303035}
+body[data-tema=claro]{--bg:var(--crema);--fg:#121212;--suave:#4f4c47;--linea:#d9d5cc;--tarjeta:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;
+  transition:background-color .9s ease,color .9s ease;overflow-x:hidden}
+a{color:inherit}
+.cont{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.etq{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--naranja)}
+h2{font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin:.6rem 0 1.2rem}
+h2 em{font-style:normal;color:var(--naranja)}
+.intro{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--suave);max-width:40rem}
+section{padding:clamp(5rem,12vw,9rem) 0;position:relative}
+
+/* barra superior */
+.barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:1rem clamp(1.2rem,4vw,2.4rem) 1.6rem;font-size:.85rem;font-weight:600;color:var(--fg);
+  background:linear-gradient(var(--bg) 55%,transparent);transition:background .9s,color .9s}
+.barra a{text-decoration:none}.barra>a:last-child{color:var(--naranja)}.barra .marca{display:flex;gap:.55rem;align-items:center}
+.barra svg{width:22px;height:22px}
+.progreso{position:fixed;left:0;top:0;height:2px;width:calc(var(--avance,0)*100%);background:var(--naranja);z-index:30}
+
+/* 1 · entrada: la cerradura de la tarjeta */
+.entrada{height:165vh;padding:0}
+.escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.pistas-fondo{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--p,0)*2.2)}
+.pistas-fondo path{fill:none;stroke:#3a2116;stroke-width:1.2}
+.pistas-fondo .paq{fill:var(--naranja)}
+.cerradura{width:min(46vmin,340px);aspect-ratio:1;position:relative;z-index:2;
+  transform:scale(var(--s,1));transform-origin:var(--ox,50%) var(--oy,62%);will-change:transform}
+.cerradura svg{width:100%;height:100%;display:block;overflow:visible}
+.luz{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 58%,rgba(255,122,69,calc(var(--p,0)*(1 - var(--p,0))*2)),transparent 38%)}
+.saludo{position:absolute;z-index:3;left:0;right:0;bottom:clamp(2rem,9vh,5rem);text-align:center;padding:0 1.5rem;
+  opacity:calc(1 - var(--p,0)*3);transform:translateY(calc(var(--p,0)*-40px))}
+.saludo p{color:var(--suave);font-size:clamp(.95rem,2.4vw,1.1rem)}
+.saludo h1{font-size:clamp(2.2rem,7vw,4.2rem);letter-spacing:-.035em;line-height:1.05;margin:.35rem 0 .6rem}
+.baja{display:inline-flex;flex-direction:column;align-items:center;gap:.4rem;margin-top:1.1rem;font-size:.75rem;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.baja i{width:1px;height:38px;background:linear-gradient(var(--naranja),transparent);animation:baja 1.8s infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2 · dentro */
+.dentro h2{max-width:14ch}
+.dentro .firma{display:flex;gap:1.2rem;align-items:center;margin-top:2.4rem;color:var(--suave)}
+.dentro .firma b{color:var(--fg)}
+.acceso{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--naranja);border:1px solid rgba(255,90,31,.45);border-radius:99px;padding:.45rem 1rem}
+.acceso::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 10px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+
+/* 3 · pasos */
+.pasos{list-style:none;margin-top:3.5rem;position:relative;padding-left:4.2rem;max-width:46rem}
+.pasos::before,.pasos::after{content:"";position:absolute;left:1.55rem;top:.6rem;bottom:.6rem;width:2px;background:var(--linea)}
+.pasos::after{background:var(--naranja);bottom:auto;height:calc(var(--q,0)*(100% - 1.2rem))}
+.paso{position:relative;padding-bottom:3rem}.paso:last-child{padding-bottom:0}
+.paso .ico{position:absolute;left:-4.2rem;top:0;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--bg);
+  border:2px solid var(--linea);display:grid;place-items:center;transition:border-color .5s,background .9s;z-index:1}
+.paso.visto .ico{border-color:var(--naranja)}
+.ico svg{width:1.5rem;height:1.5rem;fill:none;stroke:var(--naranja);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.paso h3{font-size:clamp(1.25rem,2.6vw,1.6rem);letter-spacing:-.015em;line-height:1.25}
+.paso h3 small{display:block;font-size:.75rem;letter-spacing:.2em;color:var(--naranja);font-weight:600;margin-bottom:.25rem}
+.paso p{color:var(--suave);margin-top:.5rem;max-width:36rem}
+
+/* 4 · servicios */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;margin-top:3rem}
+.serv{background:var(--tarjeta);border:1px solid var(--linea);border-radius:18px;padding:1.6rem 1.5rem 1.7rem;position:relative;overflow:hidden;
+  transition:transform .35s ease,border-color .35s,background .9s}
+.serv::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(rgba(255,90,31,.16),transparent 65%);opacity:0;transition:opacity .4s}
+.serv:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.5)}.serv:hover::after{opacity:1}
+.serv .ico{width:2.8rem;height:2.8rem;border-radius:12px;background:rgba(255,90,31,.1);display:grid;place-items:center;margin-bottom:1.1rem}
+.serv h3{font-size:1.15rem;letter-spacing:-.01em}.serv p{color:var(--suave);font-size:.95rem;margin-top:.4rem}
+
+/* 5 · comprobación */
+.test{margin-top:2.6rem;background:var(--tarjeta);border:1px solid var(--linea);border-radius:22px;padding:clamp(1.4rem,4vw,2.6rem);max-width:46rem}
+.test .cab{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--suave);margin-bottom:1.4rem}
+.test .barrita{height:4px;background:var(--linea);border-radius:4px;margin-bottom:1.8rem;overflow:hidden}
+.test .barrita i{display:block;height:100%;width:0;background:var(--naranja);transition:width .4s}
+.preg{font-size:clamp(1.2rem,2.8vw,1.55rem);font-weight:600;letter-spacing:-.015em;line-height:1.3;min-height:4.1em}
+.resp{display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;font-size:1rem;border-radius:99px;padding:.85rem 1.6rem;cursor:pointer;border:1.5px solid var(--linea);
+  background:transparent;color:var(--fg);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s}
+.btn:hover{border-color:var(--naranja);color:var(--naranja)}
+.btn.lleno{background:var(--naranja);border-color:var(--naranja);color:#111}.btn.lleno:hover{background:var(--naranja2);color:#111}
+.resultado h3{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em;line-height:1.2}
+.nota{font-size:clamp(3rem,9vw,4.8rem);font-weight:700;letter-spacing:-.04em;color:var(--naranja);line-height:1}
+.consejos{list-style:none;margin:1.4rem 0 1.8rem;display:grid;gap:.8rem}
+.consejos li{padding-left:1.4rem;position:relative;color:var(--suave)}
+.consejos li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;background:var(--naranja)}
+.consejos b{color:var(--fg)}
+.privado{font-size:.8rem;color:var(--suave);margin-top:1.2rem;display:flex;gap:.45rem;align-items:center}
+.privado svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* 6 · pruebas (fondo claro) */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:3rem 0}
+.cifra{border-top:2px solid var(--fg);padding-top:1rem}
+.cifra b{display:block;font-size:clamp(2.4rem,6vw,3.6rem);letter-spacing:-.04em;line-height:1}
+.cifra span{color:var(--suave);font-size:.95rem}
+.pruebas{list-style:none;display:grid;gap:.75rem}
+.pruebas a{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;background:var(--tarjeta);
+  border:1px solid var(--linea);border-radius:14px;padding:1.1rem 1.3rem;transition:border-color .3s,transform .3s}
+.pruebas a:hover{border-color:var(--naranja);transform:translateX(4px)}
+.pruebas strong{display:block;font-size:1.02rem}.pruebas span{color:var(--suave);font-size:.92rem}
+.pruebas .fl{color:var(--naranja);font-size:1.3rem;flex:none}
+.honesto{font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.45;max-width:42rem;letter-spacing:-.01em}
+.honesto em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,90,31,.35) 62%)}
+
+/* 7 · final */
+.final{text-align:center;overflow:hidden}
+.final .eco{width:min(60vmin,420px);margin:0 auto 2.4rem;opacity:.95}
+.final h2{margin-inline:auto;max-width:16ch}
+.final .intro{margin:0 auto 2.2rem}
+.final .acciones{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--linea);padding:2.2rem 0 3rem;font-size:.88rem;color:var(--suave)}
+footer .cont{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--naranja)}
+footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
+
+/* aparición */
+.js .r{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .r.visto{opacity:1;transform:none}
+.pista-dibujo{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease}
+.visto .pista-dibujo,.visto.pista-dibujo{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){
+  .entrada{height:auto}.escena{position:relative;height:100svh}
+  .js .r{opacity:1;transform:none;transition:none}.baja i,.acceso::before{animation:none}
+  .pista-dibujo{stroke-dashoffset:0;transition:none}*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-tema="oscuro">
+<div class="progreso" aria-hidden="true"></div>
+<header class="barra">
+  <a class="marca" href="/" aria-label="ralcaniz.dev, inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="50" r="38" fill="#ff5a1f"/><circle cx="42" cy="42.8" r="10" fill="var(--bg)"/><path d="M37.2 47.6 L33.6 70.8 H50.4 L46.8 47.6 Z" fill="var(--bg)"/><path d="M79 50 H89" stroke="#ff5a1f" stroke-width="5"/><circle cx="94" cy="50" r="6" fill="#ff5a1f"/></svg>ralcaniz.dev</a>
+  <a href="#hablamos">Cuéntame tu idea</a>
+</header>
+
+<main>
+<!-- 1 · La cerradura de la tarjeta: al bajar, entras por ella -->
+<section class="entrada" aria-label="Bienvenida">
+  <div class="escena">
+    <svg class="pistas-fondo" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g id="pistas">
+        <path id="t1" d="M-20 180 H420 L520 280 H700"/><path id="t2" d="M-20 520 H300 L420 400 H690"/>
+        <path id="t3" d="M-20 760 H520 L640 640 H720"/><path id="t4" d="M1620 140 H1180 L1080 240 H900"/>
+        <path id="t5" d="M1620 470 H1260 L1180 430 H910"/><path id="t6" d="M1620 790 H1100 L980 670 H880"/>
+      </g>
+      <g class="paq"><circle r="3.5"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="5.1s" begin="1s" repeatCount="indefinite"><mpath href="#t2"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="4.6s" begin=".4s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="4.9s" begin="1.6s" repeatCount="indefinite"><mpath href="#t4"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="4.3s" begin=".8s" repeatCount="indefinite"><mpath href="#t5"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="5.4s" begin="2.2s" repeatCount="indefinite"><mpath href="#t6"/></animateMotion></circle></g>
+    </svg>
+    <div class="luz" aria-hidden="true"></div>
+    <div class="cerradura" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><defs><mask id="ojo"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/>
+        <circle cx="50" cy="42.8" r="10" fill="#000"/><path d="M45.2 47.6 L41.6 70.8 H58.4 L54.8 47.6 Z" fill="#000"/></mask></defs>
+        <circle cx="50" cy="50" r="38" fill="#ff5a1f" mask="url(#ojo)"/></svg>
+    </div>
+    <div class="saludo">
+      <p>Tienes mi tarjeta en la mano. Gracias por escanearla.</p>
+      <h1>Hola, soy Rubén.</h1>
+      <p>Sistemas y ciberseguridad para pymes y particulares.</p>
+      <span class="baja">Entra<i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Dentro -->
+<section class="dentro" data-tema="oscuro">
+  <div class="cont">
+    <span class="acceso r">Acceso concedido</span>
+    <h2 class="r">Tu información, <em>bajo llave.</em></h2>
+    <p class="intro r">Me dedico a que tus equipos, tu red y tus datos funcionen y estén a salvo. Sin tecnicismos, sin venderte lo que no necesitas y con todo a tu nombre, para que nunca dependas de mí.</p>
+  </div>
+</section>
+
+<!-- 3 · Cómo trabajo -->
+<section id="como" data-tema="grafito">
+  <div class="cont">
+    <span class="etq r">Cómo trabajo</span>
+    <h2 class="r">Primero me cuentas <em>tu idea.</em></h2>
+    <p class="intro r">Sobre ella trabajo yo. No llego con un paquete cerrado: llego a escucharte.</p>
+    <ol class="pasos">
+      <li class="paso r"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span>
+        <h3><small>01</small>Me cuentas tu idea</h3>
+        <p>O tu problema, tal cual: «el WiFi no llega al almacén», «si se rompe el ordenador pierdo las facturas», «quiero que mi negocio salga en internet». No hace falta saber de informática.</p></li>
+      <li class="paso r"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg></span>
+        <h3><small>02</small>La estudio</h3>
+        <p>Miro lo que ya tienes, qué riesgos hay y qué opciones existen. Si algo no lo sé, no improviso: lo investigo y lo pruebo antes de tocar lo tuyo.</p></li>
+      <li class="paso r"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg></span>
+        <h3><small>03</small>Te propongo algo concreto</h3>
+        <p>Qué haría, por qué y cuánto cuesta. Precio cerrado y explicado en cristiano. Si no te convence, no pasa nada.</p></li>
+      <li class="paso r"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/></svg></span>
+        <h3><small>04</small>Lo hago y te dejo las llaves</h3>
+        <p>Cuentas y contraseñas a tu nombre, copias comprobadas y una nota de qué se hizo. Tu negocio sigue siendo tuyo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · Servicios -->
+<section data-tema="oscuro">
+  <div class="cont">
+    <span class="etq r">Qué puedo hacer por ti</span>
+    <h2 class="r">Lo que protege <em>lo tuyo.</em></h2>
+    <div class="rejilla">
+      <article class="serv r"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span>
+        <h3>Revisión de seguridad</h3><p>Contraseñas, accesos, router y equipos. Qué pasaría si mañana te atacan o se rompe algo, y cómo evitarlo.</p></article>
+      <article class="serv r"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6M19 6v4"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6"/><path d="M15.5 17.5a3 3 0 1 0 1-2.3M16.5 13v2.4h-2.4"/></svg></span>
+        <h3>Copias de seguridad</h3><p>Automáticas, cifradas y <b>probadas</b>. Una copia que nunca se ha restaurado no es una copia.</p></article>
+      <article class="serv r"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg></span>
+        <h3>Redes y WiFi</h3><p>Cobertura donde la necesitas, red de invitados separada y acceso remoto seguro sin abrir puertos.</p></article>
+      <article class="serv r"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01M11 7.25h6M11 16.75h6"/></svg></span>
+        <h3>Servidores Linux</h3><p>Montarlos, mantenerlos y protegerlos. Lo hago a diario con el mío propio.</p></article>
+      <article class="serv r"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/><path d="M8 14l-2 1.5L8 17M16 14l2 1.5-2 1.5M13 13l-2 5"/></svg></span>
+        <h3>Webs y correo</h3><p>Rápidas, claras y con el dominio a tu nombre. Que te encuentren y te escriban.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Comprobación de seguridad -->
+<section id="test" data-tema="grafito">
+  <div class="cont">
+    <span class="etq r">En un minuto</span>
+    <h2 class="r">¿Cómo de protegido <em>estás?</em></h2>
+    <p class="intro r">Seis preguntas de sí o no. Al final te digo qué mejorar primero, aunque no me contrates nunca.</p>
+    <div class="test r" id="caja-test" aria-live="polite">
+      <noscript><p>Activa JavaScript para hacer la comprobación.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Por qué fiarte (fondo claro) -->
+<section data-tema="claro">
+  <div class="cont">
+    <span class="etq r">Por qué fiarte de mí</span>
+    <h2 class="r">Sin humo. <em>Con pruebas.</em></h2>
+    <p class="honesto r">No llevo veinte años en esto y no te voy a decir lo contrario. Lo que sí tengo lo puedes comprobar: <em>practico en lo mío todo lo que te ofrezco</em>, y lo cuento en público, errores incluidos.</p>
+    <div class="cifras">
+      <div class="cifra r"><b>24/7</b><span>mi propio servidor en marcha, mantenido por mí</span></div>
+      <div class="cifra r"><b>0</b><span>puertos abiertos a internet: acceso solo por VPN</span></div>
+      <div class="cifra r"><b>1.800+</b><span>pruebas automáticas en mi app publicada</span></div>
+    </div>
+    <ul class="pruebas">
+      <li class="r"><a href="/posts/auditoria-mi-servidor-casa/"><span><strong>Audité mi propio servidor</strong><span>Y cerré las puertas que quedaban abiertas.</span></span><span class="fl">→</span></a></li>
+      <li class="r"><a href="/posts/simulacro-catastrofe-contrasenas/"><span><strong>Simulacro de catástrofe</strong><span>Comprobé que puedo recuperarlo todo desde cero.</span></span><span class="fl">→</span></a></li>
+      <li class="r"><a href="/hacking-etico/"><span><strong>Hacking ético, en laboratorio</strong><span>Aprendo cómo atacan para saber defender.</span></span><span class="fl">→</span></a></li>
+      <li class="r"><a href="/webs/"><span><strong>Webs reales</strong><span>La de un taller, bilingüe y con SEO local.</span></span><span class="fl">→</span></a></li>
+      <li class="r"><a href="/llevadera/"><span><strong>Llevadera</strong><span>Mi app gratuita, sin internet y sin recoger datos.</span></span><span class="fl">→</span></a></li>
+    </ul>
+    <p class="intro r" style="margin-top:2.4rem">Técnico en Sistemas Microinformáticos y Redes, con experiencia en soporte técnico. Antes, años en logística: sé lo que es cumplir plazos y responder cuando algo falla.</p>
+  </div>
+</section>
+
+<!-- 7 · Final -->
+<section id="hablamos" class="final" data-tema="oscuro">
+  <div class="cont">
+    <svg class="eco r" viewBox="0 0 420 140" aria-hidden="true">
+      <path class="pista-dibujo" pathLength="1" d="M0 70 H120 L150 40 H175" fill="none" stroke="#ff5a1f" stroke-width="1.6"/>
+      <path class="pista-dibujo" pathLength="1" d="M0 110 H140 L170 80 H178" fill="none" stroke="#ff5a1f" stroke-width="1.6" opacity=".5"/>
+      <circle cx="210" cy="70" r="46" fill="#ff5a1f"/><circle cx="210" cy="61" r="12" fill="#0a0a0b"/><path d="M204 67 L199.5 96 H220.5 L216 67 Z" fill="#0a0a0b"/>
+      <path class="pista-dibujo" pathLength="1" d="M256 70 H300 L330 100 H420" fill="none" stroke="#ff5a1f" stroke-width="1.6"/>
+      <path class="pista-dibujo" pathLength="1" d="M252 50 H290 L320 20 H420" fill="none" stroke="#ff5a1f" stroke-width="1.6" opacity=".5"/>
+    </svg>
+    <span class="etq r">Hablamos</span>
+    <h2 class="r">Cuéntame <em>tu idea.</em></h2>
+    <p class="intro r">Sin compromiso. Te respondo yo, en persona.</p>
+    <div class="acciones r">
+      <a class="btn lleno" href="mailto:ruben@ralcaniz.dev?subject=Te%20cuento%20mi%20idea">Escríbeme</a>
+      <a class="btn" href="#test">Haz la comprobación</a>
+    </div>
+    <p class="privado r" style="justify-content:center;margin-top:1.6rem">O llámame al teléfono de la tarjeta.</p>
+  </div>
+</section>
+</main>
+
+<footer data-tema="oscuro">
+  <div class="cont">
+    <span>Rubén Alcañiz · <a href="mailto:ruben@ralcaniz.dev">ruben@ralcaniz.dev</a></span>
+    <nav><a href="/sobre-mi/">Sobre mí</a><a href="/posts/">Blog</a><a href="/cv/">¿Buscas perfil para tu empresa? Mi CV</a></nav>
+    <span>Esta página no usa cookies ni rastreadores.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const raiz = document.documentElement, body = document.body;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto) document.querySelector('.pistas-fondo')?.pauseAnimations?.();
+
+  // Entrada: la cerradura crece hasta que el ojo llena la pantalla y «entras».
+  const entrada = document.querySelector('.entrada'), cerr = document.querySelector('.cerradura');
+  // origen = centro de la ranura (x 50 %, y ~62 % del dibujo)
+  cerr.style.setProperty('--ox', '50%'); cerr.style.setProperty('--oy', '59%');
+  let pendiente = false;
+  function pintar() {
+    pendiente = false;
+    const max = raiz.scrollHeight - innerHeight;
+    raiz.style.setProperty('--avance', max > 0 ? scrollY / max : 0);
+    if (!quieto) {
+      const recorrido = entrada.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, scrollY / recorrido));
+      entrada.style.setProperty('--p', p.toFixed(4));
+      cerr.style.setProperty('--s', Math.pow(90, Math.pow(p, 1.15)).toFixed(3));
+    }
+    const pasos = document.querySelector('.pasos');
+    if (pasos) {
+      const r = pasos.getBoundingClientRect();
+      const q = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+      pasos.style.setProperty('--q', q.toFixed(3));
+    }
+  }
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }, { passive: true });
+  addEventListener('resize', pintar); pintar();
+
+  // Entrada con imán: si sueltas a medio camino, termina sola (o vuelve arriba si ibas subiendo).
+  if (!quieto) {
+    let dedo = false, ultimaY = scrollY, sentido = 1, reposo = 0, animando = false;
+    addEventListener('touchstart', () => { dedo = true; }, { passive: true });
+    addEventListener('touchend', () => { dedo = false; programar(); }, { passive: true });
+    // destino: «Acceso concedido» bien visible (no el final negro de la animación)
+    const dentro = document.querySelector('.dentro');
+    const acceso = dentro.querySelector('.acceso');
+    const fin = () => Math.round(acceso.getBoundingClientRect().top + scrollY - innerHeight * .28);
+    let vuelta = 0;
+    function irA(destino) {
+      animando = true; const mia = ++vuelta;
+      const desde = scrollY, dist = destino - desde, t0 = performance.now(), dur = 600 + Math.min(500, Math.abs(dist) * .4);
+      const paso = t => {
+        const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        if (mia !== vuelta) return;
+        scrollTo({ top: desde + dist * e, behavior: 'instant' });
+        k < 1 ? requestAnimationFrame(paso) : (animando = false);
+      };
+      requestAnimationFrame(paso);
+    }
+    function programar() {
+      clearTimeout(reposo);
+      reposo = setTimeout(() => {
+        if (dedo || animando) return;
+        const f = fin(), y = scrollY;
+        if (y > 4 && y < f - 4) irA(sentido > 0 ? f : 0);
+      }, 140);
+    }
+    addEventListener('scroll', () => {
+      if (animando) { ultimaY = scrollY; return; }
+      if (scrollY !== ultimaY) sentido = scrollY > ultimaY ? 1 : -1;
+      ultimaY = scrollY; programar();
+    }, { passive: true });
+    // si alguien toca o usa la rueda durante la animación, se la cede
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { if (animando) { vuelta++; animando = false; } }, { passive: true }));
+  }
+
+  // Fondo que cambia por secciones
+  const temas = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) body.dataset.tema = e.target.dataset.tema || 'oscuro';
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('[data-tema]:not(body)').forEach(s => temas.observe(s));
+
+  // Aparición suave
+  const ver = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.r').forEach(el => ver.observe(el));
+
+  // Comprobación de seguridad (todo en el navegador, no se envía nada)
+  const P = [
+    ['¿Tienes copia de lo importante (facturas, fotos, documentos) fuera del ordenador?',
+     '<b>Haz una copia fuera del equipo</b>: un disco externo y otra en la nube. Si el ordenador se rompe o te cifran los archivos, es lo único que te salva.'],
+    ['¿Has restaurado alguna vez esa copia para comprobar que funciona?',
+     '<b>Prueba a restaurar tu copia</b> una vez al año. Muchas copias fallan justo el día que se necesitan.'],
+    ['¿Usas una contraseña distinta en cada sitio, con un gestor de contraseñas?',
+     '<b>Usa un gestor de contraseñas</b> (Bitwarden es gratis). Si repites contraseña, cuando filtran una web entran en todas.'],
+    ['¿Tienes activada la verificación en dos pasos en el correo y el banco?',
+     '<b>Activa la verificación en dos pasos</b> en el correo primero: quien controla tu correo puede recuperar todas tus cuentas.'],
+    ['¿Los clientes o invitados usan una WiFi separada de la de tus equipos?',
+     '<b>Crea una red de invitados</b>. Así un móvil ajeno nunca está en la misma red que tus ordenadores y tu impresora.'],
+    ['¿Tus equipos y tu router se actualizan solos o los actualizas a menudo?',
+     '<b>Activa las actualizaciones</b> y revisa el router: casi todos los ataques usan fallos que ya tenían arreglo.']
+  ];
+  const caja = document.getElementById('caja-test');
+  const candado = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  let i = 0, si = 0, fallos = [];
+  function pregunta() {
+    caja.innerHTML = `<div class="cab"><span>Pregunta ${i + 1} de ${P.length}</span><span>${si} de ${i} bien</span></div>
+      <div class="barrita"><i style="width:${i / P.length * 100}%"></i></div>
+      <p class="preg">${P[i][0]}</p>
+      <div class="resp"><button class="btn lleno" data-r="1">Sí</button><button class="btn" data-r="0">No</button><button class="btn" data-r="0">No lo sé</button></div>
+      <p class="privado">${candado}Tus respuestas no salen de tu móvil.</p>`;
+  }
+  function final() {
+    const n = Math.round(si / P.length * 10);
+    const t = n >= 9 ? 'Muy bien protegido. Se nota.' : n >= 6 ? 'Vas bien, pero hay huecos.' : n >= 3 ? 'Hay puertas abiertas.' : 'Ahora mismo estás expuesto.';
+    caja.innerHTML = `<div class="resultado"><span class="etq">Tu resultado</span>
+      <p class="nota">${n}<span style="font-size:.4em;color:var(--suave)">/10</span></p><h3>${t}</h3>
+      ${fallos.length ? `<p class="intro" style="margin-top:1rem">Por dónde empezaría yo:</p><ul class="consejos">${fallos.map(f => `<li>${P[f][1]}</li>`).join('')}</ul>`
+        : '<p class="intro" style="margin:1rem 0 1.6rem">Lo básico lo tienes cubierto. Si quieres, revisamos lo que no se ve a simple vista.</p>'}
+      <div class="resp"><a class="btn lleno" href="mailto:ruben@ralcaniz.dev?subject=Mi%20comprobaci%C3%B3n%20de%20seguridad%20(${n}%2F10)">Quiero que lo revises</a>
+      <button class="btn" data-otra>Repetir</button></div>
+      <p class="privado">${candado}No se ha guardado ni enviado nada.</p></div>`;
+  }
+  caja.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('otra' in b.dataset) { i = 0; si = 0; fallos = []; return pregunta(); }
+    if (b.dataset.r === '1') si++; else fallos.push(i);
+    i++; i < P.length ? pregunta() : final();
+  });
+  pregunta();
+})();
+</script>
+</body>
+</html>

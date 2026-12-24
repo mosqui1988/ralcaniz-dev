@@ -5,9 +5,5 @@ layout: "webs"
 draft: false
 hidemeta: true
 disableShare: true
-menu:
-  main:
-    name: "Webs"
-    weight: 13
 ---
 Webs para negocios pequeños de la zona. Cada una con su post, donde cuento cómo la monté, cuánto cuesta y qué salió mal.

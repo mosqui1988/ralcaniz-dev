@@ -56,49 +56,46 @@
 {{- $nTemas := 0 }}{{ range hugo.Data.proyectos }}{{ if in .stack "KDE Plasma 6" }}{{ $nTemas = add $nTemas 1 }}{{ end }}{{ end }}
 {{- $nWebs := len hugo.Data.webs }}
 {{- $nHomelab := 0 }}{{ with site.GetPage "/series/mi-homelab" }}{{ $nHomelab = len .Pages }}{{ end }}
-<section class="inicio" aria-labelledby="inicio-nombre">
-  <div class="inicio__texto">
-    <div class="inicio__yo">
-      <img class="inicio__foto" src="/img/foto-perfil.jpg" alt="Rubén Alcañiz" width="64" height="64">
-      <p class="inicio__prompt"><span>~/rubén</span> $ whoami</p>
+{{- $nKali := 0 }}{{ with site.GetPage "/series/aprendiendo-kali" }}{{ $nKali = len .Pages }}{{ end }}
+{{- $contacto := "mailto:ruben@ralcaniz.dev" }}{{ with site.GetPage "/hola" }}{{ if not .Draft }}{{ $contacto = .RelPermalink }}{{ end }}{{ end }}
+<section class="portada" aria-labelledby="inicio-nombre">
+  <div>
+    <div class="portada__yo">
+      <img class="portada__foto" src="/img/foto-perfil.jpg" alt="Rubén Alcañiz" width="84" height="84">
+      <p class="portada__estado"><b>Técnico en Sistemas y Redes</b>Rumbo a la ciberseguridad</p>
     </div>
-    <h1 id="inicio-nombre" class="inicio__nombre">Rubén Alcañiz</h1>
-    <p class="inicio__rol">De la logística a los sistemas<span class="inicio__cursor" aria-hidden="true">_</span></p>
-    <p class="inicio__tagline">Pasé años moviendo vidrio y camiones. Ahora aprendo Linux y programación, monto mi propio homelab, hago temas para KDE y webs para negocios de aquí. Lo cuento todo, errores incluidos.</p>
-    <p class="inicio__acciones">
+    <h1 id="inicio-nombre" class="portada__nombre">Rubén Alcañiz</h1>
+    <p class="portada__rol">Sistemas y ciberseguridad</p>
+    <p class="portada__texto">Monto, protejo y documento sistemas reales: mi propio servidor 24/7 con VPN y copias cifradas, auditorías de seguridad en laboratorio y webs para negocios. Aquí cuento cómo lo hago, con los tropiezos incluidos.</p>
+    <p class="portada__acciones">
       <a class="boton boton--principal" href="/proyectos/">Ver proyectos</a>
       <a class="boton" href="/cv/">Mi CV</a>
-      <a class="boton boton--fantasma" href="mailto:ruben@ralcaniz.dev">Escríbeme</a>
+      <a class="boton boton--fantasma" href="{{ $contacto }}">Contacto</a>
     </p>
-    <p class="inicio__redes">
+    <p class="portada__redes">
       <a href="/sobre-mi/">Sobre mí</a>
       <a href="https://es.linkedin.com/in/ralcaniz" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/mosqui1988" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.instagram.com/ralcaniz.dev/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.facebook.com/profile.php?id=61597558928581" target="_blank" rel="noopener noreferrer">Facebook</a>
     </p>
   </div>
-  <div class="terminal" aria-hidden="true">
-    <div class="terminal__barra">
-      <img class="terminal__foto" src="/img/foto-perfil.jpg" alt="" width="28" height="28">
-      <span>ruben@homelab: ~</span>
-    </div>
-    <div class="terminal__cuerpo">
-      <p class="t-l" style="--i:0"><b>$</b> cat trayectoria.txt</p>
-      <p class="t-l t-out" style="--i:1">logística del vidrio <i>→</i> técnico SMR <i>→</i> Linux &amp; homelab</p>
-      <p class="t-l" style="--i:2"><b>$</b> ls proyectos/</p>
-      <p class="t-l t-out" style="--i:3"><u>paleblue/</u>  <u>neongrid/</u>  <u>pixelzen/</u>  <u>homelab/</u>  <u>webs/</u></p>
-      <p class="t-l" style="--i:4"><b>$</b> systemctl status homelab</p>
-      <p class="t-l t-out" style="--i:5"><em>●</em> active (running) · 24/7 · VPN · backups</p>
-      <p class="t-l" style="--i:6"><b>$</b> <span class="t-cursor">_</span></p>
-    </div>
-  </div>
+  <aside class="panel" aria-label="Qué hago">
+    <svg class="panel__pistas" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M200 40 H120 L95 65 H60"/><path d="M200 150 H110 L90 130 H40"/><path d="M200 250 H130 L100 220 H70"/></svg>
+    <svg class="panel__logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="50" r="38" fill="#ff5a1f"/><circle cx="42" cy="42.8" r="10" fill="#0a0a0b"/><path d="M37.2 47.6 L33.6 70.8 H50.4 L46.8 47.6 Z" fill="#0a0a0b"/><path d="M79 50 H89" stroke="#ff5a1f" stroke-width="5"/><circle cx="94" cy="50" r="6" fill="#ff5a1f"/></svg>
+    <p class="panel__titulo">Lo que hago</p>
+    <ul>
+      <li><div>Seguridad de sistemas<span>auditorías, contraseñas y accesos</span></div></li>
+      <li><div>Servidores Linux<span>Debian, Docker, copias que se prueban</span></div></li>
+      <li><div>Redes y acceso remoto<span>VPN sin abrir puertos</span></div></li>
+      <li><div>Webs para negocios<span>rápidas y a nombre del cliente</span></div></li>
+    </ul>
+  </aside>
 </section>
 <ul class="cifras" aria-label="En números">
-  <li><strong>{{ $nPosts }}</strong><span>posts</span></li>
-  <li><strong>{{ $nTemas }}</strong><span>temas KDE publicados</span></li>
-  <li><strong>{{ $nHomelab }}</strong><span>capítulos de homelab</span></li>
-  <li><strong>{{ $nWebs }}</strong><span>{{ if eq $nWebs 1 }}web para un negocio{{ else }}webs para negocios{{ end }}</span></li>
+  <li><strong>{{ $nPosts }}</strong><span>artículos publicados</span></li>
+  <li><strong>{{ $nHomelab }}</strong><span>capítulos del homelab</span></li>
+  <li><strong>{{ $nKali }}</strong><span>lecciones de hacking ético</span></li>
+  <li><strong>24/7</strong><span>servidor propio en marcha</span></li>
 </ul>
 {{ partial "proyectos.html" (dict "titulo" true) }}
 {{- with hugo.Data.webs }}

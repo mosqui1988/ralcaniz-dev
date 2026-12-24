@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera los PDF del CV a partir de data/cv.yaml con Chrome sin pantalla.
 
-Uso: python3 tools/make_cv_pdf.py
+Uso: python3 tools/make_cv_pdf.py [--admin]
 Salida:
   static/cv/CV_Ruben_Alcaniz.pdf                       (versión pública, va en la web)
   ~/Documentos/Documentos-generados-claude-code/CV_Ruben_Alcaniz_Administracion-Logistica.pdf  (para entregar en mano)
@@ -22,23 +22,24 @@ TELEFONO = os.environ.get("CV_TELEFONO") or (_tel_file.read_text().strip() if _t
 _loc_file = Path("~/.config/ralcaniz/localidad").expanduser()
 LOCALIDAD = os.environ.get("CV_LOCALIDAD") or (_loc_file.read_text().strip() if _loc_file.exists() else "")
 
-CSS = """
+FUENTES = "".join(f"@font-face{{font-family:Inter;font-weight:{w};src:url('file://{ROOT}/static/fonts/inter-latin-{w}-normal.woff2')}}" for w in (400, 600, 700))
+CSS = FUENTES + """
 @page { size: A4; margin: 9mm 14mm; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: 'Noto Sans','Liberation Sans',Arial,sans-serif; font-size: 9.3pt; line-height: 1.38; color: #1c1c1c; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 2.5px solid #0f766e; margin-bottom: 4px; }
-h1 { margin: 0; font-size: 22pt; letter-spacing: .2px; }
-.role { margin: 2px 0 5px; font-size: 10.5pt; color: #0f766e; font-weight: 600; }
+body { margin: 0; font-family: Inter,'Noto Sans','Liberation Sans',Arial,sans-serif; font-size: 9pt; line-height: 1.38; color: #1c1c1c; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 2.5px solid #c2410c; margin-bottom: 4px; }
+h1 { margin: 0; font-size: 22pt; letter-spacing: -.4px; }
+.role { margin: 2px 0 5px; font-size: 10.5pt; color: #c2410c; font-weight: 600; }
 .contact { font-size: 9pt; color: #444; }
 .contact span + span::before { content: '·'; margin: 0 7px; color: #999; }
-img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid #0f766e; }
-h2 { margin: 9px 0 4px; padding-bottom: 2px; font-size: 10pt; letter-spacing: 1.1px; text-transform: uppercase; color: #0f766e; border-bottom: 1px solid #cfd8d6; }
+img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid #c2410c; }
+h2 { margin: 9px 0 4px; padding-bottom: 2px; font-size: 10pt; letter-spacing: 1.1px; text-transform: uppercase; color: #c2410c; border-bottom: 1px solid #ead7cc; }
 p { margin: 0 0 4px; }
 .item { margin-bottom: 5px; break-inside: avoid; }
 .row { display: flex; justify-content: space-between; gap: 10px; }
 .t { font-weight: 700; }
 .org { color: #555; }
-.date { color: #0f766e; font-size: 8.8pt; white-space: nowrap; }
+.date { color: #c2410c; font-size: 8.8pt; white-space: nowrap; }
 .skill { display: flex; gap: 8px; margin-bottom: 2px; }
 .skill b { flex: 0 0 118px; font-weight: 600; color: #333; }
 ul { margin: 2px 0 0; padding-left: 16px; }
@@ -77,9 +78,7 @@ interes = "<ul>" + "".join(f"<li>{e(i)}</li>" for i in D["interes"] + D.get("int
 PUBLICO = page(
     D["titular"],
     ["ruben@ralcaniz.dev"] + ([TELEFONO] if TELEFONO else []) + ["ralcaniz.dev", "linkedin.com/in/ralcaniz"],
-    "Técnico en Sistemas Microinformáticos y Redes. Trabajé más de dos años en soporte técnico y después más de ocho en logística, "
-    "de operario a responsable de equipo. Ahora retomo la informática en serio: aprendo Linux, "
-    "administración de sistemas y programación, y lo documento en un blog técnico propio y un homelab 24/7.",
+    " ".join(D["perfil"].split()),
     [("Habilidades", skills()), ("Proyecto personal", proyecto_html),
      ("Experiencia técnica", exp(D["tecnica"])), ("Experiencia profesional", exp(D["experiencia"])),
      ("Formación", edu()), ("Datos de interés", interes)],
@@ -105,4 +104,6 @@ def render(doc, out):
     print("OK", out)
 
 render(PUBLICO, ROOT / "static/cv/CV_Ruben_Alcaniz.pdf")
-render(ADMIN, "~/Documentos/Documentos-generados-claude-code/CV_Ruben_Alcaniz_Administracion-Logistica.pdf")
+import sys
+if "--admin" in sys.argv:  # el CV de logística para entregar en mano solo se regenera si se pide
+    render(ADMIN, "~/Documentos/Documentos-generados-claude-code/CV_Ruben_Alcaniz_Administracion-Logistica.pdf")

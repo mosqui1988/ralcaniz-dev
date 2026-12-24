@@ -1,8 +1,9 @@
 ---
 title: "Mis proyectos, igual en los tres ordenadores"
+seo_title: "Sincronizar proyectos entre tres ordenadores con Syncthing"
 date: 2026-11-04T19:45:00+01:00
 draft: false
-description: "Quería guardar algo en la torre y encontrarlo en el portátil, en la misma carpeta. Cómo lo monté con Syncthing y un servidor, y los dos problemas que me encontré."
+description: "Quería guardar algo en la torre y encontrarlo en el portátil, en la misma carpeta. Cómo lo monté con Syncthing y un servidor, y los dos problemas que tuve."
 tags: ["copias-de-seguridad", "docker", "homelab", "linux"]
 series: ["Mi homelab"]
 cover:
@@ -15,7 +16,7 @@ Tengo tres ordenadores: la torre, donde estudio y programo; un portátil, para c
 
 {{< captura wide="true" src="sync-tres-equipos.png" alt="Tres cajas, torre, servidor y portátil, cada una con la carpeta Proyectos, unidas por flechas de copia" caption="Lo que quería: la misma carpeta en los tres equipos, sincronizada sola" >}}
 
-Aviso como siempre: no me sé estos comandos de memoria. Los fui descubriendo según me los encontraba, con Claude Code echándome una mano desde la terminal.
+Los comandos los fui descubriendo según me hacían falta, con Claude Code echándome una mano desde la terminal.
 
 ## Qué quería y por qué
 

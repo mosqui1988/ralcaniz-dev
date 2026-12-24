@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Marca «Rubén Alcañiz · sistemas y ciberseguridad» (24-12-2026)
+   Misma identidad que la tarjeta y /hola: cerradura naranja, Inter, sobrio.
+   Se carga después de custom.css y sobrescribe lo de «terminal».
+   ========================================================================== */
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --texto: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --accent: #c2410c;            /* naranja con contraste AA sobre blanco */
+  --marca: #ff5a1f;             /* naranja de la tarjeta */
+  --tinta: #0a0a0b;
+}
+:root[data-theme="dark"] { --accent: #ff7a45; --theme: #0e0e10; --entry: #17171a; --border: #2a2a2f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --accent: #ff7a45; --theme: #0e0e10; --entry: #17171a; --border: #2a2a2f; }
+}
+
+/* Letra: Inter en todo; la de código solo para código. */
+body, h1, h2, h3, h4, h5, h6, .logo a, #menu a, .post-meta, .entry-footer, .post-tags a, .breadcrumbs,
+.footer, .page-header h1, .card-tags li, .seccion-titulo, .featured__title, .cv-section h2, .cifras strong,
+.inicio__redes, .copy-code, .post-description { font-family: var(--texto); }
+body { letter-spacing: -0.003em; }
+h1, h2, h3, .page-header h1, .post-title { letter-spacing: -0.022em; }
+.post-title, .page-header h1 { font-weight: 700; }
+
+/* Fuera los adornos de terminal */
+.logo a::before, .logo a::after, .post-entry .entry-footer::before, .seccion-titulo::before,
+.featured__title::before, .cv-section h2::before, .card-tags li::before, .post-tags a::before { content: none; }
+.inicio__cursor, .t-cursor { display: none; }
+
+/* Cabecera: logo de la cerradura + nombre */
+.header { border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent); }
+.logo a { font-weight: 700; font-size: 1.08rem; letter-spacing: -0.015em; display: inline-flex; align-items: center; gap: .55rem; }
+.logo a svg { width: 26px; height: 26px; flex: none; }
+.logo a svg .lc { fill: var(--marca); } .logo a svg .lh { fill: var(--theme); } .logo a svg .ll { stroke: var(--marca); }
+#menu a { font-size: .93rem; font-weight: 500; color: var(--secondary); }
+#menu a:hover, #menu .active { color: var(--primary); }
+#menu .active { border-bottom: 2px solid var(--accent); }
+#menu .menu-contacto a { color: var(--accent); font-weight: 600; }
+@media (max-width: 768px) {
+  .header-nav { flex-wrap: wrap; }
+  #menu { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 1.5rem; }
+  #menu::-webkit-scrollbar { display: none; }
+  #menu li + li { margin-inline-start: 0; }
+  #menu a { white-space: nowrap; margin-inline-end: 1.1rem; }
+}
+.header-subtitle { display: none; }
+
+/* Fondo: sin degradado de color; limpio */
+:root body, :root body.list { background-image: none !important; }
+
+/* Etiquetas sobrias */
+.card-tags li { font-size: .74rem; font-weight: 500; letter-spacing: 0; border-radius: 99px; padding: .12rem .6rem;
+  background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+.post-tags a { border-radius: 99px; font-weight: 500; }
+
+/* Títulos de sección */
+.seccion-titulo, .featured__title { font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.seccion-mas { font-size: .9rem; font-weight: 500; }
+.post-content h2 { border-left: 0; padding-left: 0; }
+.post-content h2::before { content: ""; display: block; width: 28px; height: 3px; background: var(--accent); border-radius: 3px; margin-bottom: .7rem; }
+
+/* Tarjetas de posts: revista seria, portada con marco común */
+.post-entry { border-radius: 16px; padding: 1.2rem 1.3rem 1.3rem; background: var(--entry); box-shadow: none; }
+.post-entry:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); transform: none; }
+.post-entry .entry-cover { border-radius: 10px; overflow: hidden; aspect-ratio: 1200 / 630; margin-bottom: 1rem; border: 1px solid var(--border); }
+.post-entry .entry-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-entry .entry-header h2 { font-size: 1.22rem; line-height: 1.3; letter-spacing: -0.018em; }
+.post-entry .entry-content { color: var(--secondary); font-size: .95rem; }
+.read-more-link { text-decoration: none; color: var(--accent); font-weight: 600; font-size: .92rem; }
+.entry-footer { font-size: .8rem; }
+
+/* Botones */
+.boton { font-family: var(--texto); font-weight: 600; border-radius: 99px; padding: .62rem 1.2rem; font-size: .95rem; }
+.boton--principal { background: var(--tinta); border-color: var(--tinta); color: #fff; box-shadow: none; }
+.boton--principal:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .boton--principal { background: var(--marca); border-color: var(--marca); color: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .boton--principal { background: var(--marca); border-color: var(--marca); color: #111; } }
+
+/* ---------- Portada (hero) ---------- */
+.portada { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: center; padding: 2.2rem 0 2rem; }
+.portada__yo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.portada__foto { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin: 0;
+  box-shadow: 0 0 0 3px var(--theme), 0 0 0 5px var(--marca); }
+.portada__estado { font-size: .82rem; color: var(--secondary); line-height: 1.4; }
+.portada__estado b { display: block; color: var(--primary); font-weight: 600; font-size: .95rem; }
+.portada__nombre { font-size: clamp(2.3rem, 6vw, 3.4rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 .5rem; font-weight: 700; }
+.portada__rol { font-size: .82rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.1rem; }
+.portada__texto { font-size: 1.08rem; line-height: 1.6; color: var(--content); margin: 0 0 1.5rem; max-width: 36rem; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.portada__redes { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .88rem; }
+.portada__redes a { color: var(--secondary); box-shadow: none; }
+.portada__redes a:hover { color: var(--accent); }
+.panel { background: var(--tinta); color: #f4f2ee; border-radius: 22px; padding: 1.6rem 1.6rem 1.4rem; position: relative; overflow: hidden; }
+.panel__logo { width: 54px; height: 54px; margin-bottom: 1rem; }
+.panel__titulo { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--marca); margin: 0 0 .9rem; }
+.panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.panel li { display: flex; gap: .7rem; align-items: baseline; font-size: .98rem; line-height: 1.4; margin: 0; }
+.panel li::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--marca); border-radius: 2px; transform: translateY(-1px); }
+.panel li span { color: #a3a09a; font-size: .85rem; display: block; }
+.panel__pistas { position: absolute; right: -10px; top: 0; width: 55%; height: 100%; opacity: .5; pointer-events: none; }
+.panel__pistas path { fill: none; stroke: #3a2116; stroke-width: 1.2; }
+@media (max-width: 760px) { .portada { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 1.4rem; } }
+
+/* Cifras */
+.cifras { gap: .7rem; }
+.cifras li { border-radius: 14px; background: var(--entry); }
+.cifras strong { font-weight: 700; letter-spacing: -0.03em; color: var(--primary); font-size: 1.9rem; }
+
+/* Proyectos */
+.proyecto { border-radius: 16px; }
+.proyecto--seguridad .proyecto__panel { background: var(--tinta); color: #e9e6df; padding: 1.3rem 1.4rem; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: .45rem; font-size: .9rem; }
+.proyecto--seguridad .proyecto__panel p { margin: 0; display: flex; gap: .6rem; align-items: center; }
+.proyecto--seguridad .proyecto__panel p::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--marca); flex: none; }
+.proyecto--seguridad .proyecto__panel svg { width: 34px; height: 34px; margin-bottom: .3rem; }
+
+/* Sobre mí: tarjeta de presentación en vez de terminal */
+.presenta { display: flex; gap: 1.2rem; align-items: center; background: var(--entry); border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.3rem; margin: 1.5rem 0 2rem; }
+.presenta img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin: 0 !important; max-width: none !important; box-shadow: 0 0 0 3px var(--entry), 0 0 0 5px var(--marca); }
+.presenta b { display: block; font-size: 1.1rem; letter-spacing: -0.015em; }
+.presenta span { display: block; color: var(--secondary); font-size: .92rem; line-height: 1.45; }
+.presenta .presenta__enlaces { margin-top: .5rem; display: flex; gap: .9rem; flex-wrap: wrap; font-size: .88rem; }
+.presenta .presenta__enlaces a { color: var(--accent); box-shadow: none; font-weight: 600; }
+
+/* Pie */
+.footer { font-size: .85rem; }
+.footer a { box-shadow: none; }
+
+/* Ajustes tras la primera captura */
+.portada { text-align: left; }
+.portada * { text-align: left; }
+.portada__acciones .boton:not(.boton--principal) { background: transparent; color: var(--primary); border-color: var(--border); }
+.portada__acciones .boton:not(.boton--principal):hover { border-color: var(--primary); }
+.seccion-mas, .proyecto__enlaces a { font-family: var(--texto); }
+.proyecto__enlaces a { border-radius: 99px; font-size: .84rem; font-weight: 600; padding: .28rem .8rem; }
+.cifras li { padding: .9rem .6rem; }
+.cifras span { display: block; line-height: 1.35; }
+@media (max-width: 760px) {
+  .portada__foto { width: 68px; height: 68px; }
+  .portada__nombre { font-size: 2.4rem; }
+  .portada__texto { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  #menu { mask-image: none; -webkit-mask-image: none; padding-right: 0; justify-content: space-between; width: 100%; }
+  #menu a { margin-inline-end: 0; font-size: .86rem; }
+  #menu li { margin: 0; }
+}
+/* CV: cabecera sin aire de terminal */
+.cv-head { border-radius: 18px; }
+.hero__prompt { font-family: var(--texto); font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.hero__links a { font-family: var(--texto); border-radius: 99px; font-weight: 600; }
+@media (max-width: 600px) {
+  .post-title { font-size: 1.95rem; line-height: 1.12; }
+  .page-header h1 { font-size: 2rem; }
+  .post-content h2 { font-size: 1.45rem; }
+}

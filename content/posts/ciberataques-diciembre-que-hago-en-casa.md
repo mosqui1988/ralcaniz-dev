@@ -1,8 +1,9 @@
 ---
 title: "Renfe y GLS han perdido datos esta semana: lo que hago yo en casa para que me pille mejor preparado"
+seo_title: "Ciberataques a Renfe y GLS: qué hago yo para protegerme"
 date: 2026-12-19T21:00:00+01:00
 draft: false
-description: "Una ola de ciberataques ha alcanzado a Renfe, GLS y más empresas. No puedo evitar que roben los datos de otros, pero sí que me hagan daño con ellos. Cinco cosas concretas que hago yo."
+description: "Una ola de ciberataques ha alcanzado a Renfe, GLS y más empresas. No puedo evitar que roben los datos, pero sí que me hagan daño: cinco cosas que hago."
 tags: ["seguridad", "linux"]
 hook: "Cuando una empresa pierde tus datos, tu contraseña ya no es solo tuya. Lo que cambia si no la repites."
 cover:

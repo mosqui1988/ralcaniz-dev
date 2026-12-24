@@ -1,7 +1,8 @@
 ---
 title: "Aprendiendo Kali: dos puertas abiertas y ni un exploit (root sin romper nada)"
+seo_title: "Nmap en Kali: root en Metasploitable sin exploits"
 date: 2026-12-18T11:30:00+01:00
-description: "Escaneo mi máquina víctima con nmap y entro como root por dos puertas que estaban abiertas: un bindshell y un telnet con la clave en el cartel. Sin exploits y sin romper contraseñas."
+description: "Escaneo mi máquina víctima con nmap y entro como root por dos puertas abiertas: un bindshell y un telnet con la clave en el cartel. Sin exploits."
 tags: ["linux", "seguridad"]
 series: ["Aprendiendo Kali"]
 hook: "Entré como root sin exploit y sin romper ninguna clave. Solo llamé a las puertas."

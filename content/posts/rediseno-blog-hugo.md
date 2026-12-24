@@ -1,10 +1,11 @@
 ---
 title: "Rediseñé mi propio blog con Claude Code (y el CSS me dio tres lecciones de humildad)"
+seo_title: "Rediseñé mi blog Hugo con Claude Code: tres errores de CSS"
 date: 2026-10-30T20:25:15+01:00
 draft: false
 slug: "rediseno-blog-hugo"
 tags: ["web", "ia"]
-description: "Cómo rediseñé mi blog paso a paso con Claude Code: de un PaperMod casi de serie a una web con identidad propia, tres errores de CSS que me hicieron perder el tiempo y qué añadí para que también la entienda una IA."
+description: "Cómo rediseñé mi blog en Hugo con Claude Code: de un PaperMod casi de serie a una web con identidad propia, y tres errores de CSS por el camino."
 cover:
   image: "/img/portadas/rediseno-blog-hugo.webp"
   alt: "Portada: Rediseñé mi propio blog con Claude Code (y el CSS me dio tres lecciones de humildad)"
@@ -20,7 +21,7 @@ Así se veía antes y así se ve ahora:
 {{< foto wide="true" src="/img/blog/rediseno-despues.jpg" alt="Portada del blog después del rediseño: prompt en el logo, fondo con cuadrícula, tarjetas tipo ventana de terminal y etiquetas" caption="Ahora: prompt, cuadrícula, tarjetas-ventana, etiquetas y presentación" >}}
 {{< /gallery >}}
 
-Aviso de siempre: no me sé el CSS de memoria. Esta vez lo hice con **Claude Code**, paso a paso y en conversación: yo decidía qué quería ver y qué no, él proponía, tocaba los archivos y miraba el resultado en el navegador con capturas. Este post es el diario de cómo fue.
+Lo hice con **Claude Code**, paso a paso y en conversación: yo decidía qué quería ver y qué no, él proponía, tocaba los archivos y miraba el resultado en el navegador con capturas. Este post es el diario de cómo fue.
 
 ## Paso 1: ¿merece la pena decorar la web?
 

@@ -1,8 +1,9 @@
 ---
 title: "Aprendiendo Kali: rompí 6 de 7 contraseñas en minutos (la de root aguantó)"
+seo_title: "John the Ripper en Kali: rompí 6 de 7 contraseñas"
 date: 2026-12-17T16:52:54+01:00
 draft: false
-description: "Me llevo las claves de mi máquina víctima y las ataco con John the Ripper: diccionario, nombre de usuario y fuerza bruta. Qué cayó en segundos, qué aguantó y por qué da igual."
+description: "Ataco las claves de mi máquina víctima con John the Ripper: diccionario, nombre de usuario y fuerza bruta. Qué cayó en segundos y qué aguantó."
 tags: ["linux", "seguridad"]
 series: ["Aprendiendo Kali"]
 hook: "6 de 7 contraseñas rotas en minutos. La de root no cayó, y daba igual."

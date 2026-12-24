@@ -1,8 +1,9 @@
 ---
 title: "Monté mi propio backup de fotos (y un ordenador se negó a hablar con el otro)"
+seo_title: "Backup de fotos del móvil con Syncthing, sin nube"
 date: 2026-07-12T19:19:00+02:00
 draft: false
-description: "Cómo monté un backup automático de las fotos del móvil en mis servidores caseros con Syncthing, sin nube de terceros, y por qué un ordenador se negaba a hablar con el otro."
+description: "Backup automático de las fotos del móvil en mi servidor casero con Syncthing, sin nube de terceros, y por qué un ordenador se negaba a hablar con el otro."
 tags: ["homelab", "copias-de-seguridad"]
 series: ["Mi homelab"]
 cover:
@@ -41,7 +42,7 @@ No quería que todos mis aparatos se sincronizaran entre sí sin ton ni son. Que
 Cada aparato tiene un "modo" distinto:
 
 - **El móvil, en modo "solo enviar"**: manda fotos pero nunca recibe cambios de vuelta. Así puedo vaciar el carrete del móvil cuando quiera sin miedo a perder nada, porque ya está guardado en el servidor.
-- **El servidor, sin restricciones**: es el único sitio donde las fotos son "de verdad". Si algo se borra ahí, se borra en serio — pero soy yo quien lo decide a propósito, no un accidente desde otro aparato.
+- **El servidor, sin restricciones**: es el único sitio donde las fotos son "de verdad". Si algo se borra ahí, se borra en serio, pero soy yo quien lo decide a propósito, no un accidente desde otro aparato.
 - **La Torre, en modo "solo recibir"**: tiene una copia extra, pero no puede modificar el original. Si algún día borro algo sin querer en el ordenador, el programa simplemente lo vuelve a bajar del servidor solo. Cero riesgo.
 
 ## Manos a la obra
@@ -54,7 +55,7 @@ En la Torre instalé el mismo programa, esta vez directamente (sin Docker). Hast
 
 ## Aquí me atasqué: el ordenador que no quería saludar
 
-Le dije al servidor "oye, ya conoces a la Torre, tráeme sus archivos" — y no pasaba nada. En la pantalla del servidor, la Torre aparecía como "Desconectado". Algo no cuadraba.
+Le dije al servidor "oye, ya conoces a la Torre, tráeme sus archivos", y no pasaba nada. En la pantalla del servidor, la Torre aparecía como "Desconectado". Algo no cuadraba.
 
 Fui comprobando cosas, una por una, para no dar palos de ciego:
 
@@ -83,7 +84,7 @@ Y ahí apareció el mensaje que lo explicaba todo:
 Connection rejected ... error="unknown device"
 ```
 
-Traducido: **"dispositivo desconocido, rechazado"**. Y ahí até cabos: yo había dicho en el servidor "conozco a la Torre", pero nunca le había dicho a la Torre "oye, tú también conoces al servidor". Es como si yo te reconociera a ti por la calle, pero tú a mí no me sonaras de nada — normal que no me abrieras la puerta. Hacen falta las dos partes.
+Traducido: **"dispositivo desconocido, rechazado"**. Y ahí até cabos: yo había dicho en el servidor "conozco a la Torre", pero nunca le había dicho a la Torre "oye, tú también conoces al servidor". Es como si yo te reconociera a ti por la calle, pero tú a mí no me sonaras de nada: normal que no me abrieras la puerta. Hacen falta las dos partes.
 
 ## La solución
 
@@ -100,6 +101,6 @@ Antes de darlo por cerrado me hice una pregunta importante: si borro fotos desde
   Solo enviar        ──>   Guarda todo de verdad  ──>  Solo recibir
 ```
 
-Tres capas, cada una protegida de que las otras dos la puedan estropear por accidente. Y de paso me llevo una lección que seguro me sirve más adelante: cuando dos aparatos tienen que confiar el uno en el otro, casi nunca basta con configurarlo en uno solo — hay que comprobar los dos lados antes de asumir que "ya debería funcionar".
+Tres capas, cada una protegida de que las otras dos la puedan estropear por accidente. Y de paso me llevo una lección que seguro me sirve más adelante: cuando dos aparatos tienen que confiar el uno en el otro, casi nunca basta con configurarlo en uno solo. Hay que comprobar los dos lados antes de asumir que "ya debería funcionar".
 
-Queda pendiente hacer lo mismo con el móvil de mi pareja en cuanto le ponga a punto el teléfono — pero eso ya será la próxima entrada.
+Queda pendiente hacer lo mismo con el móvil de mi pareja en cuanto le ponga a punto el teléfono, pero eso ya será la próxima entrada.

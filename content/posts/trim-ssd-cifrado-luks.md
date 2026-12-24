@@ -3,7 +3,7 @@ title: "Mi SSD cifrado llevaba tiempo sin TRIM (y yo sin enterarme)"
 date: 2026-12-17T10:29:11+01:00
 draft: false
 tags: ["linux", "hardware", "seguridad"]
-description: "El SSD de mi portátil creía tener 119 GB ocupados cuando yo tenía 49. El cifrado del disco estaba bloqueando el TRIM. Cómo comprobarlo en 10 segundos y cómo arreglarlo."
+description: "El SSD de mi portátil creía tener 119 GB ocupados y yo tenía 49: el cifrado LUKS bloqueaba el TRIM. Cómo comprobarlo en 10 segundos y arreglarlo."
 cover:
   image: "/img/portadas/trim-ssd-cifrado-luks.webp"
   alt: "Portada: Mi SSD cifrado llevaba tiempo sin TRIM"
