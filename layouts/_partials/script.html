@@ -1,0 +1,4 @@
+{{- /* Carga un script de assets/js/propio/ como archivo (sin JS en línea: la CSP no lleva 'unsafe-inline').
+       Uso: {{ partial "script.html" (dict "nombre" "pie" "ctx" .) }}. Se procesa como plantilla (para i18n). */ -}}
+{{- $r := resources.Get (printf "js/propio/%s.js" .nombre) | resources.ExecuteAsTemplate (printf "assets/js/%s.js" .nombre) .ctx | minify | fingerprint -}}
+<script src="{{ $r.RelPermalink }}" integrity="{{ $r.Data.Integrity }}"></script>

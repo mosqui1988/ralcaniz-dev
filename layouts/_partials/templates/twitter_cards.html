@@ -18,7 +18,7 @@
 {{- end }}
 {{- end }}
 
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- with cond .IsHome "Rubén Alcañiz · Sistemas y ciberseguridad" (or .Title site.Title site.Params.title | plainify) }}
   <meta name="twitter:title" content="{{ . }}">
 {{- end }}
 

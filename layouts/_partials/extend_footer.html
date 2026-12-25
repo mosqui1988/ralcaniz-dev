@@ -1,46 +1,7 @@
-{{ if eq .Kind "page" }}
-<script>
-  // Estamos en un post individual: lo marcamos como leído
-  try {
-    var leidos = JSON.parse(localStorage.getItem('posts-leidos') || '[]');
-    var url = window.location.pathname;
-    if (leidos.indexOf(url) === -1) {
-      leidos.push(url);
-      localStorage.setItem('posts-leidos', JSON.stringify(leidos));
-    }
-  } catch (e) {}
-</script>
-{{ else if or (eq .Kind "home") (eq .Kind "section") }}
-<script>
-  // Estamos en una lista de posts (portada u otra sección): atenuamos los ya leídos
-  document.addEventListener('DOMContentLoaded', function () {
-    try {
-      var leidos = JSON.parse(localStorage.getItem('posts-leidos') || '[]');
-      document.querySelectorAll('.post-entry').forEach(function (entry) {
-        var link = entry.querySelector('.entry-link');
-        if (link && leidos.indexOf(new URL(link.href).pathname) !== -1) {
-          entry.classList.add('post-leido');
-        }
-      });
-    } catch (e) {}
-  });
-</script>
-{{ end }}
-<script>
-  // Animaciones (vídeos en bucle): se cargan al acercarse; sin autoplay si se pide menos movimiento.
-  (function () {
-    var videos = document.querySelectorAll('video.animacion__video');
-    if (!videos.length) return;
-    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function cargar(v) {
-      if (v.src) return;
-      v.src = v.dataset.src;
-      if (quieto) { v.controls = true; } else { v.autoplay = true; v.play().catch(function () {}); }
-    }
-    if (!('IntersectionObserver' in window)) { videos.forEach(cargar); return; }
-    var io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) { if (e.isIntersecting) { cargar(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '300px' });
-    videos.forEach(function (v) { io.observe(v); });
-  })();
-</script>
+{{- /* Scripts en archivos de assets/js/propio/ (CSP sin unsafe-inline). */ -}}
+{{- if eq .Kind "page" }}
+{{- partial "script.html" (dict "nombre" "leido-marcar" "ctx" .) }}
+{{- else if or (eq .Kind "home") (eq .Kind "section") }}
+{{- partial "script.html" (dict "nombre" "leidos-atenuar" "ctx" .) }}
+{{- end }}
+{{- partial "script.html" (dict "nombre" "animaciones" "ctx" .) }}

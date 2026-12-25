@@ -4,7 +4,7 @@
   <meta property="og:site_name" content="{{ . }}">
 {{- end }}
 
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- with cond .IsHome "Rubén Alcañiz · Sistemas y ciberseguridad" (or .Title site.Title site.Params.title | plainify) }}
   <meta property="og:title" content="{{ . }}">
 {{- end }}
 

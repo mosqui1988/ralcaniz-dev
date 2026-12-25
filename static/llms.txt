@@ -1,4 +1,4 @@
-# De Reparto a Root (ralcaniz.dev)
+# Rubén Alcañiz · Sistemas y ciberseguridad (ralcaniz.dev)
 
 > Blog técnico y portfolio de Rubén Alcañiz Meseguer: de la logística y el transporte a la informática. Técnico en Sistemas Microinformáticos y Redes, con un homelab propio y rumbo a la ciberseguridad.
 
