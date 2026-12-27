@@ -9,7 +9,7 @@ perfil: >-
 
 habilidades:
   - grupo: "Sistemas"
-    items: ["Linux a diario (CachyOS, Debian)", "Docker (básico)", "Soporte a usuarios y hardware"]
+    items: ["Windows (instalación, reparación y soporte)", "Linux a diario (CachyOS, Debian)", "Docker (básico)", "Soporte a usuarios y hardware"]
   - grupo: "Redes y seguridad"
     items: ["VPN (Tailscale)", "Copias cifradas", "Vaultwarden", "Kali Linux (laboratorio)"]
   - grupo: "Forma de trabajar"
@@ -35,10 +35,10 @@ tecnica:
     texto: "Instalación, configuración, mantenimiento y reparación de equipos y sistemas informáticos, y soporte técnico a usuarios."
 
 experiencia:
-  - puesto: "Transportista y preparación de pedidos"
+  - puesto: "Transportista"
     empresa: "Serraglass S.L."
     fecha: "nov 2024 – actualidad"
-    texto: "Reparto con camión grúa autocargante y preparación de pedidos, tras la excedencia voluntaria."
+    texto: "Reparto con camión grúa autocargante, tras la excedencia voluntaria."
   - puesto: "Conductor profesional C+E"
     empresa: "DELGO S.L. (excedencia de Serraglass)"
     fecha: "dic 2023 – nov 2024"
