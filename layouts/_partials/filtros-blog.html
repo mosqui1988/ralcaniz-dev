@@ -1,0 +1,11 @@
+{{- /* Filtros del blog: «Todo» y las series. Una serie sin posts publicados no sale. Se usa en list.html. */ -}}
+{{- $actual := .RelPermalink }}
+<nav class="filtros" aria-label="Secciones del blog">
+  <a href="{{ "posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>Todo</a>
+  {{- range slice (dict "r" "/series/noticias" "n" "Noticias") (dict "r" "/series/mi-homelab" "n" "Homelab") (dict "r" "/series/aprendiendo-kali" "n" "Kali") }}
+  {{- $n := .n }}
+  {{- with site.GetPage .r }}{{ if .Pages }}
+  <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $actual }} aria-current="page"{{ end }}>{{ $n }}</a>
+  {{- end }}{{ end }}
+  {{- end }}
+</nav>
