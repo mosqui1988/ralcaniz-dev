@@ -6,3 +6,10 @@
   imagen: portada-escritorio.webp
   que: Web de una página para un taller familiar desde 1993. Castellano y valenciano, llamar y WhatsApp a un toque, fotos reales retocadas con IA local y SEO local. Sin cookies y casi sin coste.
   stack: [HTML, CSS, Cloudflare, SEO local]
+- nombre: Funeraria Ramirez
+  tipo: Funeraria familiar · Alginet (Valencia)
+  url: https://funerariaramirezsl.es
+  post: web-funeraria-familiar-como-esta-montada
+  imagen: portada-escritorio.webp
+  que: Web para quien pasa un mal momento. Botón de llamar siempre a mano, letra grande y alto contraste, castellano y valenciano, y un panel para que la familia publique las esquelas.
+  stack: [Astro, TypeScript, Cloudflare, Accesibilidad]
